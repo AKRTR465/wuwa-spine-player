@@ -148,6 +148,9 @@ M0 顺序关键：spine-csharp 缺失与体积疑点最先消除。
 - **双后端舞台各验一遍**：GPU(canvas lease) 与 CPU(writeablebitmap) 均正确出图、
   动画播放、HUD 可读；GPU 无 demote、DPI 缩放正确。Debug 帧率 GPU ~47-62 / CPU ~14fps
   （CPU 慢在 82 槽每帧精确尺寸数组分配 + 全图 memcpy 上传，留待 M3/M4 优化）。
+  **2026-08-27 补记**：CPU 已优化至 ~34fps（最大化）——槽级持久缓冲+shader 缓存+零拷贝上传仅 13→14，
+  计时证明瓶颈为 CPU 光栅（58ms@1406x798 vs 11ms@485x372），主收益是自适应降分辨率（0.35-1.0，仅 CPU 路径）；
+  优化前后逐像素 diff L1=0。详见 handoff "CPU 后端性能优化"节。
 - **三个真实根因**（旧文档两个嫌疑点——图层 additive 未应用、rotate:90 UV 未处理——均已证伪）：
   1. AssetStore 双重预乘：`SKBitmap.Decode` 已是 premul 又手写 `rgb*=a/255` → `SKImage.FromEncodedData` 直接解码；
   2. SkiaSharp 4.151 `DrawVertices` 数组重载按 `array.Length` 推断计数，grow-only 复用缓冲尾部残留连成垃圾三角形 → 每槽精确尺寸数组（该版本无 span 重载）；

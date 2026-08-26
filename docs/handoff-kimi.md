@@ -122,6 +122,19 @@ CPU surface 只有舞台大小故 CPU 下正常——**双后端对比截图是�
 dump（逐控件 Bounds/IsVisible）证明底栏布局渲染一直正常，窗口移进屏幕即见。教训：UI"没渲染"先 dump
 可视化树、先跑 `--cpu` 对比，再动绘制代码。
 
+## CPU 后端性能优化（2026-08-27，13→34fps）
+
+- **三处改动**：①槽级持久 exact-size 缓冲（SkiaSharp 4.151 DrawVertices 按 Length 推断计数，精确数组必须——
+  但只需每 attachment 建一次，不再每槽每帧 4 次分配；mesh 的 idx/uv 是常量一次转换）；②SKShader 按图集页缓存
+  （不再每槽每帧新建；StageContent.Dispose 统一释放）；③WriteableBitmap 帧缓冲直绘零拷贝（SKSurface 直接包
+  Lock 后的 Address/RowBytes，去掉每帧全图 memcpy）。
+- **关键排查**：①③② 全做完只从 13→14fps——分配/上传根本不是瓶颈。计时探针证明瓶颈是 Skia CPU 光栅本身：
+  draw 58ms@1406x798 vs 11ms@485x372（≈与像素数成正比）。→ ④**自适应降分辨率**（draw EMA>18ms 降档
+  ×0.85、<9ms 回升 ×1.15，范围 0.35-1.0，Image.Stretch 放大显示）才是主收益：13→34fps（最大化窗口）。
+  小窗口自动保持全分辨率；rewrite-plan 风险表预留的"半分辨率回退档"以此落地。
+- **回归**：Brant_qte t=35（16 层含裁剪路径）优化前后逐像素 diff **L1=0**（git stash 双构建对照法，基线图
+  曾被清理所以用 stash 重造）。GPU 后端共用渲染器，同一证明覆盖。
+
 ## 剩余里程碑（详见 rewrite-plan.md §5）
 
 - **M3** ✅(2026-08-26)：LayerGraph/SequenceGates/Compositor + 图层面板/传输控制/档案选择，见上节

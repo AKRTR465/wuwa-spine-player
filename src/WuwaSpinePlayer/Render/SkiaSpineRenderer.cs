@@ -13,12 +13,72 @@ namespace WuwaSpinePlayer.Render;
 /// The caller sets the layer transform on the canvas first (same as cgplayer:
 /// translate to layer origin, scale by worldScale with Y flipped).
 /// </summary>
-public sealed class SkiaSpineRenderer
+public sealed class SkiaSpineRenderer : IDisposable
 {
     private static readonly int[] QuadTriangles = { 0, 1, 2, 2, 3, 0 };
+    private static readonly ushort[] QuadTriangles16 = { 0, 1, 2, 2, 3, 0 };
 
     private readonly SkeletonClipping _clipper = new();
     private float[] _vertices = new float[8];
+
+    // Perf: persistent per-attachment buffers. Mesh indices/UVs are constant, so
+    // the exact-size arrays the SkiaSharp 4.151 DrawVertices overload needs (it
+    // infers counts from array.Length) are built ONCE and reused — no more 4
+    // allocations per slot per frame. Clipped slots still allocate per frame
+    // (clipped counts vary), but that path is rare.
+    private sealed class MeshBuffers
+    {
+        public SKPoint[] Pos = null!;
+        public SKPoint[] Tuv = null!;
+        public SKColor[] Col = null!;
+        public ushort[] Idx = null!;
+    }
+    private readonly Dictionary<Attachment, MeshBuffers> _meshBuf = new();
+    private readonly SKPoint[] _quadPos = new SKPoint[4];
+    private readonly SKPoint[] _quadTuv = new SKPoint[4];
+    private readonly SKColor[] _quadCol = new SKColor[4];
+
+    // Perf: one shader per atlas page, cached (was: new SKShader per slot per frame).
+    private readonly Dictionary<SKImage, SKShader> _shaders = new();
+
+    public void Dispose()
+    {
+        foreach (var s in _shaders.Values) s.Dispose();
+        _shaders.Clear();
+    }
+
+    private SKShader ShaderFor(SKImage texture)
+    {
+        if (!_shaders.TryGetValue(texture, out var shader))
+        {
+            // texture via local-matrix shader: UVs are normalized to the page
+            shader = texture.ToShader(SKShaderTileMode.Clamp, SKShaderTileMode.Clamp,
+                SKMatrix.CreateScale(1f / texture.Width, 1f / texture.Height));
+            _shaders.Add(texture, shader);
+        }
+        return shader;
+    }
+
+    private MeshBuffers GetMeshBuffers(MeshAttachment mesh)
+    {
+        if (!_meshBuf.TryGetValue(mesh, out var b))
+        {
+            int vc = mesh.WorldVerticesLength >> 1;
+            b = new MeshBuffers
+            {
+                Pos = new SKPoint[vc],
+                Tuv = new SKPoint[vc],
+                Col = new SKColor[vc],
+                Idx = new ushort[mesh.Triangles.Length],
+            };
+            for (int v = 0, vi = 0; v < vc; v++, vi += 2)
+                b.Tuv[v] = new SKPoint(mesh.UVs[vi], mesh.UVs[vi + 1]);
+            for (int t = 0; t < mesh.Triangles.Length; t++)
+                b.Idx[t] = (ushort)mesh.Triangles[t];
+            _meshBuf.Add(mesh, b);
+        }
+        return b;
+    }
 
     /// <summary>Debug: when set, draw each slot flat with this color instead of
     /// texturing (slot-id visualization for isolating stray geometry).</summary>
@@ -91,7 +151,8 @@ public sealed class SkiaSpineRenderer
             }
             else continue;
 
-            if (_clipper.IsClipping && !DisableClipping)
+            bool clipped = _clipper.IsClipping && !DisableClipping;
+            if (clipped)
             {
                 _clipper.ClipTriangles(vertices, verticesCount << 1, indices, indicesCount, uvs);
                 vertices = _clipper.ClippedVertices.Items;
@@ -114,23 +175,48 @@ public sealed class SkiaSpineRenderer
                 (byte)(Math.Clamp(sB * slot.B * aB, 0, 1) * 255),
                 (byte)(Math.Clamp(a, 0, 1) * 255));
 
-            // CRITICAL: exact-size arrays per draw. The DrawVertices array overload
-            // infers counts from array.Length; grow-only buffers left stale tail
-            // entries that formed garbage triangles (previous mesh's verts+UVs with
-            // THIS mesh's texture/blend) — white additive streaks across the canvas.
-            var pos = new SKPoint[verticesCount];
-            var tuv = new SKPoint[verticesCount];
-            var col = new SKColor[verticesCount];
-            var idx = new ushort[indicesCount];
-            for (int v = 0, vi = 0; v < verticesCount; v++, vi += 2)
+            // Persistent exact-size buffers (the DrawVertices array overload infers
+            // counts from array.Length, so exact arrays are mandatory — but they
+            // only need allocating ONCE per attachment, not per frame).
+            SKPoint[] pos, tuv;
+            SKColor[] col;
+            ushort[] idx;
+            if (!clipped && attachment is MeshAttachment m)
             {
-                pos[v] = new SKPoint(vertices[vi], vertices[vi + 1]);
-                tuv[v] = new SKPoint(uvs[vi], uvs[vi + 1]);
-                col[v] = tint;
+                var b = GetMeshBuffers(m);
+                for (int v = 0, vi = 0; v < verticesCount; v++, vi += 2)
+                {
+                    b.Pos[v] = new SKPoint(vertices[vi], vertices[vi + 1]);
+                    b.Col[v] = tint;
+                }
+                pos = b.Pos; tuv = b.Tuv; col = b.Col; idx = b.Idx;
             }
-            for (int t = 0; t < indicesCount; t++) idx[t] = (ushort)indices[t];
+            else if (!clipped && attachment is RegionAttachment)
+            {
+                for (int v = 0, vi = 0; v < 4; v++, vi += 2)
+                {
+                    _quadPos[v] = new SKPoint(vertices[vi], vertices[vi + 1]);
+                    _quadTuv[v] = new SKPoint(uvs[vi], uvs[vi + 1]);
+                    _quadCol[v] = tint;
+                }
+                pos = _quadPos; tuv = _quadTuv; col = _quadCol; idx = QuadTriangles16;
+            }
+            else
+            {
+                // clipped path: counts vary per frame — exact-size scratch (rare)
+                pos = new SKPoint[verticesCount];
+                tuv = new SKPoint[verticesCount];
+                col = new SKColor[verticesCount];
+                idx = new ushort[indicesCount];
+                for (int v = 0, vi = 0; v < verticesCount; v++, vi += 2)
+                {
+                    pos[v] = new SKPoint(vertices[vi], vertices[vi + 1]);
+                    tuv[v] = new SKPoint(uvs[vi], uvs[vi + 1]);
+                    col[v] = tint;
+                }
+                for (int t = 0; t < indicesCount; t++) idx[t] = (ushort)indices[t];
+            }
 
-            // texture via local-matrix shader: UVs are normalized to the page
             var flat = FlatColorForSlot?.Invoke(slot);
             if (flat != null)
             {
@@ -140,10 +226,9 @@ public sealed class SkiaSpineRenderer
                 for (int v = 0; v < verticesCount; v++) col[v] = SKColors.White; // don't tint the id color
                 canvas.DrawVertices(SKVertexMode.Triangles, pos, tuv, col, idx, paint);
             }
-            else using (var shader = texture.ToShader(SKShaderTileMode.Clamp, SKShaderTileMode.Clamp,
-                         SKMatrix.CreateScale(1f / texture.Width, 1f / texture.Height)))
-            using (paint.Shader = shader)
+            else
             {
+                paint.Shader = ShaderFor(texture);
                 paint.BlendMode = BlendOf(slot.Data.BlendMode);
                 canvas.DrawVertices(SKVertexMode.Triangles, pos, tuv, col, idx, paint);
             }

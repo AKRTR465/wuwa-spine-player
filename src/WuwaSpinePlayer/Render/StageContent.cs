@@ -153,5 +153,5 @@ public sealed class StageContent : IDisposable
         }
     }
 
-    public void Dispose() { /* skeletons hold no unmanaged resources; store is caller-owned */ }
+    public void Dispose() => _compositor.Renderer.Dispose(); // cached SKShader native objects; store is caller-owned
 }

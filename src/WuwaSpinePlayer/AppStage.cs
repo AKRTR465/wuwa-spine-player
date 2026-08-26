@@ -33,7 +33,6 @@ public class AppStage : Grid
     private readonly Image _cpuImage = new() { IsVisible = false, Stretch = Stretch.Fill };
     private readonly GpuDrawControl _gpuDraw = new();
     private WriteableBitmap? _wb;
-    private SKSurface? _cpuSurface;
     private bool _gpu;
     private bool _attached;
 
@@ -46,6 +45,9 @@ public class AppStage : Grid
     private readonly Stopwatch _clock = Stopwatch.StartNew();
     private int _frames;
     private double _lastFpsT;
+    // CPU fallback adaptive render scale (see Tick): 1.0 = full res
+    private double _cpuScale = 1.0;
+    private double _drawMsEma = -1;
 
     public AppStage()
     {
@@ -160,20 +162,34 @@ public class AppStage : Grid
         }
         else
         {
+            // adaptive resolution: raster cost scales with pixel count (measured:
+            // 58ms @1406x798 -> 11ms @485x372), so render into a smaller bitmap
+            // and let Image.Stretch upscale. Scale walks down while draw >18ms,
+            // back up below 9ms — small windows stay full-res.
             EnsureCpuResources();
-            var canvas = _cpuSurface!.Canvas;
-            int w = (int)Bounds.Width, h = (int)Bounds.Height;
-            try
+            int w = Math.Max(1, (int)(Bounds.Width * _cpuScale)), h = Math.Max(1, (int)(Bounds.Height * _cpuScale));
+            var sw = Stopwatch.StartNew();
+            // zero-copy: draw straight into the WriteableBitmap's back buffer
+            // (was: raster SKSurface + full-frame memcpy upload every tick)
+            using (var fb = _wb!.Lock())
             {
-                if (_content != null) _content.Draw(canvas, w, h);
-                else TestPattern.Draw(canvas, w, h, t);
+                var info = new SKImageInfo(fb.Size.Width, fb.Size.Height, SKColorType.Bgra8888, SKAlphaType.Premul);
+                using var surface = SKSurface.Create(info, fb.Address, fb.RowBytes);
+                try
+                {
+                    if (_content != null) _content.Draw(surface.Canvas, w, h);
+                    else TestPattern.Draw(surface.Canvas, w, h, t);
+                }
+                catch (Exception ex)
+                {
+                    DebugLog("Draw threw: " + ex);
+                    _content = null; // fall back to the test pattern
+                }
             }
-            catch (Exception ex)
-            {
-                DebugLog("Draw threw: " + ex);
-                _content = null; // fall back to the test pattern
-            }
-            UploadToBitmap();
+            double ms = sw.Elapsed.TotalMilliseconds;
+            _drawMsEma = _drawMsEma < 0 ? ms : _drawMsEma * 0.9 + ms * 0.1;
+            if (_drawMsEma > 18 && _cpuScale > 0.35) _cpuScale = Math.Max(0.35, _cpuScale * 0.85);
+            else if (_drawMsEma < 9 && _cpuScale < 1.0) _cpuScale = Math.Min(1.0, _cpuScale * 1.15);
             _cpuImage.InvalidateVisual();
         }
 
@@ -197,33 +213,13 @@ public class AppStage : Grid
 
     private void EnsureCpuResources()
     {
-        int w = Math.Max(1, (int)Bounds.Width), h = Math.Max(1, (int)Bounds.Height);
+        int w = Math.Max(1, (int)(Bounds.Width * _cpuScale)), h = Math.Max(1, (int)(Bounds.Height * _cpuScale));
         if (_wb == null || _wb.PixelSize.Width != w || _wb.PixelSize.Height != h)
         {
             _wb?.Dispose();
             _wb = new WriteableBitmap(new PixelSize(w, h), new Vector(96, 96), Avalonia.Platform.PixelFormat.Bgra8888);
             _cpuImage.Source = _wb;
             _cpuImage.IsVisible = true;
-
-            _cpuSurface?.Dispose();
-            _cpuSurface = SKSurface.Create(new SKImageInfo(w, h, SKColorType.Bgra8888, SKAlphaType.Premul));
-        }
-    }
-
-    private unsafe void UploadToBitmap()
-    {
-        if (_wb == null || _cpuSurface == null) return;
-        using (var fb = _wb.Lock())
-        {
-            var px = _cpuSurface.PeekPixels();
-            if (px == null) return;
-            var src = (byte*)px.GetPixels();
-            var dst = (byte*)fb.Address;
-            int rows = fb.Size.Height;
-            nint srcStride = px.RowBytes, dstStride = fb.RowBytes;
-            nuint row = (nuint)Math.Min(srcStride, dstStride);
-            for (int y = 0; y < rows; y++)
-                Buffer.MemoryCopy(src + y * srcStride, dst + y * dstStride, row, row);
         }
     }
 
