@@ -1,0 +1,1438 @@
+{
+ "prefab": "UiItem_CG3_4_j_luosela12345",
+ "path": "Client/Content/Aki/UI/UIResources/UiCG/Prefabs/CG3_4/UiItem_CG3_4_j_luosela12345",
+ "rootSize": {
+  "w": 2560.0,
+  "h": 1440.0
+ },
+ "layers": [
+  {
+   "name": "UiItem_CG3_4_j_luosela12345",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": null,
+   "depth": 2,
+   "drawOrder": 0,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    0.0
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_4/Ani_CG3_4luosela_start.Ani_CG3_4luosela_start",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_4/Ani_CG3_4luosela_close.Ani_CG3_4luosela_close",
+    "qiehuan1": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_4/Ani_CG3_4luosela_start_2.Ani_CG3_4luosela_start_2",
+    "qiehuan2": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_4/Ani_CG3_4luosela_start_3.Ani_CG3_4luosela_start_3",
+    "qiehuan3": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_4/Ani_CG3_4luosela_start_4.Ani_CG3_4luosela_start_4",
+    "qiehuan4": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_4/Ani_CG3_4luosela_start_5.Ani_CG3_4luosela_start_5",
+    "shou1": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_4/Ani_CG3_4luosela_shou1.Ani_CG3_4luosela_shou1",
+    "shou2": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_4/Ani_CG3_4luosela_shou2.Ani_CG3_4luosela_shou2",
+    "shou3": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_4/Ani_CG3_4luosela_shou3.Ani_CG3_4luosela_shou3"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "PnlCtrl",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG3_4_j_luosela12345",
+   "depth": 3,
+   "drawOrder": 1,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "worldPos": [
+    0.0,
+    0.0
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Shot01",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "PnlCtrl",
+   "depth": 4,
+   "drawOrder": 2,
+   "localPos": [
+    0.0,
+    -0.00023603439331054688
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.00018882751746218673
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -0.0015869140625,
+     0.000244140625,
+     -0.0015869140625,
+     -0.000244140625
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -0.00023603439331054688
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "Shot01",
+   "depth": 5,
+   "drawOrder": 3,
+   "localPos": [
+    0.0,
+    -0.001067042350769043
+   ],
+   "localScale": [
+    1.0,
+    0.9999995827674866
+   ],
+   "worldPos": [
+    0.0,
+    -0.0010424614107975572
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999996781349132
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     null,
+     670.0123901367188,
+     null,
+     669.9876098632812
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -0.001067042350769043
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela05s4",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "luosela",
+   "depth": 6,
+   "drawOrder": 4,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999998211860657
+   ],
+   "worldPos": [
+    0.0,
+    -0.0010424614107975572
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999995350838234
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela05s4a",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "luosela05s4",
+   "depth": 7,
+   "drawOrder": 5,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.0010424614107975572
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999995350838234
+   ],
+   "size": [
+    3211.19482421875,
+    1553.8125
+   ],
+   "pivot": [
+    0.5014317631721497,
+    0.4384780526161194
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -332.5386962890625,
+     -56.07403564453125,
+     -318.6529541015625,
+     -57.73846435546875
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_4/luosela05/shou1",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_4/luosela05/j_luosela_05",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela05s3",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "luosela",
+   "depth": 8,
+   "drawOrder": 6,
+   "localPos": [
+    0.0,
+    -3.7252917195473856e-08
+   ],
+   "localScale": [
+    1.0,
+    0.9999995231628418
+   ],
+   "worldPos": [
+    0.0,
+    -0.0010424912131193232
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999992966653402
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela05s3a",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "luosela05s3",
+   "depth": 9,
+   "drawOrder": 7,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.0010424912131193232
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999992966653402
+   ],
+   "size": [
+    3211.19482421875,
+    1361.167236328125
+   ],
+   "pivot": [
+    0.5014317631721497,
+    0.5005356073379517
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -332.5386962890625,
+     35.82208251953125,
+     -318.6529541015625,
+     43.01068115234375
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_4/luosela05/shou2",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_4/luosela05/j_luosela_05",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela05s2",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "luosela",
+   "depth": 10,
+   "drawOrder": 8,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.999998927116394
+   ],
+   "worldPos": [
+    0.0,
+    -0.0010424614107975572
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999988198283738
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela05s2a",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "luosela05s2",
+   "depth": 11,
+   "drawOrder": 9,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999998211860657
+   ],
+   "worldPos": [
+    0.0,
+    -0.0010424614107975572
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999986767774374
+   ],
+   "size": [
+    3211.19482421875,
+    1361.167236328125
+   ],
+   "pivot": [
+    0.5014317631721497,
+    0.5005356073379517
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -332.5386962890625,
+     31.7403564453125,
+     -318.6529541015625,
+     47.0924072265625
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_4/luosela05/shou3",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_4/luosela05/j_luosela_05",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela05s1",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "luosela",
+   "depth": 12,
+   "drawOrder": 10,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999977350234985
+   ],
+   "worldPos": [
+    0.0,
+    -0.0010424614107975572
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999978661544411
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela05s1a",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "luosela05s1",
+   "depth": 13,
+   "drawOrder": 11,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999999403953552
+   ],
+   "worldPos": [
+    0.0,
+    -0.0010424614107975572
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999978184708525
+   ],
+   "size": [
+    3211.19482421875,
+    1361.167236328125
+   ],
+   "pivot": [
+    0.5014317631721497,
+    0.5005356073379517
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -332.5386962890625,
+     31.87579345703125,
+     -318.6529541015625,
+     46.95697021484375
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_4/luosela05/shou4",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_4/luosela05/j_luosela_05",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela05s0",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "luosela",
+   "depth": 14,
+   "drawOrder": 12,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999954104423523
+   ],
+   "worldPos": [
+    0.0,
+    -0.0010424614107975572
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999960064902722
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela05s0a",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "luosela05s0",
+   "depth": 15,
+   "drawOrder": 13,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999999403953552
+   ],
+   "worldPos": [
+    0.0,
+    -0.0010424614107975572
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999959588067944
+   ],
+   "size": [
+    3201.99951171875,
+    1344.9998779296875
+   ],
+   "pivot": [
+    0.4999999701976776,
+    0.5014870166778564
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -325.5826416015625,
+     48.220458984375,
+     -316.4136962890625,
+     46.7796630859375
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_4/luosela05/shou0",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_4/luosela05/j_luosela_05",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela04",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "luosela",
+   "depth": 16,
+   "drawOrder": 14,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999953508377075
+   ],
+   "worldPos": [
+    0.0,
+    -0.0010424614107975572
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999959588065757
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela04a",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "luosela04",
+   "depth": 17,
+   "drawOrder": 15,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.0010424614107975572
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999959588065757
+   ],
+   "size": [
+    5564.06005859375,
+    4104.619140625
+   ],
+   "pivot": [
+    0.5021620988845825,
+    0.49980995059013367
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1509.9947509765625,
+     -1330.111083984375,
+     -1494.0621337890625,
+     -1334.508056640625
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_4/luosela0304/j_luosela_04",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_4/luosela0304/luosela0304",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela03",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "luosela",
+   "depth": 18,
+   "drawOrder": 16,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999905824661255
+   ],
+   "worldPos": [
+    0.0,
+    -0.0010424614107975572
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999921441108448
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela03a",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "luosela03",
+   "depth": 19,
+   "drawOrder": 17,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.0010424614107975572
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999921441108448
+   ],
+   "size": [
+    5564.06005859375,
+    4104.619140625
+   ],
+   "pivot": [
+    0.5021620988845825,
+    0.49980995059013367
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1509.9947509765625,
+     -1330.111083984375,
+     -1494.0621337890625,
+     -1334.508056640625
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_4/luosela0304/j_luosela_03",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_4/luosela0304/luosela0304",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela02",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "luosela",
+   "depth": 20,
+   "drawOrder": 18,
+   "localPos": [
+    0.0,
+    -1.1920933502551634e-06
+   ],
+   "localScale": [
+    1.0,
+    0.9999810457229614
+   ],
+   "worldPos": [
+    0.0,
+    -0.001043415085094068
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999845147193831
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela02a",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "luosela02",
+   "depth": 21,
+   "drawOrder": 19,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.001043415085094068
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999845147193831
+   ],
+   "size": [
+    5564.06005859375,
+    4104.619140625
+   ],
+   "pivot": [
+    0.5021620988845825,
+    0.49980995059013367
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1509.9947509765625,
+     -1330.111083984375,
+     -1494.0621337890625,
+     -1334.508056640625
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_4/luosela0102/j_luosela_02",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_4/luosela0102/luosela_0102",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela01",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "luosela",
+   "depth": 22,
+   "drawOrder": 20,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999619722366333
+   ],
+   "worldPos": [
+    0.0,
+    -0.0010424614107975572
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999692559364597
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "luosela01a",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "luosela01",
+   "depth": 23,
+   "drawOrder": 21,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.0010424614107975572
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999692559364597
+   ],
+   "size": [
+    5564.06005859375,
+    4104.619140625
+   ],
+   "pivot": [
+    0.5021620988845825,
+    0.49980995059013367
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1509.9947509765625,
+     -1330.111083984375,
+     -1494.0621337890625,
+     -1334.508056640625
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_4/luosela0102/j_luosela_01",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_4/luosela0102/luosela_0102",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "MatteCtrl",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG3_4_j_luosela12345",
+   "depth": 24,
+   "drawOrder": 22,
+   "localPos": [
+    0.0,
+    -2.6822095833267667e-07
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -2.6822095833267667e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "White",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 25,
+   "drawOrder": 23,
+   "localPos": [
+    0.0,
+    -1.7881399116959074e-07
+   ],
+   "localScale": [
+    1.100000023841858,
+    1.100000023841858
+   ],
+   "worldPos": [
+    0.0,
+    -4.470349495022674e-07
+   ],
+   "worldScale": [
+    1.100000023841858,
+    1.100000023841858
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 0.0
+  },
+  {
+   "name": "BlackA",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 26,
+   "drawOrder": 24,
+   "localPos": [
+    0.0,
+    719.9879760742188
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    719.9879758059978
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    182.0
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "anchors": {
+    "h": "Stretch",
+    "v": "Top",
+    "offsets": [
+     null,
+     0.011962890625,
+     null,
+     1257.988037109375
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -0.01202392578125
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "BlackB",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 27,
+   "drawOrder": 25,
+   "localPos": [
+    0.0,
+    -719.989501953125
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -719.9895022213459
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    182.0
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "anchors": {
+    "h": "Stretch",
+    "v": "Bottom",
+    "offsets": [
+     null,
+     1257.989501953125,
+     null,
+     0.010498046875
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": 0.010498046875
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "levelSequences": {
+  "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_4/Ani_CG3_4luosela_start.Ani_CG3_4luosela_start",
+  "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_4/Ani_CG3_4luosela_close.Ani_CG3_4luosela_close",
+  "qiehuan1": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_4/Ani_CG3_4luosela_start_2.Ani_CG3_4luosela_start_2",
+  "qiehuan2": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_4/Ani_CG3_4luosela_start_3.Ani_CG3_4luosela_start_3",
+  "qiehuan3": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_4/Ani_CG3_4luosela_start_4.Ani_CG3_4luosela_start_4",
+  "qiehuan4": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_4/Ani_CG3_4luosela_start_5.Ani_CG3_4luosela_start_5",
+  "shou1": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_4/Ani_CG3_4luosela_shou1.Ani_CG3_4luosela_shou1",
+  "shou2": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_4/Ani_CG3_4luosela_shou2.Ani_CG3_4luosela_shou2",
+  "shou3": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_4/Ani_CG3_4luosela_shou3.Ani_CG3_4luosela_shou3"
+ }
+}

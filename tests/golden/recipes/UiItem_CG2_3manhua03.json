@@ -1,0 +1,1048 @@
+{
+ "prefab": "UiItem_CG2_3manhua03",
+ "path": "Client/Content/Aki/UI/UIResources/UiCG/Prefabs/CG2_3/UiItem_CG2_3manhua03",
+ "rootSize": {
+  "w": 2560.0,
+  "h": 1440.0
+ },
+ "layers": [
+  {
+   "name": "UiItem_CG2_3manhua03",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": null,
+   "depth": 3,
+   "drawOrder": 0,
+   "localPos": [
+    0.0,
+    -2.3841852225814364e-07
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -2.3841852225814364e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG2_3/Ani_CG2_3manhua_start.Ani_CG2_3manhua_start",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG2_3/Ani_CG2_3manhua_close.Ani_CG2_3manhua_close"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "MatteCtrl",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG2_3manhua03",
+   "depth": 4,
+   "drawOrder": 1,
+   "localPos": [
+    0.0,
+    -2.6822095833267667e-07
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -5.066394805908203e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Black",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 5,
+   "drawOrder": 2,
+   "localPos": [
+    0.0,
+    -1.7881399116959074e-07
+   ],
+   "localScale": [
+    1.100000023841858,
+    1.100000023841858
+   ],
+   "worldPos": [
+    0.0,
+    -6.85453471760411e-07
+   ],
+   "worldScale": [
+    1.100000023841858,
+    1.100000023841858
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "PnlCtrl",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG2_3manhua03",
+   "depth": 6,
+   "drawOrder": 3,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -2.3841852225814364e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Shot01",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "PnlCtrl",
+   "depth": 7,
+   "drawOrder": 4,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -2.3841852225814364e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1439.9981689453125
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     null,
+     0.00091552734375,
+     null,
+     0.00091552734375
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "manhua3",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "Shot01",
+   "depth": 8,
+   "drawOrder": 5,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.7999999523162842,
+    0.800000011920929
+   ],
+   "worldPos": [
+    0.0,
+    -2.3841852225814364e-07
+   ],
+   "worldScale": [
+    0.7999999523162842,
+    0.800000011920929
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "manhua03",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "manhua3",
+   "depth": 9,
+   "drawOrder": 6,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999998211860657,
+    0.9999998211860657
+   ],
+   "worldPos": [
+    0.0,
+    -2.3841852225814364e-07
+   ],
+   "worldScale": [
+    0.7999998092651452,
+    0.7999998688697794
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "UISpineActor20",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "manhua03",
+   "depth": 10,
+   "drawOrder": 7,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -2.3841852225814364e-07
+   ],
+   "worldScale": [
+    0.7999998092651452,
+    0.7999998688697794
+   ],
+   "size": [
+    3110.0,
+    1378.9998779296875
+   ],
+   "pivot": [
+    0.5112539529800415,
+    0.5010877251625061
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     50.0,
+     -1328.9998779296875,
+     -3060.0,
+     50.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_3/manhua/j_manhua03",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_3/manhua/j_manhua03",
+   "animation": "nv3",
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "PnlOffset",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "Shot01",
+   "depth": 11,
+   "drawOrder": 8,
+   "localPos": [
+    0.0,
+    -2.980231954552437e-07
+   ],
+   "localScale": [
+    0.9999987483024597,
+    0.9999987483024597
+   ],
+   "worldPos": [
+    0.0,
+    -5.364417177133873e-07
+   ],
+   "worldScale": [
+    0.9999987483024597,
+    0.9999987483024597
+   ],
+   "size": [
+    2560.0,
+    1439.999755859375
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -2.98023280720372e-07
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Txt1",
+   "actorClass": "UITextActor",
+   "rootComponentClass": "UIText",
+   "isActive": true,
+   "parentName": "PnlOffset",
+   "depth": 12,
+   "drawOrder": 9,
+   "localPos": [
+    -946.729736328125,
+    381.7444763183594
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    -946.7285513088427,
+    381.74399795329566
+   ],
+   "worldScale": [
+    0.9999987483024597,
+    0.9999987483024597
+   ],
+   "size": [
+    346.5404968261719,
+    181.05409240722656
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     160.00001525878906,
+     247.72833251953125,
+     2053.45947265625,
+     1011.2173461914062
+    ],
+    "anchorOffsetX": -946.729736328125,
+    "anchorOffsetY": 381.7444763183594
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ],
+   "text": "一二三四五一二三四五一二三四五一二三四五一二三四五一二三四五一二三四五一二三四五",
+   "fontSize": 34
+  },
+  {
+   "name": "Txt2",
+   "actorClass": "UITextActor",
+   "rootComponentClass": "UIText",
+   "isActive": true,
+   "parentName": "PnlOffset",
+   "depth": 13,
+   "drawOrder": 10,
+   "localPos": [
+    -1052.619140625,
+    112.3416976928711
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    -1052.6178230642108,
+    112.3415565386027
+   ],
+   "worldScale": [
+    0.9999987483024597,
+    0.9999987483024597
+   ],
+   "size": [
+    376.7615966796875,
+    195.85330200195312
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     39.00006103515625,
+     509.7314453125,
+     2144.23828125,
+     734.4150390625
+    ],
+    "anchorOffsetX": -1052.619140625,
+    "anchorOffsetY": 112.341796875
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ],
+   "text": "一二三四五一二三四五一二三四五一二三四五一二三四五一二三四五一二三四五一二三四五",
+   "fontSize": 36
+  },
+  {
+   "name": "Txt3",
+   "actorClass": "UITextActor",
+   "rootComponentClass": "UIText",
+   "isActive": true,
+   "parentName": "PnlOffset",
+   "depth": 14,
+   "drawOrder": 11,
+   "localPos": [
+    -123.7607192993164,
+    454.4049072265625
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    -123.76056438832848,
+    454.40433791261614
+   ],
+   "worldScale": [
+    0.9999987483024597,
+    0.9999987483024597
+   ],
+   "size": [
+    241.0190887451172,
+    144.24429321289062
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     1035.729736328125,
+     193.472900390625,
+     1283.251220703125,
+     1102.2825927734375
+    ],
+    "anchorOffsetX": -123.7607192993164,
+    "anchorOffsetY": 454.4049072265625
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ],
+   "text": "一二三四五一二三四五一二三四五一二三四五一二三四五一二三四五一二三四五一二三四五",
+   "fontSize": 25
+  },
+  {
+   "name": "Txt4",
+   "actorClass": "UITextActor",
+   "rootComponentClass": "UIText",
+   "isActive": true,
+   "parentName": "PnlOffset",
+   "depth": 15,
+   "drawOrder": 12,
+   "localPos": [
+    224.34584045410156,
+    394.6320495605469
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    224.3455596409649,
+    394.63155506413943
+   ],
+   "worldScale": [
+    0.9999987483024597,
+    0.9999987483024597
+   ],
+   "size": [
+    315.232177734375,
+    167.7877960205078
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     1346.729736328125,
+     241.473876953125,
+     898.0380859375,
+     1030.738037109375
+    ],
+    "anchorOffsetX": 224.34584045410156,
+    "anchorOffsetY": 394.6320495605469
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ],
+   "text": "一二三四五一二三四五一二三四五一二三四五一二三四五一二三四五一二三四五一二三四五",
+   "fontSize": 32
+  },
+  {
+   "name": "Txt5",
+   "actorClass": "UITextActor",
+   "rootComponentClass": "UIText",
+   "isActive": true,
+   "parentName": "PnlOffset",
+   "depth": 16,
+   "drawOrder": 13,
+   "localPos": [
+    919.885009765625,
+    134.59158325195312
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    919.8838583478209,
+    134.5914142475577
+   ],
+   "worldScale": [
+    0.9999987483024597,
+    0.9999987483024597
+   ],
+   "size": [
+    258.31048583984375,
+    103.87030029296875
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     2070.729736328125,
+     533.4730224609375,
+     230.959716796875,
+     802.6563720703125
+    ],
+    "anchorOffsetX": 919.885009765625,
+    "anchorOffsetY": 134.5916748046875
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ],
+   "text": "一二三四五一二三四五一二三四五",
+   "fontSize": 33
+  },
+  {
+   "name": "Txt6",
+   "actorClass": "UITextActor",
+   "rootComponentClass": "UIText",
+   "isActive": true,
+   "parentName": "PnlOffset",
+   "depth": 17,
+   "drawOrder": 14,
+   "localPos": [
+    -963.8772583007812,
+    -129.40185546875
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    -963.8760518179879,
+    -129.40169403320752
+   ],
+   "worldScale": [
+    0.9999987483024597,
+    0.9999987483024597
+   ],
+   "size": [
+    282.5559997558594,
+    172.67520141601562
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     174.84474182128906,
+     763.0641479492188,
+     2102.599365234375,
+     504.26043701171875
+    ],
+    "anchorOffsetX": -963.8772583007812,
+    "anchorOffsetY": -129.40185546875
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ],
+   "text": "一二三四五一二三四五一二三四五一二三四五一二三四五",
+   "fontSize": 33
+  },
+  {
+   "name": "Txt7",
+   "actorClass": "UITextActor",
+   "rootComponentClass": "UIText",
+   "isActive": true,
+   "parentName": "PnlOffset",
+   "depth": 18,
+   "drawOrder": 15,
+   "localPos": [
+    -301.1280212402344,
+    -113.55731964111328
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    -301.1276443190309,
+    -113.55717803813732
+   ],
+   "worldScale": [
+    0.9999987483024597,
+    0.9999987483024597
+   ],
+   "size": [
+    298.05450439453125,
+    194.99288940429688
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     829.8447265625,
+     736.0607299804688,
+     1432.100830078125,
+     508.94610595703125
+    ],
+    "anchorOffsetX": -301.1280212402344,
+    "anchorOffsetY": -113.55732727050781
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ],
+   "text": "一二三四五一二三四五一二三四五一二三四五一二三四五",
+   "fontSize": 36
+  },
+  {
+   "name": "Txt8",
+   "actorClass": "UITextActor",
+   "rootComponentClass": "UIText",
+   "isActive": true,
+   "parentName": "PnlOffset",
+   "depth": 19,
+   "drawOrder": 16,
+   "localPos": [
+    -195.7267608642578,
+    -454.4765319824219
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    -195.72651587355267,
+    -454.47596365170637
+   ],
+   "worldScale": [
+    0.9999987483024597,
+    0.9999987483024597
+   ],
+   "size": [
+    302.6009826660156,
+    141.95050048828125
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     932.9727172851562,
+     1103.501220703125,
+     1324.42626953125,
+     194.548095703125
+    ],
+    "anchorOffsetX": -195.7267608642578,
+    "anchorOffsetY": -454.4765319824219
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ],
+   "text": "一二三四五一二三四五一二三四五一二三四五一二三四五",
+   "fontSize": 34
+  },
+  {
+   "name": "Txt9",
+   "actorClass": "UITextActor",
+   "rootComponentClass": "UIText",
+   "isActive": true,
+   "parentName": "PnlOffset",
+   "depth": 20,
+   "drawOrder": 17,
+   "localPos": [
+    212.93739318847656,
+    -63.82844161987305
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    212.93712665526527,
+    -63.82836226241139
+   ],
+   "worldScale": [
+    0.9999987483024597,
+    0.9999987483024597
+   ],
+   "size": [
+    391.9292907714844,
+    106.66069793701172
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     1296.9727783203125,
+     730.4979858398438,
+     871.0980224609375,
+     602.8411254882812
+    ],
+    "anchorOffsetX": 212.93739318847656,
+    "anchorOffsetY": -63.82844161987305
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ],
+   "text": "一二三四五一二三四五一二三四五一二三四五一二三四五",
+   "fontSize": 31
+  },
+  {
+   "name": "Txt10",
+   "actorClass": "UITextActor",
+   "rootComponentClass": "UIText",
+   "isActive": true,
+   "parentName": "PnlOffset",
+   "depth": 21,
+   "drawOrder": 18,
+   "localPos": [
+    1034.6392822265625,
+    -112.3320541381836
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    1034.6379871711179,
+    -112.33191406886945
+   ],
+   "worldScale": [
+    0.9999987483024597,
+    0.9999987483024597
+   ],
+   "size": [
+    329.2073059082031,
+    175.32479858398438
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     2150.035400390625,
+     744.6694946289062,
+     80.75732421875,
+     520.0054321289062
+    ],
+    "anchorOffsetX": 1034.6392822265625,
+    "anchorOffsetY": -112.3320541381836
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ],
+   "text": "一二三四五一二三四五一二三四五一二三四五一二三四五",
+   "fontSize": 36
+  }
+ ],
+ "levelSequences": {
+  "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG2_3/Ani_CG2_3manhua_start.Ani_CG2_3manhua_start",
+  "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG2_3/Ani_CG2_3manhua_close.Ani_CG2_3manhua_close"
+ }
+}

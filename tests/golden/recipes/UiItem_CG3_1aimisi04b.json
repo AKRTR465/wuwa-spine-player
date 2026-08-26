@@ -1,0 +1,1912 @@
+{
+ "prefab": "UiItem_CG3_1aimisi04b",
+ "path": "Client/Content/Aki/UI/UIResources/UiCG/Prefabs/CG3_1/UiItem_CG3_1aimisi04b",
+ "rootSize": {
+  "w": 2560.0,
+  "h": 1440.0
+ },
+ "layers": [
+  {
+   "name": "UiItem_CG3_1aimisi04b",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": null,
+   "depth": 26,
+   "drawOrder": 0,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    0.0
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_0/Ani_CG_linnai_start.Ani_CG_linnai_start",
+    "hei": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_1/Ani_CG3_1heimu5z.Ani_CG3_1heimu5z"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "PnlCtrl",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG3_1aimisi04b",
+   "depth": 27,
+   "drawOrder": 1,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "worldPos": [
+    0.0,
+    0.0
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Shot01",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "PnlCtrl",
+   "depth": 28,
+   "drawOrder": 2,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    0.0
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -0.0015869140625,
+     null,
+     -0.0015869140625,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04a1",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "Shot01",
+   "depth": 29,
+   "drawOrder": 3,
+   "localPos": [
+    0.0,
+    -0.001067042350769043
+   ],
+   "localScale": [
+    1.0,
+    0.9999995827674866
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999996781349132
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     null,
+     670.0123901367188,
+     null,
+     669.9876098632812
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -0.001067042350769043
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04a0",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "aimisi04a1",
+   "depth": 30,
+   "drawOrder": 4,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999995231628418
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999992966653402
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04a00",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "aimisi04a0",
+   "depth": 31,
+   "drawOrder": 5,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999943375587463,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.7999954819678585,
+    0.7999992966653402
+   ],
+   "size": [
+    3229.11669921875,
+    1367.6640625
+   ],
+   "pivot": [
+    0.49961742758750916,
+    0.4992489814758301
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -341.5384521484375,
+     35.90802001953125,
+     -327.5750732421875,
+     36.42791748046875
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04a0",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG2_4Start_toumingdu.Ani_CG2_4Start_toumingdu",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG_Close_toumingdu.Ani_CG_Close_toumingdu"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04a1",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "aimisi04a1",
+   "depth": 32,
+   "drawOrder": 6,
+   "localPos": [
+    0.0,
+    -1.8626458597736928e-08
+   ],
+   "localScale": [
+    1.0,
+    0.9999995231628418
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536487944962534
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999992966653402
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04a11",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "aimisi04a1",
+   "depth": 33,
+   "drawOrder": 7,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999943375587463,
+    0.9999998211860657
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536487944962534
+   ],
+   "worldScale": [
+    0.7999954819678585,
+    0.7999991536143185
+   ],
+   "size": [
+    3576.33984375,
+    2064.82763671875
+   ],
+   "pivot": [
+    0.48685237765312195,
+    0.5213765501976013
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -460.416259765625,
+     -267.5535888671875,
+     -555.92041015625,
+     -357.2740478515625
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04a1",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG2_4Start_toumingdu.Ani_CG2_4Start_toumingdu",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG_Close_toumingdu.Ani_CG_Close_toumingdu"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04a2",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "aimisi04a1",
+   "depth": 34,
+   "drawOrder": 8,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999992251396179
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.799999058246857
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04a22",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "aimisi04a2",
+   "depth": 35,
+   "drawOrder": 9,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999943375587463,
+    0.9999998211860657
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.7999954819678585,
+    0.799998915195878
+   ],
+   "size": [
+    630.82470703125,
+    649.989501953125
+   ],
+   "pivot": [
+    0.5084269046783447,
+    0.4541058838367462
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     959.2733154296875,
+     365.174560546875,
+     969.9051513671875,
+     424.8359375
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04a2",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG2_4Start_toumingdu.Ani_CG2_4Start_toumingdu",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG_Close_toumingdu.Ani_CG_Close_toumingdu"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04a3",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "aimisi04a1",
+   "depth": 36,
+   "drawOrder": 10,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999986290931702
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999985814098907
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04a33",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "aimisi04a3",
+   "depth": 37,
+   "drawOrder": 11,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999943375587463,
+    0.9999998211860657
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.7999954819678585,
+    0.7999984383589969
+   ],
+   "size": [
+    549.463134765625,
+    548.88037109375
+   ],
+   "pivot": [
+    0.5109806656837463,
+    0.44787663221359253
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     999.236572265625,
+     416.9503173828125,
+     1011.303466796875,
+     474.1693115234375
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04a3",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG2_4Start_toumingdu.Ani_CG2_4Start_toumingdu",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG_Close_toumingdu.Ani_CG_Close_toumingdu"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04a4",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "aimisi04a1",
+   "depth": 38,
+   "drawOrder": 12,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999971389770508
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999973893174748
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04a44",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "aimisi04a4",
+   "depth": 39,
+   "drawOrder": 13,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999943375587463,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.7999954819678585,
+    0.7999973893174748
+   ],
+   "size": [
+    526.3778076171875,
+    570.9356689453125
+   ],
+   "pivot": [
+    0.5065449476242065,
+    0.44989094138145447
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     1013.3675537109375,
+     405.9231262207031,
+     1020.2578125,
+     463.1412048339844
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04a4",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG2_4Start_toumingdu.Ani_CG2_4Start_toumingdu",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG_Close_toumingdu.Ani_CG_Close_toumingdu"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04a5",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "aimisi04a1",
+   "depth": 40,
+   "drawOrder": 14,
+   "localPos": [
+    0.0,
+    2.9802333756379085e-07
+   ],
+   "localScale": [
+    1.0,
+    0.9999944567680359
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008533954747612428
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999952435511262
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04a55",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "aimisi04a5",
+   "depth": 41,
+   "drawOrder": 15,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999943375587463,
+    0.9999998211860657
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008533954747612428
+   ],
+   "worldScale": [
+    0.7999954819678585,
+    0.7999951005008292
+   ],
+   "size": [
+    374.4010009765625,
+    377.61968994140625
+   ],
+   "pivot": [
+    0.5208311080932617,
+    0.4399127662181854
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     1091.9915771484375,
+     531.1184692382812,
+     1093.6104736328125,
+     531.2619018554688
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04a5",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04",
+   "animation": null,
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG2_4Start_toumingdu.Ani_CG2_4Start_toumingdu",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG_Close_toumingdu.Ani_CG_Close_toumingdu"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04b2",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "aimisi04a1",
+   "depth": 42,
+   "drawOrder": 16,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999887943267822
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999907135999458
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04b22",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "aimisi04b2",
+   "depth": 43,
+   "drawOrder": 17,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999943375587463,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.7999954819678585,
+    0.7999907135999458
+   ],
+   "size": [
+    255.1300811767578,
+    258.09210205078125
+   ],
+   "pivot": [
+    0.484377384185791,
+    0.44140756130218506
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     1156.571533203125,
+     575.771240234375,
+     1148.301513671875,
+     606.13671875
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04b2",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG2_4Start_toumingdu.Ani_CG2_4Start_toumingdu",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG_Close_toumingdu.Ani_CG_Close_toumingdu"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04c1",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "aimisi04a1",
+   "depth": 44,
+   "drawOrder": 18,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999777674674988
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999818921160682
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04c11",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "aimisi04c1",
+   "depth": 45,
+   "drawOrder": 19,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999943375587463,
+    0.9999998211860657
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.7999954819678585,
+    0.7999817490681587
+   ],
+   "size": [
+    1764.241455078125,
+    1430.9833984375
+   ],
+   "pivot": [
+    0.4997904896736145,
+    0.5001322627067566
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     398.44140625,
+     4.7412109375,
+     397.3203125,
+     4.275390625
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04c1",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG2_4Start_toumingdu.Ani_CG2_4Start_toumingdu",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG_Close_toumingdu.Ani_CG_Close_toumingdu"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04c2",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "aimisi04a1",
+   "depth": 46,
+   "drawOrder": 20,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.999955415725708
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999640107298298
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04c22",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "aimisi04c2",
+   "depth": 47,
+   "drawOrder": 21,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999943375587463,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.7999954819678585,
+    0.7999640107298298
+   ],
+   "size": [
+    2184.370361328125,
+    1881.3546142578125
+   ],
+   "pivot": [
+    0.4873349368572235,
+    0.4969084858894348
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     215.4815673828125,
+     -226.4935302734375,
+     160.1512451171875,
+     -214.861083984375
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04c2",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG2_4Start_toumingdu.Ani_CG2_4Start_toumingdu",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG_Close_toumingdu.Ani_CG_Close_toumingdu"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04c3",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "aimisi04a1",
+   "depth": 48,
+   "drawOrder": 22,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999110102653503
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999284863758362
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04c33",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "aimisi04c3",
+   "depth": 49,
+   "drawOrder": 23,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999943375587463,
+    0.9999998211860657
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.7999954819678585,
+    0.7999283433374764
+   ],
+   "size": [
+    2750.19970703125,
+    2357.13037109375
+   ],
+   "pivot": [
+    0.49123671650886536,
+    0.5037499666213989
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -70.9974365234375,
+     -449.72607421875,
+     -119.1990966796875,
+     -467.404296875
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04c3",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG2_4Start_toumingdu.Ani_CG2_4Start_toumingdu",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG_Close_toumingdu.Ani_CG_Close_toumingdu"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04c4",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "aimisi04a1",
+   "depth": 50,
+   "drawOrder": 24,
+   "localPos": [
+    0.0,
+    -9.536746802041307e-06
+   ],
+   "localScale": [
+    1.0,
+    0.9998219013214111
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008612632877074576
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7998571992493659
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04c44",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "aimisi04c4",
+   "depth": 51,
+   "drawOrder": 25,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999943375587463,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008612632877074576
+   ],
+   "worldScale": [
+    0.7999954819678585,
+    0.7998571992493659
+   ],
+   "size": [
+    3038.93896484375,
+    2764.515625
+   ],
+   "pivot": [
+    0.52220219373703,
+    0.4701226055622101
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -307.3292236328125,
+     -744.510498046875,
+     -171.6065673828125,
+     -580.005126953125
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04c4",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG2_4Start_toumingdu.Ani_CG2_4Start_toumingdu",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG_Close_toumingdu.Ani_CG_Close_toumingdu"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04a5",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "aimisi04a1",
+   "depth": 52,
+   "drawOrder": 26,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9996439814567566
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7997148634149085
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04c55",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "aimisi04a5",
+   "depth": 53,
+   "drawOrder": 27,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999943375587463,
+    1.000000238418579
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.7999954819678585,
+    0.7997150540817899
+   ],
+   "size": [
+    3798.333984375,
+    3729.565185546875
+   ],
+   "pivot": [
+    0.5075692534446716,
+    0.47172674536705017
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -647.258544921875,
+     -1250.116455078125,
+     -591.072265625,
+     -1039.44873046875
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04c5",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG2_4Start_toumingdu.Ani_CG2_4Start_toumingdu",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG_Close_toumingdu.Ani_CG_Close_toumingdu"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04d",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "aimisi04a1",
+   "depth": 54,
+   "drawOrder": 28,
+   "localPos": [
+    0.0,
+    3.814698720816523e-05
+   ],
+   "localScale": [
+    1.0,
+    0.9992881417274475
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008231163158470216
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7994301917459936
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "aimisi04d1",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "aimisi04d",
+   "depth": 55,
+   "drawOrder": 29,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999943375587463,
+    1.0000001192092896
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008231163158470216
+   ],
+   "worldScale": [
+    0.7999954819678585,
+    0.7994302870454988
+   ],
+   "size": [
+    5564.06005859375,
+    4104.619140625
+   ],
+   "pivot": [
+    0.5021620988845825,
+    0.49980995059013367
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1503.2615966796875,
+     -1333.265869140625,
+     -1500.7952880859375,
+     -1331.353271484375
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04d",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG3_1/aimisi04/aimisi04",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG2_4Start_toumingdu.Ani_CG2_4Start_toumingdu",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG_Close_toumingdu.Ani_CG_Close_toumingdu"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "MatteCtrl",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG3_1aimisi04b",
+   "depth": 56,
+   "drawOrder": 30,
+   "localPos": [
+    0.0,
+    -2.6822095833267667e-07
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -2.6822095833267667e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "White",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 57,
+   "drawOrder": 31,
+   "localPos": [
+    0.0,
+    -1.7881399116959074e-07
+   ],
+   "localScale": [
+    1.100000023841858,
+    1.100000023841858
+   ],
+   "worldPos": [
+    0.0,
+    -4.470349495022674e-07
+   ],
+   "worldScale": [
+    1.100000023841858,
+    1.100000023841858
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 0.0
+  },
+  {
+   "name": "BlackA",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 58,
+   "drawOrder": 32,
+   "localPos": [
+    0.0,
+    719.9879760742188
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    719.9879758059978
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    150.0
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "anchors": {
+    "h": "Stretch",
+    "v": "Top",
+    "offsets": [
+     null,
+     0.011962890625,
+     null,
+     1289.988037109375
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -0.01202392578125
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "BlackB",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 59,
+   "drawOrder": 33,
+   "localPos": [
+    0.0,
+    -719.989501953125
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -719.9895022213459
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    150.0
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "anchors": {
+    "h": "Stretch",
+    "v": "Bottom",
+    "offsets": [
+     null,
+     1289.989501953125,
+     null,
+     0.010498046875
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": 0.010498046875
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "levelSequences": {
+  "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_0/Ani_CG_linnai_start.Ani_CG_linnai_start",
+  "hei": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG3_1/Ani_CG3_1heimu5z.Ani_CG3_1heimu5z"
+ }
+}

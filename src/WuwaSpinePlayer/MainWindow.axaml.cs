@@ -1,0 +1,173 @@
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Layout;
+using Avalonia.Markup.Xaml;
+using Avalonia.Media;
+using WuwaSpinePlayer.Render;
+
+namespace WuwaSpinePlayer;
+
+public partial class MainWindow : Window
+{
+    private AppStage? _stage;
+    private bool _panelCollapsed;
+
+    public MainWindow()
+    {
+        InitializeComponent();
+    }
+
+    private T? Find<T>(string name) where T : Control => this.FindControl<T>(name);
+
+    private void InitializeComponent()
+    {
+        AvaloniaXamlLoader.Load(this);
+        _stage = Find<AppStage>("Stage");
+        if (_stage == null) return;
+
+        _stage.BackendChanged += b =>
+        {
+            var l = Find<TextBlock>("BackendLabel"); if (l != null) l.Text = "backend: " + b;
+            var s = Find<TextBlock>("StatusLabel"); if (s != null) s.Text = b;
+        };
+        _stage.FpsChanged += f =>
+        {
+            var l = Find<TextBlock>("FpsLabel"); if (l != null) l.Text = $"fps: {f:F0}";
+            var t = Find<TextBlock>("TimeLabel");
+            if (t != null && _stage.Content != null) t.Text = $"t={_stage.Content.Time:0.0}";
+        };
+        _stage.ContentChanged += RebuildPanel;
+
+        // recipe picker (independent of config failures: stage already guards)
+        try
+        {
+            var box = Find<ComboBox>("RecipeBox");
+            if (box != null)
+            {
+                var names = RecipeIndex.Names(Config.Load().OutputDir);
+                box.ItemsSource = names;
+                box.SelectedItem = names.Contains(AppStage.RecipeName) ? AppStage.RecipeName : names.FirstOrDefault();
+                box.SelectionChanged += (_, _) =>
+                {
+                    if (box.SelectedItem is string n && n != AppStage.RecipeName)
+                        _stage.LoadRecipe(n);
+                };
+            }
+        }
+        catch { /* no config: picker stays empty, stage shows the test pattern */ }
+
+        var pause = Find<ToggleButton>("PauseButton");
+        if (pause != null) pause.IsCheckedChanged += (_, _) =>
+        {
+            if (_stage.Content != null) _stage.Content.Paused = pause.IsChecked == true;
+            pause.Content = pause.IsChecked == true ? "▶ 播放" : "⏸ 暂停";
+        };
+        var speed = Find<ComboBox>("SpeedBox");
+        if (speed != null) speed.SelectionChanged += (_, _) =>
+        {
+            if (_stage.Content != null && float.TryParse(((ComboBoxItem)speed.SelectedItem!).Content!.ToString(), out var v))
+                _stage.Content.Speed = v;
+        };
+        var zoom = Find<ComboBox>("ZoomBox");
+        if (zoom != null) zoom.SelectionChanged += (_, _) =>
+        {
+            if (_stage.Content != null && float.TryParse(((ComboBoxItem)zoom.SelectedItem!).Content!.ToString(), out var v))
+                _stage.Content.Zoom = v;
+        };
+        var collapse = Find<Button>("CollapseButton");
+        if (collapse != null) collapse.Click += (_, _) =>
+        {
+            _panelCollapsed = !_panelCollapsed;
+            var panel = Find<Border>("LayerPanel");
+            if (panel != null) panel.Width = _panelCollapsed ? 36 : 300;
+            collapse.Content = _panelCollapsed ? "+" : "—";
+        };
+    }
+
+    /// <summary>Rebuild the layer panel rows from the current content.</summary>
+    private void RebuildPanel()
+    {
+        var items = Find<ItemsControl>("LayerItems");
+        var count = Find<TextBlock>("LayerCountLabel");
+        var content = _stage?.Content;
+        if (items == null) return;
+        if (content == null) { items.ItemsSource = null; if (count != null) count.Text = "图层"; return; }
+
+        if (count != null) count.Text = $"图层 ({content.DrawableLayerCount})";
+        var rows = new List<Control>();
+        // panel shows draw order (top of list = drawn last = visually on top)
+        foreach (var layer in content.Layers.OrderByDescending(l => l.DrawOrder))
+            rows.Add(BuildRow(content, layer));
+        items.ItemsSource = rows;
+    }
+
+    private Control BuildRow(StageContent content, Layer layer)
+    {
+        var eye = new ToggleButton
+        {
+            IsChecked = !layer.Hidden,
+            Content = !layer.Hidden ? "◆" : "◇",
+            Padding = new Avalonia.Thickness(6, 0),
+            Background = Brushes.Transparent,
+            BorderThickness = new Avalonia.Thickness(0),
+            Foreground = !layer.Hidden ? new SolidColorBrush(Color.Parse("#22D3EE")) : new SolidColorBrush(Color.Parse("#55636E")),
+            VerticalAlignment = VerticalAlignment.Center,
+        };
+        eye.IsCheckedChanged += (_, _) =>
+        {
+            content.SetLayerHidden(layer, eye.IsChecked != true);
+            eye.Content = eye.IsChecked == true ? "◆" : "◇";
+            eye.Foreground = eye.IsChecked == true
+                ? new SolidColorBrush(Color.Parse("#22D3EE")) : new SolidColorBrush(Color.Parse("#55636E"));
+        };
+
+        var name = new TextBlock
+        {
+            Text = $"{layer.Name}  [{layer.KindLabel}]",
+            Foreground = new SolidColorBrush(Color.Parse("#D7E3EA")),
+            FontSize = 13,
+            VerticalAlignment = VerticalAlignment.Center,
+            TextTrimming = Avalonia.Media.TextTrimming.CharacterEllipsis,
+        };
+        var head = new DockPanel();
+        DockPanel.SetDock(eye, Dock.Left);
+        head.Children.Add(eye);
+        head.Children.Add(name);
+
+        var body = new StackPanel { Spacing = 2 };
+        body.Children.Add(head);
+
+        var spine = content.SpineLayers.FirstOrDefault(e => ReferenceEquals(e.Layer, layer));
+        if (spine != null && spine.Animations.Count > 0)
+        {
+            var anims = new ComboBox
+            {
+                ItemsSource = spine.Animations,
+                SelectedItem = spine.CurrentAnim,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                FontSize = 12,
+            };
+            anims.SelectionChanged += (_, _) =>
+            {
+                if (anims.SelectedItem is string a && a != spine.CurrentAnim)
+                    content.SetLayerAnimation(spine, a);
+            };
+            body.Children.Add(anims);
+        }
+
+        body.Children.Add(new TextBlock
+        {
+            Text = $"#{layer.DrawOrder}  {layer.Blend}  α={layer.EffAlpha:0.###}  pos=({layer.Wx:0.#},{layer.Wy:0.#})",
+            Foreground = new SolidColorBrush(Color.Parse("#6E7F8C")),
+            FontSize = 11,
+        });
+
+        return new Border
+        {
+            Child = body,
+            Padding = new Avalonia.Thickness(8, 5),
+            BorderBrush = new SolidColorBrush(Color.Parse("#1E2A38")),
+            BorderThickness = new Avalonia.Thickness(0, 0, 0, 1),
+        };
+    }
+}

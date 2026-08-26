@@ -1,0 +1,2118 @@
+{
+ "prefab": "UiItem_CG2_1Brant_qte",
+ "path": "Client/Content/Aki/UI/UIResources/UiCG/Prefabs/CG2_1/UiItem_CG2_1Brant_qte",
+ "rootSize": {
+  "w": 2560.0,
+  "h": 1440.0
+ },
+ "layers": [
+  {
+   "name": "UiItem_CG2_1Brant_qte",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": null,
+   "depth": 2,
+   "drawOrder": 0,
+   "localPos": [
+    0.0,
+    -1.7881393432617188e-07
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -1.7881393432617188e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start01": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG2_1/Ani_CG2_1Bulante_Start.Ani_CG2_1Bulante_Start"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "PnlCtrl",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG2_1Brant_qte",
+   "depth": 3,
+   "drawOrder": 1,
+   "localPos": [
+    0.0,
+    -2.384184938364342e-07
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -4.172324281626061e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Shot01",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "PnlCtrl",
+   "depth": 4,
+   "drawOrder": 2,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -4.172324281626061e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.000244140625,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -0.0001220703125,
+     null,
+     -0.0001220703125,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "black",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "Shot01",
+   "depth": 5,
+   "drawOrder": 3,
+   "localPos": [
+    0.0,
+    -2.9801958589814603e-07
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -7.152520140607521e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.000244140625,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "White",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "black",
+   "depth": 6,
+   "drawOrder": 4,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.100000023841858,
+    1.100000023841858
+   ],
+   "worldPos": [
+    0.0,
+    -7.152520140607521e-07
+   ],
+   "worldScale": [
+    1.100000023841858,
+    1.100000023841858
+   ],
+   "size": [
+    2560.000244140625,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 0.0
+  },
+  {
+   "name": "BlackA",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "black",
+   "depth": 7,
+   "drawOrder": 5,
+   "localPos": [
+    0.0,
+    719.9947509765625
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    719.9947502613105
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.000244140625,
+    50.0
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "anchors": {
+    "h": "Stretch",
+    "v": "Top",
+    "offsets": [
+     null,
+     0.0052490234375,
+     null,
+     1389.9947509765625
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -0.0052490234375
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "BlackB",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "black",
+   "depth": 8,
+   "drawOrder": 6,
+   "localPos": [
+    0.0,
+    -719.9947509765625
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -719.9947516918145
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.000244140625,
+    50.0
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "anchors": {
+    "h": "Stretch",
+    "v": "Bottom",
+    "offsets": [
+     null,
+     1389.9947509765625,
+     null,
+     0.0052490234375
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": 0.0052490234375
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "bulante",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "Shot01",
+   "depth": 9,
+   "drawOrder": 7,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999988675117493,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -4.172324281626061e-07
+   ],
+   "worldScale": [
+    0.9999988675117493,
+    1.0
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     1230.0001220703125,
+     null,
+     1230.0001220703125,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "bulante1_1",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "bulante",
+   "depth": 10,
+   "drawOrder": 8,
+   "localPos": [
+    0.0,
+    -1.3074400424957275
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -1.3074404597281557
+   ],
+   "worldScale": [
+    0.9999988675117493,
+    1.0
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     null,
+     1.3074417114257812,
+     null,
+     -1.3074417114257812
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -1.3074400424957275
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "bulante1_1a",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "bulante1_1",
+   "depth": 11,
+   "drawOrder": 9,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999008178710938
+   ],
+   "worldPos": [
+    0.0,
+    -1.3074404597281557
+   ],
+   "worldScale": [
+    0.9999988675117493,
+    0.9999008178710938
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "UISpineActor11",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "bulante1_1a",
+   "depth": 12,
+   "drawOrder": 10,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -1.3074404597281557
+   ],
+   "worldScale": [
+    0.9999988675117493,
+    0.9999008178710938
+   ],
+   "size": [
+    2559.61181640625,
+    1439.3641357421875
+   ],
+   "pivot": [
+    0.5001896023750305,
+    0.503203272819519
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -0.2896728515625,
+     4.9285888671875,
+     0.6810302734375,
+     -4.292724609375
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_1/CG2_1Bulante_3/bulante1b",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_1/CG2_1Bulante_3/bulante_qte2",
+   "animation": "qte1",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "bulante2_1",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "bulante",
+   "depth": 13,
+   "drawOrder": 11,
+   "localPos": [
+    0.0,
+    -0.0010670421179383993
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.001067459350366562
+   ],
+   "worldScale": [
+    0.9999988675117493,
+    1.0
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -0.001067042350769043
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "bulante2_1a",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "bulante2_1",
+   "depth": 14,
+   "drawOrder": 12,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999008178710938
+   ],
+   "worldPos": [
+    0.0,
+    -0.001067459350366562
+   ],
+   "worldScale": [
+    0.9999988675117493,
+    0.9999008178710938
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "UISpineActor12",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "bulante2_1a",
+   "depth": 15,
+   "drawOrder": 13,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.001067459350366562
+   ],
+   "worldScale": [
+    0.9999988675117493,
+    0.9999008178710938
+   ],
+   "size": [
+    3623.45361328125,
+    1526.143310546875
+   ],
+   "pivot": [
+    0.40826383233070374,
+    0.4998711347579956
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -531.7252197265625,
+     -43.0716552734375,
+     -531.7252197265625,
+     -43.0716552734375
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_1/CG2_1Bulante_3/bulante2b",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_1/CG2_1Bulante_3/bulante_qte2",
+   "animation": null,
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "bulante3_1",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "bulante",
+   "depth": 16,
+   "drawOrder": 14,
+   "localPos": [
+    0.0,
+    -0.0010670421179383993
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.001067459350366562
+   ],
+   "worldScale": [
+    0.9999988675117493,
+    1.0
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -0.001067042350769043
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "bulante3_1a",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "bulante3_1",
+   "depth": 17,
+   "drawOrder": 15,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999008178710938
+   ],
+   "worldPos": [
+    0.0,
+    -0.001067459350366562
+   ],
+   "worldScale": [
+    0.9999988675117493,
+    0.9999008178710938
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "UISpineActor13",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "bulante3_1a",
+   "depth": 18,
+   "drawOrder": 16,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.001067459350366562
+   ],
+   "worldScale": [
+    0.9999988675117493,
+    0.9999008178710938
+   ],
+   "size": [
+    3192.584228515625,
+    2826.52001953125
+   ],
+   "pivot": [
+    0.49178794026374817,
+    0.41756293177604675
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -316.29052734375,
+     -693.260009765625,
+     -316.29052734375,
+     -693.260009765625
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_1/CG2_1Bulante_3/bulante3b",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_1/CG2_1Bulante_3/bulante_qte2",
+   "animation": null,
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "PnlFilter",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "bulante",
+   "depth": 19,
+   "drawOrder": 17,
+   "localPos": [
+    0.0,
+    -4.470348358154297e-07
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -8.642672639780358e-07
+   ],
+   "worldScale": [
+    0.9999988675117493,
+    1.0
+   ],
+   "size": [
+    3200.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -319.9984130859375,
+     null,
+     -319.9984130859375,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -4.4703938328893855e-07
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "T_Filter",
+   "actorClass": "UITextureActor",
+   "rootComponentClass": "UITexture",
+   "isActive": true,
+   "parentName": "PnlFilter",
+   "depth": 20,
+   "drawOrder": 18,
+   "localPos": [
+    -5.960464477539063e-08,
+    3.725244539509731e-07
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    -5.960457727383073e-08,
+    -4.917428100270627e-07
+   ],
+   "worldScale": [
+    0.9999988675117493,
+    1.0
+   ],
+   "size": [
+    3200.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "texture": "Client/Content/Aki/UI/UIResources/Common/Image/T_CommonDefault_UI"
+  },
+  {
+   "name": "bulante4_1",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "bulante",
+   "depth": 21,
+   "drawOrder": 19,
+   "localPos": [
+    0.0,
+    -0.0010670421179383993
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.001067459350366562
+   ],
+   "worldScale": [
+    0.9999988675117493,
+    1.0
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -0.001067042350769043
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "bulante4_1a",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "bulante4_1",
+   "depth": 22,
+   "drawOrder": 20,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999006986618042
+   ],
+   "worldPos": [
+    0.0,
+    -0.001067459350366562
+   ],
+   "worldScale": [
+    0.9999988675117493,
+    0.9999006986618042
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "UISpineActor14",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "bulante4_1a",
+   "depth": 23,
+   "drawOrder": 21,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.001067459350366562
+   ],
+   "worldScale": [
+    0.9999988675117493,
+    0.9999006986618042
+   ],
+   "size": [
+    3485.462646484375,
+    1865.552001953125
+   ],
+   "pivot": [
+    0.48674118518829346,
+    0.432079017162323
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -462.729736328125,
+     -212.7760009765625,
+     -462.729736328125,
+     -212.7760009765625
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_1/CG2_1Bulante_3/bulante4b",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_1/CG2_1Bulante_3/bulante_qte2",
+   "animation": null,
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "PnlEffect",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "bulante",
+   "depth": 24,
+   "drawOrder": 22,
+   "localPos": [
+    2.288814721396193e-05,
+    -0.0010670460760593414
+   ],
+   "localScale": [
+    0.8000015616416931,
+    0.8000007271766663
+   ],
+   "worldPos": [
+    2.2888121293404128e-05,
+    -0.001067463308487504
+   ],
+   "worldScale": [
+    0.800000655649324,
+    0.8000007271766663
+   ],
+   "size": [
+    3200.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -319.9984130859375,
+     0.00103759765625,
+     -319.9984130859375,
+     -0.00103759765625
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -0.0010670461924746633
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Fx_Fire01",
+   "actorClass": "UINiagaraActor",
+   "rootComponentClass": "UINiagara",
+   "isActive": true,
+   "parentName": "PnlEffect",
+   "depth": 25,
+   "drawOrder": 23,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.7499997019767761,
+    0.7499997615814209
+   ],
+   "worldPos": [
+    2.2888121293404128e-05,
+    -0.001067463308487504
+   ],
+   "worldScale": [
+    0.6000002533182185,
+    0.600000354647463
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     1550.0,
+     null,
+     1550.0,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Fx_Fire02",
+   "actorClass": "UINiagaraActor",
+   "rootComponentClass": "UINiagara",
+   "isActive": true,
+   "parentName": "PnlEffect",
+   "depth": 26,
+   "drawOrder": 24,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999991059303284,
+    0.9999995231628418
+   ],
+   "worldPos": [
+    2.2888121293404128e-05,
+    -0.001067463308487504
+   ],
+   "worldScale": [
+    0.7999999403930005,
+    0.800000345706593
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     1550.0,
+     670.0,
+     1550.0,
+     670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Fx_Fire03",
+   "actorClass": "UINiagaraActor",
+   "rootComponentClass": "UINiagara",
+   "isActive": true,
+   "parentName": "PnlEffect",
+   "depth": 27,
+   "drawOrder": 25,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0749993324279785,
+    1.0749996900558472
+   ],
+   "worldPos": [
+    2.2888121293404128e-05,
+    -0.001067463308487504
+   ],
+   "worldScale": [
+    0.8600001707649684,
+    0.8600005337593686
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "bulante5_1",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "bulante",
+   "depth": 28,
+   "drawOrder": 26,
+   "localPos": [
+    0.0,
+    -0.0010670421179383993
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.001067459350366562
+   ],
+   "worldScale": [
+    0.9999988675117493,
+    1.0
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -0.001067042350769043
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "bulante5_1a",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "bulante5_1",
+   "depth": 29,
+   "drawOrder": 27,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    0.9999006986618042
+   ],
+   "worldPos": [
+    0.0,
+    -0.001067459350366562
+   ],
+   "worldScale": [
+    0.9999988675117493,
+    0.9999006986618042
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "UISpineActor15",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "bulante5_1a",
+   "depth": 30,
+   "drawOrder": 28,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.001067459350366562
+   ],
+   "worldScale": [
+    0.9999988675117493,
+    0.9999006986618042
+   ],
+   "size": [
+    3790.068359375,
+    3790.0673828125
+   ],
+   "pivot": [
+    0.49899137020111084,
+    0.5000001788139343
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -615.0325927734375,
+     -1175.03369140625,
+     -615.0325927734375,
+     -1175.03369140625
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_1/CG2_1Bulante_3/bulante5b",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_1/CG2_1Bulante_3/bulante_qte2",
+   "animation": null,
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "BlackCtrl",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "bulante",
+   "depth": 31,
+   "drawOrder": 29,
+   "localPos": [
+    0.0,
+    2.270653283176216e-07
+   ],
+   "localScale": [
+    0.8000015616416931,
+    0.8000006079673767
+   ],
+   "worldPos": [
+    0.0,
+    -1.9016709984498448e-07
+   ],
+   "worldScale": [
+    0.800000655649324,
+    0.8000006079673767
+   ],
+   "size": [
+    3200.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1550.0,
+     -670.0,
+     -1550.0,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": 2.384185791015625e-07
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "BlackA",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "BlackCtrl",
+   "depth": 32,
+   "drawOrder": 30,
+   "localPos": [
+    0.0,
+    679.9967651367188
+   ],
+   "localScale": [
+    0.9999985098838806,
+    0.9999998211860657
+   ],
+   "worldPos": [
+    0.0,
+    543.9978253350573
+   ],
+   "worldScale": [
+    0.7999994635554515,
+    0.8000004649161205
+   ],
+   "size": [
+    3200.0,
+    450.0
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "anchors": {
+    "h": null,
+    "v": "Bottom",
+    "offsets": [
+     null,
+     -409.996826171875,
+     null,
+     1399.996826171875
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": 1399.996826171875
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "BlackB",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "BlackCtrl",
+   "depth": 33,
+   "drawOrder": 31,
+   "localPos": [
+    0.0,
+    -679.9959716796875
+   ],
+   "localScale": [
+    0.9999985098838806,
+    0.9999998211860657
+   ],
+   "worldPos": [
+    0.0,
+    -543.9971909492842
+   ],
+   "worldScale": [
+    0.7999994635554515,
+    0.8000004649161205
+   ],
+   "size": [
+    3200.0,
+    450.0
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "anchors": {
+    "h": null,
+    "v": "Top",
+    "offsets": [
+     null,
+     1399.9959716796875,
+     null,
+     -409.9959716796875
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -1399.9959716796875
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "MatteCtrl",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "Shot01",
+   "depth": 34,
+   "drawOrder": 32,
+   "localPos": [
+    0.0,
+    -5.960428097750992e-07
+   ],
+   "localScale": [
+    1.0,
+    1.0000001192092896
+   ],
+   "worldPos": [
+    0.0,
+    -1.0132752379377052e-06
+   ],
+   "worldScale": [
+    1.0,
+    1.0000001192092896
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -5.960464477539062e-07
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "BlackA",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 35,
+   "drawOrder": 33,
+   "localPos": [
+    0.0,
+    719.9947509765625
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    719.99483579335
+   ],
+   "worldScale": [
+    1.0,
+    1.0000001192092896
+   ],
+   "size": [
+    2560.0,
+    20.0
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "anchors": {
+    "h": "Stretch",
+    "v": "Top",
+    "offsets": [
+     null,
+     0.0052490234375,
+     null,
+     1419.9947509765625
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -0.0052490234375
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "BlackB",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 36,
+   "drawOrder": 34,
+   "localPos": [
+    0.0,
+    -719.9947509765625
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -719.9948378199005
+   ],
+   "worldScale": [
+    1.0,
+    1.0000001192092896
+   ],
+   "size": [
+    2560.0,
+    20.0
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "anchors": {
+    "h": "Stretch",
+    "v": "Bottom",
+    "offsets": [
+     null,
+     1419.9947509765625,
+     null,
+     0.0052490234375
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": 0.0052490234375
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "MatteCtrl",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG2_1Brant_qte",
+   "depth": 37,
+   "drawOrder": 35,
+   "localPos": [
+    0.0,
+    -2.6822095833267667e-07
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -4.4703489265884855e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "White",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 38,
+   "drawOrder": 36,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -4.4703489265884855e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 0.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "BlackA",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 39,
+   "drawOrder": 37,
+   "localPos": [
+    0.0,
+    719.9947509765625
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    719.9947505295277
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    50.0
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "anchors": {
+    "h": "Stretch",
+    "v": "Top",
+    "offsets": [
+     null,
+     0.0052490234375,
+     null,
+     1389.9947509765625
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -0.0052490234375
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "BlackB",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 40,
+   "drawOrder": 38,
+   "localPos": [
+    0.0,
+    -719.9947509765625
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -719.9947514235973
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    50.0
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "anchors": {
+    "h": "Stretch",
+    "v": "Bottom",
+    "offsets": [
+     null,
+     1389.9947509765625,
+     null,
+     0.0052490234375
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": 0.0052490234375
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "levelSequences": {
+  "start01": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG2_1/Ani_CG2_1Bulante_Start.Ani_CG2_1Bulante_Start"
+ }
+}

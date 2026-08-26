@@ -1,0 +1,775 @@
+{
+ "prefab": "UiItem_CG2_0Kelaita",
+ "path": "Client/Content/Aki/UI/UIResources/UiCG/Prefabs/CG2_0/UiItem_CG2_0Kelaita",
+ "rootSize": {
+  "w": 2560.0,
+  "h": 1440.0
+ },
+ "layers": [
+  {
+   "name": "UiItem_CG2_0Kelaita",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": null,
+   "depth": 2,
+   "drawOrder": 0,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    0.0
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG2_0/Ani_CG2_0Kelaita_Shot1.Ani_CG2_0Kelaita_Shot1",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG2_0/Ani_CG2_0_Kelaita_Close.Ani_CG2_0_Kelaita_Close"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "PnlCtrl",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG2_0Kelaita",
+   "depth": 3,
+   "drawOrder": 1,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "worldPos": [
+    0.0,
+    0.0
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Shot01",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "PnlCtrl",
+   "depth": 4,
+   "drawOrder": 2,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    0.0
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -0.0015869140625,
+     null,
+     -0.0015869140625,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Kelaita1_1",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "Shot01",
+   "depth": 5,
+   "drawOrder": 3,
+   "localPos": [
+    0.0,
+    -0.001067042350769043
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     null,
+     670.0123901367188,
+     null,
+     669.9876098632812
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -0.001067042350769043
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Kelaita1_3a",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "Kelaita1_1",
+   "depth": 6,
+   "drawOrder": 4,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999989867210388,
+    0.9999000430107117
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.7999992012977479,
+    0.7999200463283067
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "spine_Kelaita1_3",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "Kelaita1_3a",
+   "depth": 7,
+   "drawOrder": 5,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0000001192092896,
+    0.9999995231628418
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.7999992966650844,
+    0.7999196648967051
+   ],
+   "size": [
+    2675.623046875,
+    2068.1728515625
+   ],
+   "pivot": [
+    0.401949405670166,
+    0.4649890065193176
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     1280.016845703125,
+     -366.63836669921875,
+     -1395.63671875,
+     -261.53448486328125
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_0/CG2_0Kelaita/j_kelaita_3-data",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_0/CG2_0Kelaita/j_kelaita_1-atlas",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Kelaita1_2a",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "Kelaita1_1",
+   "depth": 8,
+   "drawOrder": 6,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999995827674866,
+    0.999950110912323
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.7999996781349132,
+    0.7999601006501926
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "spine_Kelaita1_2",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "Kelaita1_2a",
+   "depth": 9,
+   "drawOrder": 7,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999998211860657,
+    0.9999995231628418
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.7999995350838234,
+    0.7999597191994916
+   ],
+   "size": [
+    1614.050537109375,
+    1802.416259765625
+   ],
+   "pivot": [
+    -5.6722346926108e-06,
+    0.4998844563961029
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     1280.0108642578125,
+     -180.76226806640625,
+     -334.0582275390625,
+     -181.65399169921875
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_0/CG2_0Kelaita/j_kelaita_2-data",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_0/CG2_0Kelaita/j_kelaita_1-atlas",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Kelaita1_1a",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "Kelaita1_1",
+   "depth": 10,
+   "drawOrder": 8,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999997615814209,
+    0.9999751448631287
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.7999998211860628,
+    0.7999801278111356
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "spine_Kelaita1_1",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "Kelaita1_1a",
+   "depth": 11,
+   "drawOrder": 9,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999997615814209,
+    0.9999991059303284
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.7999996304512422,
+    0.7999794125731654
+   ],
+   "size": [
+    1659.688720703125,
+    1801.802978515625
+   ],
+   "pivot": [
+    0.9640001654624939,
+    0.4993903934955597
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     450.1572265625,
+     -180.9014892578125,
+     450.1572265625,
+     -180.9014892578125
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_0/CG2_0Kelaita/j_kelaita_1-data",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_0/CG2_0Kelaita/j_kelaita_1-atlas",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "MatteCtrl",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG2_0Kelaita",
+   "depth": 12,
+   "drawOrder": 10,
+   "localPos": [
+    0.0,
+    -2.6822095833267667e-07
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -2.6822095833267667e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "White",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 13,
+   "drawOrder": 11,
+   "localPos": [
+    0.0,
+    -1.7881399116959074e-07
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -4.470349495022674e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 0.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "BlackA",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 14,
+   "drawOrder": 12,
+   "localPos": [
+    0.0,
+    719.9883422851562
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    719.9883420169353
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    150.0
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "anchors": {
+    "h": "Stretch",
+    "v": "Top",
+    "offsets": [
+     null,
+     0.01171875,
+     null,
+     1289.98828125
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -0.01165771484375
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "BlackB",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 15,
+   "drawOrder": 13,
+   "localPos": [
+    0.0,
+    -719.9898071289062
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -719.9898073971272
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    150.0
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "anchors": {
+    "h": "Stretch",
+    "v": "Bottom",
+    "offsets": [
+     null,
+     1289.98974609375,
+     null,
+     0.01019287109375
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": 0.01019287109375
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "levelSequences": {
+  "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG2_0/Ani_CG2_0Kelaita_Shot1.Ani_CG2_0Kelaita_Shot1",
+  "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG2_0/Ani_CG2_0_Kelaita_Close.Ani_CG2_0_Kelaita_Close"
+ }
+}

@@ -1,0 +1,56 @@
+using Avalonia;
+
+namespace WuwaSpinePlayer;
+
+internal static class Program
+{
+    [STAThread]
+    public static int Main(string[] args)
+    {
+        var cmd = args.FirstOrDefault(a => !a.StartsWith("--")) ?? "";
+        AppStage.ForceCpu = args.Contains("--cpu", StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i + 1 < args.Length; i++)
+            if (args[i] is "--r" or "--recipe") AppStage.RecipeName = args[i + 1];
+
+        if (cmd is "version" or "--version")
+        {
+            Console.WriteLine("WuwaSpinePlayer 0.3 M3");
+            return 0;
+        }
+        if (cmd == "extract")
+        {
+            var only = args.SkipWhile(a => a != "extract").Skip(1).FirstOrDefault(a => !a.StartsWith("--"));
+            var cfg = Config.Load();
+            return Unpacker.Run(cfg, only);
+        }
+        if (cmd == "recipe-test")
+        {
+            var rest = args.SkipWhile(a => a != "recipe-test").Skip(1).ToList();
+            return RecipeGoldenTest.Run(rest);
+        }
+        if (cmd == "spine-smoke")
+        {
+            var rest = args.SkipWhile(a => a != "spine-smoke").Skip(1).ToList();
+            return Render.SpineSmoke.Run(rest);
+        }
+        if (cmd == "compose-smoke")
+        {
+            var rest = args.SkipWhile(a => a != "compose-smoke").Skip(1).ToList();
+            return Render.ComposeSmoke.Run(rest);
+        }
+        if (cmd == "shot")
+        {
+            Console.Error.WriteLine("shot: not implemented yet (M4)");
+            return 2;
+        }
+
+        // app mode (default)
+        BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        return 0;
+    }
+
+    public static AppBuilder BuildAvaloniaApp()
+        => AppBuilder.Configure<App>()
+            .UsePlatformDetect()
+            .LogToTrace();
+}

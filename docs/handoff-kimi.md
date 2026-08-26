@@ -1,0 +1,180 @@
+# Kimi 交接文档 — WuwaSpinePlayer 原生重写（2026-08-26，M3 已收官）
+
+## 项目一句话
+
+把 `F:\deeplearning\spine-player\cg_toolbox`（.NET10 exe + WebView2 内嵌网页播放器，40MB）
+重写为本仓库的**纯原生 C# 单文件 exe**：Avalonia 12 + SkiaSharp 4 + spine-csharp 4.1.56
+(vendor) + CUE4Parse 解包，GPU 优先/CPU 回退渲染，跳过 UINiagara 粒子。
+目标排序：依赖少 > 系统要求低 > 包体小。方案全文 + 决策记录：`docs/rewrite-plan.md`（先读）。
+
+## 仓库布局
+
+```
+F:\deeplearning\spine-player\wuwa-spine-player\
+├── docs/rewrite-plan.md          方案 v2 + M0 审计结果 + 决策记录（必读）
+├── src/SpineRuntime/             spine-csharp 4.1.56 直编（只 glob vendor 源码）
+├── src/WuwaSpinePlayer/
+│   ├── Program.cs                CLI: (空)=app / extract / recipe-test / spine-smoke / version；--cpu 全局开关；app 模式 --r 选配方
+│   ├── App.axaml(.cs) / MainWindow.axaml(.cs)   Avalonia 壳（HUD 浅字 #E8E8E8 配 #B0000000 底）
+│   ├── AppStage.cs               双后端舞台 + 帧泵（后台线程 InvokeAsync，见坑表）
+│   ├── TestPattern.cs            测试图案（内容加载失败时的回退）
+│   ├── Toolbox/                  M1 移植：Config / Unpacker / RecipeBuilder / TextureExport / RecipeGoldenTest
+│   └── Render/                   M2：SkiaSpineRenderer / AssetStore / StageContent / SpineSmoke
+├── tests/golden/                 227 份配方金标准 + prefab_list.txt
+└── vendor/spine-runtimes/        spine-csharp + spine-monogame（@77a5db0, 4.1.56；.git 已剥）
+```
+
+## 构建与运行（本机 dotnet 在用户目录！）
+
+```bash
+DOTNET="$LOCALAPPDATA/Microsoft/dotnet/dotnet.exe"     # Program Files 的 dotnet 没有 SDK
+"$DOTNET" build src/WuwaSpinePlayer/WuwaSpinePlayer.csproj
+BIN=src/WuwaSpinePlayer/bin/Debug/net10.0-windows/WuwaSpinePlayer.exe
+
+"$BIN" recipe-test                # M1 验收：pass=227 fail=0
+"$BIN" spine-smoke --r UiItem_CG1_3Anke_F --t 1.5 --out build/x.png
+"$BIN" --r UiItem_CG1_3Anke_F     # GPU 舞台（默认配方 Anke_F）
+"$BIN" --cpu                      # 强制 CPU 光栅
+```
+
+config.json（放 exe 旁）现指向旧解包树做验证：
+`PaksDir=D:\Wuthering Waves\...\Paks`，`OutputDir=F:\deeplearning\spine-player\cg_toolbox\test_output`（227 配方+资产齐全）。
+
+发布（28.7MB，M0 实测参数，别丢 `-p:DebugSymbols=false` 否则混入 105MB 原生 pdb）：
+```
+publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
+  -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+  -p:PublishTrimmed=true -p:TrimMode=partial -p:DebugType=none -p:DebugSymbols=false
+```
+
+## 已完成（可信）
+
+- **M0**：骨架+审计。实测 28.7MB（预估 26-32 内）。Avalonia 12.1.1 / SkiaSharp 4.151.1 /
+  CUE4Parse 1.2.2.202608。双后端 smoke 通过。
+- **M1**：toolbox 移植完毕。去 Niagara（-813 行 C#）；**新增 LevelSequence 导出**
+  （旧 exe 的历史缺口）；TextureExport 改 Skia PNG；GoldenTest 路径参数化 + 金标准入仓。
+  **`recipe-test` 227/227 全绿**。
+- **M2**：渲染内核 + 舞台集成，**已验收**（2026-08-26）。
+  - 对拍：新 spine-smoke CPU 光栅 vs 旧 cgplayer headless 截图，四帧
+    t=0/0.5/1.0/1.5 **L1 = 1.54/1.71/1.75/1.78**（基线要求个位数，肉眼一致）。
+    对比法：旧图 1280x760 窗口截图 crop `(0,20,1280,740)`（m2_old_anke.png 是
+    1280x800 crop `(0,40,1280,760)`）；新图 2560x1440 resize 1280x720，PIL L1。
+  - 舞台双后端各验一遍：GPU(canvas lease) 与 CPU(writeablebitmap) 均正确出图、
+    动画播放、HUD 可读（浅字）；GPU 满窗（DPI 缩放正确合成）、无 demote。
+  - 实测帧率（Debug 构建）：GPU ~47-62fps，CPU ~14fps。CPU 慢在 82 槽×每帧
+    精确尺寸数组分配 + 全图 memcpy 上传——**M3/M4 再优化，非正确性问题**。
+
+## M2 三个真实根因（修复均已验证，别再重查）
+
+1. **AssetStore 双重预乘**。旧代码 `SKBitmap.Decode`（已输出 premul 字节）→
+   `CopyTo`（不做 alphaType 转换）→ 手写 unsafe 循环又 `rgb*=a/255`，半透明纹素
+   变暗 ~a/255 倍，additive 光柱比旧播放器暗 6~23 倍。**修复**：`SkiaTextureLoader.Load`
+   直接 `SKImage.FromEncodedData`（解码即 premul，与 canvas 2D 行为一致）。
+2. **DrawVertices 计数推断**。SkiaSharp 4.151 的 `canvas.DrawVertices(vmode, SKPoint[]...)`
+   数组重载**按 array.Length 推断顶点/索引数**；渲染器曾用 grow-only 复用缓冲，小 mesh
+   画在大 mesh 之后把尾部残留顶点+UV 连成垃圾三角形（additive 白色放射纹）。
+   **修复**：每槽分配精确尺寸数组。该 SkiaSharp 版本**没有 span 重载**，别走回头路。
+3. **舞台 canvas 矩阵逐帧累积**（黑屏根因）。CPU surface 的 SKCanvas 跨帧复用，
+   StageContent.Draw 每帧 `Translate+Scale` 不复位 → 第 N 帧内容被缩放 0.5^N 倍，
+   ~tick30 后塌成亚像素点 = 全黑。**修复**：整帧包 `Save/Restore`。
+   **不能 `ResetMatrix`**：GPU lease canvas 自带 Avalonia DIP→物理像素缩放，
+   Reset 会把它抹掉（内容只占 1/scale² 窗口左上角）。
+
+旧文档两个嫌疑点**均已证伪**：图层级 blend=additive 未应用（不需要，槽级 blend
+已够）、rotate:90 atlas region UV 未处理（现有 UV 路径已正确）。输入数据新旧两侧
+100% 一致（UVS/TRIS/WV 逐字节同、82 槽 drawOrder 全同、世界 bbox 全同）。
+
+## 舞台帧泵（Avalonia 12 坑，已解决）
+
+`DispatcherTimer(4ms, DispatcherPriority.Render)` 在 Avalonia 12.1.1 **从不触发**；
+`CompositionTarget.Rendering` 事件在 12 已删（`Avalonia.Rendering.Composition.CompositionTarget`
+只剩 RequestRedraw）。**现方案**：后台线程 `Task.Run` 循环
+`await Dispatcher.UIThread.InvokeAsync(Tick); await Task.Delay(15);`（~60fps），
+`OnDetachedFromVisualTree` 置 `_attached=false` 停泵。GPU 路径 Tick 只喂
+`_gpuDraw.SetFrame/InvalidateVisual`，实际绘制在渲染线程的 ICustomDrawOperation。
+
+## M3 完成记录（2026-08-26 深夜）
+
+**新增代码**（全在 `src/WuwaSpinePlayer/`，未提交、无 git 仓库）：`Render/LayerGraph.cs`（图层分类按字段存在性、
+effAlpha parentName 链 guard32、parentOf 深度栈、close-overlay=recipe 级 levelSequences 槽名匹配 /close/i、
+RenderOrder=分组拼接+drawOrder 稳定排序）、`Render/SequenceGates.cs`（只评 bIsUIActive 布尔轨；文件缺失=全可见；
+seqLen=min UpperBound/tickRes）、`Render/Compositor.cs`（drawFrame 直译：spine 层**不上**层 alpha/blend——
+spine-canvas 逐槽覆写已实证；sprite=fillRect、texture=整图拉伸、text=雅黑居中）、`Render/ComposeSmoke.cs`、
+`Render/RecipeIndex.cs`。改动：`AssetStore.LoadImage` 层图缓存；`StageContent` 重接（seqT 时间轴 dt 钳
+1/15×Speed、Paused/Speed/Zoom、Layers/SpineLayers、SetLayerHidden/SetLayerAnimation）；`AppStage.LoadRecipe`
++`ContentChanged`；`MainWindow` 全新 DockPanel 布局（顶/底/右栏+HUD，青色暗色系，默认最大化）。
+
+**验收（全亲自跑过）**：recipe-test 227/227 绿；`compose-smoke --all --t 1.0` pass=227 fail=0；Brant_qte
+t=35 全合成 16 层与旧播放器对拍 L1=1.64 肉眼一致；seq 门控 t=1 红色闭幕/t=35 开幕正确切换、1x1 白占位
+（T_Filter）被门控未糊屏；texture 层（CG2_0haibao 4 层）/text 层（CG2_3manhua01 8 层）正常；UI 双后端
+全元素渲染（顶/底/右栏+HUD+图层行），GPU ~47-51fps。
+
+**compose-smoke 用法**：`WuwaSpinePlayer.exe compose-smoke --r <配方> --t <秒> --out f.png [--bg view|shot]`；
+`--all` 全量 227 配方逐一出图并汇总 pass/fail（M4 shot CLI 的雏形，基线请固定 `--cpu`）。
+
+**"新 UI 全黑"根因（M3 最后一坑）**：GPU lease canvas 上 `SKCanvas.Clear` 无视 op 边界（首帧 clip=整窗），
+把整个窗口渲染目标抹成清底色，z 序在舞台下的顶/底/右栏全灭；ComboBox/HUD 走脏区重绘幸存，极具迷惑性。
+CPU surface 只有舞台大小故 CPU 下正常——**双后端对比截图是定位关键**。修法：舞台清底改
+`canvas.DrawRect(new SKRect(0,0,w,h))`（受矩阵+clip 约束，两后端安全）。ComposeSmoke 的 Clear 不动
+（整张 surface 就是内容）。
+
+**"底栏被覆盖"是误诊**：150% DPI 下 1400x860 DIP 窗口=2100x1336 物理，默认位置底栏滑出屏幕下沿；可视化树
+dump（逐控件 Bounds/IsVisible）证明底栏布局渲染一直正常，窗口移进屏幕即见。教训：UI"没渲染"先 dump
+可视化树、先跑 `--cpu` 对比，再动绘制代码。
+
+## 剩余里程碑（详见 rewrite-plan.md §5）
+
+- **M3** ✅(2026-08-26)：LayerGraph/SequenceGates/Compositor + 图层面板/传输控制/档案选择，见上节
+- **M4**：离屏 PNG(1x/native nativeK 反推)；MP4=Media Foundation Sink Writer
+  (CsWin32 生成 interop，~400-600 行)；GIF=移植 gif.js；`shot --r --t --out` CLI
+  确定性输出（e2e 基线固定 --cpu）
+- **M5**：设置面板、发布脚本、e2e(python CLI shot + pillow diff)、README
+
+参考源（移植对照表在 rewrite-plan §6）：
+- 旧播放器逻辑：`F:\deeplearning\spine-player\spine_4.1\cgplayer\cgplayer.html`（940 行，核心是 load()/drawFrame()/renderFrames()）
+- 旧 C#：`F:\deeplearning\spine-player\cg_toolbox\src\`
+- spine 渲染器参考：`vendor/spine-runtimes/spine-monogame/spine-monogame/src/SkeletonRenderer.cs`
+- spine-ts canvas renderer（旧播放器行为的 ground truth）：
+  `F:\deeplearning\spine-player\spine_4.1\EsotericSoftware-spine-runtimes-77a5db0\spine-ts\spine-canvas\src\`
+
+## spine-smoke 诊断 flags（M2 排查遗产，M3/M4 仍有用）
+
+`--dump`（槽 blend/alpha/region/bbox；Watch={"a5","guang5","nv1","a1"} 打全量 UVS/TRIS/WV）、
+`--slotviz`、`--onlyslot X`/`--skipslot X`（**精确匹配**，Contains 坑过两次：a1 带上 a10/a12）、
+`--upto N`（drawOrder 前 N 槽）、`--noclip`、`--texdump`（读回页面 SKImage 原始字节）、
+`--stage`（1280x800 + 深灰清底 + fit 变换，复刻舞台）、`--frames N`（N 次增量摆姿+整帧重画，复刻帧泵）。
+
+## 旧验证环境速查
+
+- 旧 serve：`cd cg_toolbox/publish && ./WuwaCgToolbox.exe serve`（54846）；
+  cgplayer 截图 URL：`http://127.0.0.1:54846/app/cgplayer.html?r=<recipe>&mode=shot&t=<秒>&cb=$RANDOM`
+  （**必须加 cb**，Chrome 对同 URL 有截图缓存）；探针页 `test_output/probe_upto.html?upto=K`、
+  `probe_slot.html?slot=NAME`，路由前缀 `/wuwa_unpacked/`。
+  **Chrome --screenshot 必须给绝对路径**。
+- `node build/probe_ts.cjs <t>`=旧 runtime 槽状态地面真值（spine-ts bundle eval）。
+- 窗口截屏验证法：exe 后台起 → sleep 7 → **AppActivate 置前**（见坑表）→
+  `python -X utf8 -c "from PIL import ImageGrab; ImageGrab.grab().save('build/x.png')"` → taskkill。
+- python 中文输出先 `sys.stdout.reconfigure(encoding='utf-8')` 或用 `python -X utf8`。
+
+## 已踩坑速查（别再踩）
+
+| 坑 | 解法 |
+|---|---|
+| Program Files 的 dotnet 无 SDK | 用 `$LOCALAPPDATA/Microsoft/dotnet/dotnet.exe` |
+| **构建失败时 exe 是旧的，渲染数字会骗人（被坑两次）** | `grep "error CS"` 无输出≠成功；构建后核对 dll 时间戳 |
+| **exe 被残留进程占用导致构建失败 MSB3021** | 构建前 `taskkill //IM WuwaSpinePlayer.exe //F` |
+| Avalonia 12：`Panel.Render` 密封（v11 起） | GPU 绘制走 Control 子类 Render + `context.Custom(op)` |
+| Avalonia 12：`ICustomDrawOperation.Render` 参数是 `ImmediateDrawingContext` | using Avalonia.Rendering.SceneGraph |
+| `ISkiaSharpApiLeaseFeature` 在 12.1 无 XML 文档（搜文档=没有≠已删） | 实际存在，用即可 |
+| **Avalonia 12：DispatcherTimer@Render 不触发、无 CompositionTarget.Rendering** | 后台线程泵 `InvokeAsync(Tick)+Delay(15)`，见"舞台帧泵"节 |
+| **SKCanvas 跨帧复用：变换不复位会逐帧累积（黑屏）** | 整帧 `Save/Restore`；GPU lease 勿 `ResetMatrix`（会抹掉 DPI 缩放） |
+| SkiaSharp 4：文本=`SKFont`；`DrawImage` 要 `SKSamplingOptions`；`ClipRect`（非 ClipSKRect） | 照 src 现有写法抄 |
+| SkiaSharp 4 `DrawVertices` 数组重载按 Length 推断计数（无 span 重载） | 每次画精确尺寸数组，勿复用 grow-only 缓冲 |
+| AssetRipper DXT/BC 解码返回 (int, byte[]) 元组 | 见 Toolbox/TextureExport.cs 的 Dxt1/BC4 包装 |
+| 单文件发布混入 105MB 原生 pdb | `-p:DebugSymbols=false`（已固化进发布参数） |
+| spine 4.1 无 `Skeleton.Physics`（那是 4.2） | `skeleton.UpdateWorldTransform()` 无参 |
+| spine-csharp `Atlas` ctor 吃 TextReader | `new Atlas(new StringReader(text), dir, loader)` |
+| 后台起的窗口被最大化终端挡住，截图全黑误判 | 截图前 `powershell (New-Object -ComObject WScript.Shell).AppActivate('WuwaSpinePlayer')` |
+| **GPU lease canvas 上 `SKCanvas.Clear` 淹没整个窗口渲染目标**（无视 op 边界，首帧 clip=整窗） | 舞台清底用 `DrawRect(0,0,w,h)`；UI 异常先跑 `--cpu` 对比定位 |
+| UI 元素"没渲染"实为窗口底边滑出屏幕（150% DPI 下 860 DIP=1336px） | 先可视化树 dump（Bounds/IsVisible）再动绘制；窗口已默认最大化 |
+| Windows 控制台 GBK | python 输出中文先 `sys.stdout.reconfigure(encoding='utf-8')` |

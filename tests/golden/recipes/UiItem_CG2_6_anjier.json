@@ -1,0 +1,1298 @@
+{
+ "prefab": "UiItem_CG2_6_anjier",
+ "path": "Client/Content/Aki/UI/UIResources/UiCG/Prefabs/CG2_6/UiItem_CG2_6_anjier",
+ "rootSize": {
+  "w": 2560.0,
+  "h": 1440.0
+ },
+ "layers": [
+  {
+   "name": "UiItem_CG2_6_anjier",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": null,
+   "depth": 2,
+   "drawOrder": 0,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    0.0
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG2_6/Ani_CG2_6Start_anjier.Ani_CG2_6Start_anjier",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG2_6/Ani_CG2_6Close_anjier.Ani_CG2_6Close_anjier"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "PnlCtrl",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG2_6_anjier",
+   "depth": 3,
+   "drawOrder": 1,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "worldPos": [
+    0.0,
+    0.0
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Shot01",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "PnlCtrl",
+   "depth": 4,
+   "drawOrder": 2,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    0.0
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -0.0015869140625,
+     null,
+     -0.0015869140625,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "UiItem_CG2_6_anjier1a",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "Shot01",
+   "depth": 5,
+   "drawOrder": 3,
+   "localPos": [
+    0.0,
+    -0.001067042350769043
+   ],
+   "localScale": [
+    1.0,
+    0.9999995827674866
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999996781349132
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     null,
+     670.0123901367188,
+     null,
+     669.9876098632812
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -0.001067042350769043
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "UiItem_CG2_6_anjier1b",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG2_6_anjier1a",
+   "depth": 6,
+   "drawOrder": 4,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999955296516418,
+    0.9999947547912598
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.7999964356421891,
+    0.7999954819696093
+   ],
+   "size": [
+    2560.003173828125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1230.0015869140625,
+     -670.0,
+     -1230.0015869140625,
+     -670.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "anjier1",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "UiItem_CG2_6_anjier1b",
+   "depth": 7,
+   "drawOrder": 5,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    0.9999969601631165,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008536338933353704
+   ],
+   "worldScale": [
+    0.7999940037835174,
+    0.7999954819696093
+   ],
+   "size": [
+    5564.06005859375,
+    4104.61962890625
+   ],
+   "pivot": [
+    0.5021620988845825,
+    0.49980995059013367
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1502.0284423828125,
+     -1332.309814453125,
+     -1502.0284423828125,
+     -1332.309814453125
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_6/j_anjier/j_anjier_1",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG2_6/j_anjier/j_anjier_1",
+   "animation": "idle",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG2_4Start_toumingdu.Ani_CG2_4Start_toumingdu",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/Ani_CG_Close_toumingdu.Ani_CG_Close_toumingdu"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "lvjing",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG2_6_anjier1a",
+   "depth": 8,
+   "drawOrder": 6,
+   "localPos": [
+    1105.0,
+    -590.99755859375
+   ],
+   "localScale": [
+    10.0,
+    10.0
+   ],
+   "worldPos": [
+    884.0000131726265,
+    -472.79871028741286
+   ],
+   "worldScale": [
+    8.00000011920929,
+    7.999996781349132
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     1105.0,
+     591.0,
+     -1105.0,
+     -591.0
+    ],
+    "anchorOffsetX": 1105.0,
+    "anchorOffsetY": -591.0
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 0.699999988079071,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "UINiagaraActor6",
+   "actorClass": "UINiagaraActor",
+   "rootComponentClass": "UINiagara",
+   "isActive": true,
+   "parentName": "lvjing",
+   "depth": 9,
+   "drawOrder": 7,
+   "localPos": [
+    4.500337600708008,
+    21.24921226501465
+   ],
+   "localScale": [
+    1.25,
+    1.2501164674758911
+   ],
+   "worldPos": [
+    920.0027145147726,
+    -302.80508056109113
+   ],
+   "worldScale": [
+    10.000000149011612,
+    10.000927716118676
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     4.500335693359375,
+     -21.24921417236328,
+     -4.500335693359375,
+     21.24921226501465
+    ],
+    "anchorOffsetX": 4.500335693359375,
+    "anchorOffsetY": 21.24921226501465
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 0.7647058963775635,
+   "color": [
+    174,
+    174,
+    174
+   ]
+  },
+  {
+   "name": "lvjing2",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG2_6_anjier1a",
+   "depth": 10,
+   "drawOrder": 8,
+   "localPos": [
+    1117.5106201171875,
+    508.966796875
+   ],
+   "localScale": [
+    11.0,
+    11.0
+   ],
+   "worldPos": [
+    894.0085094155147,
+    407.17242004746447
+   ],
+   "worldScale": [
+    8.800000131130219,
+    8.799996459484046
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     1117.5106201171875,
+     -508.96771240234375,
+     -1117.5106201171875,
+     508.96771240234375
+    ],
+    "anchorOffsetX": 1117.5106201171875,
+    "anchorOffsetY": 508.96771240234375
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 0.699999988079071,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "UINiagaraActor6",
+   "actorClass": "UINiagaraActor",
+   "rootComponentClass": "UINiagara",
+   "isActive": true,
+   "parentName": "lvjing2",
+   "depth": 11,
+   "drawOrder": 9,
+   "localPos": [
+    4.500337600708008,
+    21.24921226501465
+   ],
+   "localScale": [
+    1.25,
+    1.2501163482666016
+   ],
+   "worldPos": [
+    933.6114808918754,
+    594.1654127464183
+   ],
+   "worldScale": [
+    11.000000163912773,
+    11.001019438689218
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     4.500335693359375,
+     -21.24921417236328,
+     -4.500335693359375,
+     21.24921226501465
+    ],
+    "anchorOffsetX": 4.500335693359375,
+    "anchorOffsetY": 21.24921226501465
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 0.7647058963775635,
+   "color": [
+    174,
+    174,
+    174
+   ]
+  },
+  {
+   "name": "lvjing3",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG2_6_anjier1a",
+   "depth": 12,
+   "drawOrder": 10,
+   "localPos": [
+    -1032.4786376953125,
+    721.4215087890625
+   ],
+   "localScale": [
+    11.0,
+    11.0
+   ],
+   "worldPos": [
+    -825.9829224643545,
+    577.1361211969601
+   ],
+   "worldScale": [
+    8.800000131130219,
+    8.799996459484046
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     -1032.4786376953125,
+     -721.4215087890625,
+     1032.4786376953125,
+     721.4215087890625
+    ],
+    "anchorOffsetX": -1032.4786376953125,
+    "anchorOffsetY": 721.4215087890625
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "UINiagaraActor6",
+   "actorClass": "UINiagaraActor",
+   "rootComponentClass": "UINiagara",
+   "isActive": true,
+   "parentName": "lvjing3",
+   "depth": 13,
+   "drawOrder": 11,
+   "localPos": [
+    -17.090248107910156,
+    -3.750755548477173
+   ],
+   "localScale": [
+    1.25,
+    1.250116229057312
+   ],
+   "worldPos": [
+    -976.3771080550118,
+    544.1294856499708
+   ],
+   "worldScale": [
+    11.000000163912773,
+    11.001018389647891
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     -17.090248107910156,
+     3.7508392333984375,
+     17.090248107910156,
+     -3.7508392333984375
+    ],
+    "anchorOffsetX": -17.090248107910156,
+    "anchorOffsetY": -3.7508392333984375
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 0.7647058963775635,
+   "color": [
+    174,
+    174,
+    174
+   ]
+  },
+  {
+   "name": "lvjing4",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG2_6_anjier1a",
+   "depth": 14,
+   "drawOrder": 12,
+   "localPos": [
+    54.999542236328125,
+    -778.458984375
+   ],
+   "localScale": [
+    10.0,
+    10.0
+   ],
+   "worldPos": [
+    43.999634444708136,
+    -622.7677905751249
+   ],
+   "worldScale": [
+    8.00000011920929,
+    7.999996781349132
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     54.999542236328125,
+     778.4595336914062,
+     -54.999542236328125,
+     -778.4595336914062
+    ],
+    "anchorOffsetX": 54.999542236328125,
+    "anchorOffsetY": -778.4595336914062
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "UINiagaraActor6",
+   "actorClass": "UINiagaraActor",
+   "rootComponentClass": "UINiagara",
+   "isActive": true,
+   "parentName": "lvjing4",
+   "depth": 15,
+   "drawOrder": 13,
+   "localPos": [
+    4.500337600708008,
+    21.24921226501465
+   ],
+   "localScale": [
+    1.25,
+    1.2501397132873535
+   ],
+   "worldPos": [
+    80.00233578685425,
+    -452.77416084880315
+   ],
+   "worldScale": [
+    10.000000149011612,
+    10.001113682535555
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     4.500335693359375,
+     -21.24921417236328,
+     -4.500335693359375,
+     21.24921226501465
+    ],
+    "anchorOffsetX": 4.500335693359375,
+    "anchorOffsetY": 21.24921226501465
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 0.7647058963775635,
+   "color": [
+    174,
+    174,
+    174
+   ]
+  },
+  {
+   "name": "lvjing5",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG2_6_anjier1a",
+   "depth": 16,
+   "drawOrder": 14,
+   "localPos": [
+    -1132.5067138671875,
+    -590.9456176757812
+   ],
+   "localScale": [
+    10.0,
+    10.0
+   ],
+   "worldPos": [
+    -906.0053845942821,
+    -472.7571575697558
+   ],
+   "worldScale": [
+    8.00000011920929,
+    7.999996781349132
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     -1132.5067138671875,
+     590.9456176757812,
+     1132.5067138671875,
+     -590.9456176757812
+    ],
+    "anchorOffsetX": -1132.5067138671875,
+    "anchorOffsetY": -590.9456176757812
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "UINiagaraActor6",
+   "actorClass": "UINiagaraActor",
+   "rootComponentClass": "UINiagara",
+   "isActive": true,
+   "parentName": "lvjing5",
+   "depth": 17,
+   "drawOrder": 15,
+   "localPos": [
+    -4.405028343200684,
+    1.6736812591552734
+   ],
+   "localScale": [
+    1.25,
+    1.2501205205917358
+   ],
+   "worldPos": [
+    -941.2456118650078,
+    -459.3677128835092
+   ],
+   "worldScale": [
+    10.000000149011612,
+    10.000960141032389
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     -4.405029296875,
+     -1.6736831665039062,
+     4.405029296875,
+     1.6736831665039062
+    ],
+    "anchorOffsetX": -4.405029296875,
+    "anchorOffsetY": 1.6736831665039062
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 0.7647058963775635,
+   "color": [
+    174,
+    174,
+    174
+   ]
+  },
+  {
+   "name": "lvjing6",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG2_6_anjier1a",
+   "depth": 18,
+   "drawOrder": 16,
+   "localPos": [
+    67.7447509765625,
+    644.922119140625
+   ],
+   "localScale": [
+    10.0,
+    10.0
+   ],
+   "worldPos": [
+    54.19580158883036,
+    515.9366341006928
+   ],
+   "worldScale": [
+    8.00000011920929,
+    7.999996781349132
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     67.7447509765625,
+     -644.922119140625,
+     -67.7447509765625,
+     644.922119140625
+    ],
+    "anchorOffsetX": 67.7447509765625,
+    "anchorOffsetY": 644.922119140625
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "UINiagaraActor6",
+   "actorClass": "UINiagaraActor",
+   "rootComponentClass": "UINiagara",
+   "isActive": true,
+   "parentName": "lvjing6",
+   "depth": 19,
+   "drawOrder": 17,
+   "localPos": [
+    4.500338077545166,
+    21.24921226501465
+   ],
+   "localScale": [
+    1.25,
+    1.2501164674758911
+   ],
+   "worldPos": [
+    90.1985067456738,
+    685.9302638270145
+   ],
+   "worldScale": [
+    10.000000149011612,
+    10.000927716118676
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     4.500335693359375,
+     -21.24921417236328,
+     -4.500335693359375,
+     21.24921226501465
+    ],
+    "anchorOffsetX": 4.500335693359375,
+    "anchorOffsetY": 21.24921226501465
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 0.7647058963775635,
+   "color": [
+    174,
+    174,
+    174
+   ]
+  },
+  {
+   "name": "lvjing6",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG2_6_anjier1a",
+   "depth": 20,
+   "drawOrder": 18,
+   "localPos": [
+    0.0,
+    -9.239741984856664e-07
+   ],
+   "localScale": [
+    1.0,
+    0.9999998211860657
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008543730723967639
+   ],
+   "worldScale": [
+    0.800000011920929,
+    0.7999995350838234
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "UINiagaraActor26",
+   "actorClass": "UINiagaraActor",
+   "rootComponentClass": "UINiagara",
+   "isActive": true,
+   "parentName": "lvjing6",
+   "depth": 21,
+   "drawOrder": 19,
+   "localPos": [
+    0.0,
+    3.5527157116795743e-14
+   ],
+   "localScale": [
+    9.0,
+    8.999995231628418
+   ],
+   "worldPos": [
+    0.0,
+    -0.0008543730723683422
+   ],
+   "worldScale": [
+    7.200000107288361,
+    7.199992001059361
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 0.5299999713897705,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "MatteCtrl",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG2_6_anjier",
+   "depth": 22,
+   "drawOrder": 20,
+   "localPos": [
+    0.0,
+    -2.6822095833267667e-07
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -2.6822095833267667e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "White",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 23,
+   "drawOrder": 21,
+   "localPos": [
+    0.0,
+    -1.7881399116959074e-07
+   ],
+   "localScale": [
+    1.100000023841858,
+    1.100000023841858
+   ],
+   "worldPos": [
+    0.0,
+    -4.470349495022674e-07
+   ],
+   "worldScale": [
+    1.100000023841858,
+    1.100000023841858
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 0.0
+  },
+  {
+   "name": "BlackA",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 24,
+   "drawOrder": 22,
+   "localPos": [
+    0.0,
+    719.9879760742188
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    719.9879758059978
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    150.0
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "anchors": {
+    "h": "Stretch",
+    "v": "Top",
+    "offsets": [
+     null,
+     0.011962890625,
+     null,
+     1289.988037109375
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -0.01202392578125
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "BlackB",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 25,
+   "drawOrder": 23,
+   "localPos": [
+    0.0,
+    -719.989501953125
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    0.0,
+    -719.9895022213459
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    150.0
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "anchors": {
+    "h": "Stretch",
+    "v": "Bottom",
+    "offsets": [
+     null,
+     1289.989501953125,
+     null,
+     0.010498046875
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": 0.010498046875
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "levelSequences": {
+  "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG2_6/Ani_CG2_6Start_anjier.Ani_CG2_6Start_anjier",
+  "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG2_6/Ani_CG2_6Close_anjier.Ani_CG2_6Close_anjier"
+ }
+}

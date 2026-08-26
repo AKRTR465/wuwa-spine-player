@@ -1,0 +1,498 @@
+{
+ "prefab": "UiItem_CG1_3Anke_M",
+ "path": "Client/Content/Aki/UI/UIResources/UiCG/Prefabs/CG1_3/UiItem_CG1_3Anke_M",
+ "rootSize": {
+  "w": 2560.0,
+  "h": 1440.0
+ },
+ "layers": [
+  {
+   "name": "UiItem_CG1_3Anke_M",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": null,
+   "depth": 46,
+   "drawOrder": 0,
+   "localPos": [
+    1.0,
+    -1.7881380642847944e-07
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    1.0,
+    -1.7881380642847944e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     1.0,
+     null,
+     -1.0,
+     null
+    ],
+    "anchorOffsetX": 1.0,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "levelSequences": {
+    "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG1_3/Ani_CG1_3Anke_Start.Ani_CG1_3Anke_Start",
+    "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG1_3/Ani_CG1_3Anke_Close.Ani_CG1_3Anke_Close"
+   },
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "PnlCtrl",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG1_3Anke_M",
+   "depth": 47,
+   "drawOrder": 1,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    1.0,
+    -1.7881380642847944e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "SpineActor",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "PnlCtrl",
+   "depth": 48,
+   "drawOrder": 2,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    1.0,
+    -1.7881380642847944e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    3071.995361328125,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -255.9976806640625,
+     null,
+     -255.9976806640625,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "UISpineActor_M",
+   "actorClass": "UISpineActor",
+   "rootComponentClass": "UISpineRenderable",
+   "isActive": true,
+   "parentName": "SpineActor",
+   "depth": 49,
+   "drawOrder": 3,
+   "localPos": [
+    0.0,
+    -669.9684448242188
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    1.0,
+    -669.9684450030326
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    3359.072265625,
+    2645.013916015625
+   ],
+   "pivot": [
+    0.4978909194469452,
+    0.05261242762207985
+   ],
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -224.7650146484375,
+     -866.6834716796875,
+     -62.3118896484375,
+     -338.3304138183594
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -669.9684448242188
+   },
+   "skel": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG1_3Anke/cg1_3anke",
+   "atlas": "Client/Content/Aki/UI/UIResources/UiCG/Spine/CG1_3Anke/cg1_3anke",
+   "animation": "anke_nanzhu",
+   "loop": true,
+   "blend": "additive",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Effect",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "SpineActor",
+   "depth": 50,
+   "drawOrder": 4,
+   "localPos": [
+    0.0,
+    0.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    1.0,
+    -1.7881380642847944e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Fx_Particle",
+   "actorClass": "UINiagaraActor",
+   "rootComponentClass": "UINiagara",
+   "isActive": true,
+   "parentName": "Effect",
+   "depth": 51,
+   "drawOrder": 5,
+   "localPos": [
+    -1050.0,
+    35.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    -1049.0,
+    34.999999821186194
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     -1050.0,
+     -35.0,
+     1050.0,
+     35.0
+    ],
+    "anchorOffsetX": -1050.0,
+    "anchorOffsetY": 35.0
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "Fx_Particle02",
+   "actorClass": "UINiagaraActor",
+   "rootComponentClass": "UINiagara",
+   "isActive": true,
+   "parentName": "Effect",
+   "depth": 52,
+   "drawOrder": 6,
+   "localPos": [
+    0.0,
+    -95.0
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    1.0,
+    -95.0000001788138
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    null,
+    null
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": null,
+    "v": null,
+    "offsets": [
+     null,
+     95.0,
+     null,
+     -95.0
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": -95.0
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "MatteCtrl",
+   "actorClass": "UIContainerActor",
+   "rootComponentClass": "UIItem",
+   "isActive": true,
+   "parentName": "UiItem_CG1_3Anke_M",
+   "depth": 53,
+   "drawOrder": 7,
+   "localPos": [
+    0.0,
+    -2.6822095833267667e-07
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    1.0,
+    -4.470347647611561e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 1.0,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "name": "White",
+   "actorClass": "UISpriteActor",
+   "rootComponentClass": "UISprite",
+   "isActive": true,
+   "parentName": "MatteCtrl",
+   "depth": 54,
+   "drawOrder": 8,
+   "localPos": [
+    0.0,
+    -1.7881399116959074e-07
+   ],
+   "localScale": [
+    1.0,
+    1.0
+   ],
+   "worldPos": [
+    1.0,
+    -6.258487559307468e-07
+   ],
+   "worldScale": [
+    1.0,
+    1.0
+   ],
+   "size": [
+    2560.0,
+    1440.0
+   ],
+   "pivot": null,
+   "anchors": {
+    "h": "Stretch",
+    "v": "Stretch",
+    "offsets": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "anchorOffsetX": null,
+    "anchorOffsetY": null
+   },
+   "skel": null,
+   "atlas": null,
+   "animation": null,
+   "loop": true,
+   "blend": "normal",
+   "alpha": 0.003259258810430765,
+   "color": [
+    255,
+    255,
+    255
+   ]
+  }
+ ],
+ "levelSequences": {
+  "start": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG1_3/Ani_CG1_3Anke_Start.Ani_CG1_3Anke_Start",
+  "close": "/Game/Aki/UI/UIResources/UiCG/LevelSequence/CG1_3/Ani_CG1_3Anke_Close.Ani_CG1_3Anke_Close"
+ }
+}

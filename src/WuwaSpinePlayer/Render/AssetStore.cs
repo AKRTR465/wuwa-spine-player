@@ -1,0 +1,106 @@
+using SkiaSharp;
+using Spine;
+
+namespace WuwaSpinePlayer.Render;
+
+/// <summary>
+/// Loads spine assets from the extracted tree (OutputDir layout mirrors the
+/// package path, same as the old wuwa_unpacked tree):
+///   <pkg>.atlas / <pkg>.skel / page PNGs next to the atlas (or Textures/).
+/// Atlas + skeleton are cached per package; page textures become SKImages
+/// (premul via FromEncodedData, matching canvas 2D's draw-time premultiply).
+/// Standalone layer images (UITextureActor) load through LoadImage (<pkg>.png).
+/// </summary>
+public sealed class AssetStore : IDisposable
+{
+    private readonly string _root;
+    private readonly Dictionary<string, Atlas> _atlases = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, SkeletonData> _skels = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, SKImage?> _layerImages = new(StringComparer.OrdinalIgnoreCase);
+    private readonly List<SKImage> _images = new();
+
+    public AssetStore(string root) { _root = root; }
+
+    public string Root => _root;
+
+    private string DiskPath(string pkgPath, string ext)
+        => Path.Combine(_root, pkgPath.Replace('/', Path.DirectorySeparatorChar) + ext);
+
+    /// <summary>spine.TextureLoader impl: page name -> SKImage on page.rendererObject.</summary>
+    private sealed class SkiaTextureLoader : TextureLoader
+    {
+        private readonly AssetStore _store;
+        public SkiaTextureLoader(AssetStore store) { _store = store; }
+
+        public void Load(AtlasPage page, string path)
+        {
+            // candidates: dir/page.png (bundle root copy), dir/Textures/page.png
+            var dir = Path.GetDirectoryName(path) ?? "";
+            var name = Path.GetFileName(path);
+            foreach (var cand in new[]
+                     {
+                         Path.Combine(dir, Path.GetFileNameWithoutExtension(name) + ".png"),
+                         Path.Combine(dir, "Textures", Path.GetFileNameWithoutExtension(name) + ".png"),
+                     })
+            {
+                if (!File.Exists(cand)) continue;
+                // Canvas 2D (old player) draws straight-alpha PNGs premultiplied on the
+                // fly; Skia's blend pipeline likewise expects premultiplied texels.
+                // FromEncodedData decodes to premul when sampled — matches the old
+                // intensity exactly. (Do NOT "manually premultiply" here: SKBitmap.Decode
+                // already yields premul bytes and CopyTo(alphaType) does not convert,
+                // so an extra rgb*=a/255 pass double-premultiplies and dims
+                // semi-transparent texels ~a/255 — killed the additive light shafts.)
+                var img = SKImage.FromEncodedData(cand);
+                if (img == null) continue;
+                _store._images.Add(img);
+                page.rendererObject = img;
+                return;
+            }
+            page.rendererObject = null; // missing page: attachment skipped by renderer
+        }
+
+        public void Unload(object texture) { /* freed with the store */ }
+    }
+
+    public Atlas LoadAtlas(string pkgPath)
+    {
+        if (_atlases.TryGetValue(pkgPath, out var cached)) return cached;
+        var atlasPath = DiskPath(pkgPath, ".atlas");
+        var dir = Path.GetDirectoryName(atlasPath)!;
+        var atlas = new Atlas(new StringReader(File.ReadAllText(atlasPath)), dir, new SkiaTextureLoader(this));
+        _atlases[pkgPath] = atlas;
+        return atlas;
+    }
+
+    public SkeletonData LoadSkeleton(string pkgPath, string? atlasPkg = null)
+    {
+        if (_skels.TryGetValue(pkgPath, out var cached)) return cached;
+        var atlas = LoadAtlas(atlasPkg ?? pkgPath);
+        using var fs = File.OpenRead(DiskPath(pkgPath, ".skel"));
+        var data = new SkeletonBinary(new AtlasAttachmentLoader(atlas)).ReadSkeletonData(fs);
+        _skels[pkgPath] = data;
+        return data;
+    }
+
+    /// <summary>Standalone layer image (UITextureActor): <pkg>.png, cached;
+    /// null (also cached) when the file is missing.</summary>
+    public SKImage? LoadImage(string pkgPath)
+    {
+        if (_layerImages.TryGetValue(pkgPath, out var cached)) return cached;
+        var path = DiskPath(pkgPath, ".png");
+        var img = File.Exists(path) ? SKImage.FromEncodedData(path) : null;
+        if (img != null) _images.Add(img);
+        _layerImages[pkgPath] = img;
+        return img;
+    }
+
+    public void Dispose()
+    {
+        foreach (var i in _images) i.Dispose();
+        _images.Clear();
+        foreach (var a in _atlases.Values) a.Dispose();
+        _atlases.Clear();
+        _skels.Clear();
+    }
+}

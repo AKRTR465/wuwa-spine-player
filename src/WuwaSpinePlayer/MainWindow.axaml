@@ -1,0 +1,75 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:WuwaSpinePlayer"
+        x:Class="WuwaSpinePlayer.MainWindow"
+        Title="WuwaSpinePlayer" Width="1400" Height="860" WindowState="Maximized"
+        Background="#0B1017" Foreground="#D7E3EA">
+
+    <DockPanel>
+        <!-- top bar: recipe picker + status -->
+        <Border DockPanel.Dock="Top" Background="#121A24" Padding="10,6"
+                BorderBrush="#1E2A38" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="档案" VerticalAlignment="Center" Foreground="#7FB3C8" />
+                <ComboBox x:Name="RecipeBox" Width="340" VerticalAlignment="Center" />
+                <TextBlock x:Name="StatusLabel" Text="-" VerticalAlignment="Center" Foreground="#9FB6C3" />
+            </StackPanel>
+        </Border>
+
+        <!-- bottom bar: transport -->
+        <Border x:Name="BottomBar" DockPanel.Dock="Bottom" Background="#121A24" Padding="10,6"
+                BorderBrush="#1E2A38" BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <ToggleButton x:Name="PauseButton" Content="⏸ 暂停" Padding="14,4" />
+                <TextBlock Text="速度" VerticalAlignment="Center" Foreground="#7FB3C8" />
+                <ComboBox x:Name="SpeedBox" Width="86" SelectedIndex="2" VerticalAlignment="Center">
+                    <ComboBoxItem>0.25</ComboBoxItem>
+                    <ComboBoxItem>0.5</ComboBoxItem>
+                    <ComboBoxItem>1</ComboBoxItem>
+                    <ComboBoxItem>1.5</ComboBoxItem>
+                    <ComboBoxItem>2</ComboBoxItem>
+                </ComboBox>
+                <TextBlock Text="缩放" VerticalAlignment="Center" Foreground="#7FB3C8" />
+                <ComboBox x:Name="ZoomBox" Width="86" SelectedIndex="2" VerticalAlignment="Center">
+                    <ComboBoxItem>0.5</ComboBoxItem>
+                    <ComboBoxItem>0.75</ComboBoxItem>
+                    <ComboBoxItem>1</ComboBoxItem>
+                    <ComboBoxItem>1.5</ComboBoxItem>
+                    <ComboBoxItem>2</ComboBoxItem>
+                </ComboBox>
+                <TextBlock x:Name="TimeLabel" Text="t=0.0" VerticalAlignment="Center" Foreground="#9FB6C3" />
+            </StackPanel>
+        </Border>
+
+        <!-- right: layer panel -->
+        <Border x:Name="LayerPanel" DockPanel.Dock="Right" Width="300" Background="#0E141D"
+                BorderBrush="#1E2A38" BorderThickness="1,0,0,0">
+            <DockPanel>
+                <Border DockPanel.Dock="Top" Background="#121A24" Padding="8,6">
+                    <DockPanel>
+                        <TextBlock x:Name="LayerCountLabel" Text="图层" Foreground="#22D3EE" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                        <Button x:Name="CollapseButton" Content="—" DockPanel.Dock="Right" Padding="10,2" />
+                    </DockPanel>
+                </Border>
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                    <ItemsControl x:Name="LayerItems" />
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- center: stage + HUD overlay -->
+        <Grid>
+            <local:AppStage x:Name="Stage" />
+            <Border HorizontalAlignment="Left" VerticalAlignment="Top"
+                    Margin="12" IsHitTestVisible="False"
+                    Background="#B0000000" Padding="10,6" CornerRadius="4">
+                <StackPanel>
+                    <TextBlock x:Name="BackendLabel" Text="backend: ?" FontSize="14" Foreground="#E8E8E8" />
+                    <TextBlock x:Name="FpsLabel" Text="fps: -" FontSize="14" Foreground="#E8E8E8" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+
+</Window>
