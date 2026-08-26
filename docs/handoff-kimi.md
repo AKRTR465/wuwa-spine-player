@@ -153,11 +153,37 @@ dump（逐控件 Bounds/IsVisible）证明底栏布局渲染一直正常，窗�
 - **回归**：Brant_qte t=35（16 层含裁剪路径）优化前后逐像素 diff **L1=0**（git stash 双构建对照法，基线图
   曾被清理所以用 stash 重造）。GPU 后端共用渲染器，同一证明覆盖。
 
-## 剩余里程碑（详见 rewrite-plan.md §5）
+## 剩余工作（未做事项 + 优化 backlog，按优先级）
+
+### 下一个里程碑：M5 发布（详见 rewrite-plan.md §5）
+
+- 设置面板（原 settings.html 内嵌化）
+- 单文件 trim+压缩发布（28.7MB 实测参数见上文"发布"节，别丢 `-p:DebugSymbols=false`）
+- e2e：python CLI shot + pillow diff，移植旧 e2e_test.py；**基线固定 `--cpu` 生成**
+  （跨机器可复现底线；GPU 同机 L1=0 已实证，跨机器不保证）
+- README
+
+### 优化 backlog（不阻塞 M5，按收益排序）
+
+1. **重配方 GPU 慢路径**（Brant 16 层 5 spine：0.6-0.8s/帧，Iris Xe 与 RTX 4060 同病
+   → 与硬件/带宽无关，Skia Ganesh D3D12 对该配方绘制模式的慢路径）。
+   候选：裁剪 stencil、PSO 变体每帧重编译、DrawVertices 慢路径。
+   入手：给 shot/mp4 加隐藏诊断开关（关裁剪/关混合对比计时；spine-smoke 的 `--noclip` 可参照）。
+   复现：`mp4 --r UiItem_CG2_1Brant_qte --dur 2`（45.9s/60f）。
+2. **重配方 CPU 光栅旧疾**（Brant ~15s/帧；GUI 舞台 CPU 后端 HUD fps:1，2026-08-27 实证——
+   非导出回归，此前性能测量全在轻配方上做的从未暴露）。含义：**CPU 兜底在重配方上不可用**
+   （舞台与导出口径一致）。入手：profile 定位（5 spine×裁剪×16 层 @2560x1440）；
+   舞台有自适应降分辨率，导出没有。
+3. **硬编零回读**（D3D12 texture 直喂 MF，省每帧 ReadPixels ~15MB + 行翻转拷贝）。
+   触发条件：轻配方已是编码瓶颈（anjier 30ms/帧里渲染只占几 ms），这是轻配方继续提速的
+   唯一方向。注意 MF 吃 D3D11 surface，D3D12→11 需 D3D11On12 共享，工作量中等。
+4. ~~GPU 纹理预上传缓存~~：**已证伪，别重做**（Brant 换 N 卡带宽翻倍耗时不变，瓶颈不在上传）。
+
+### 已完成里程碑
 
 - **M3** ✅(2026-08-26)：LayerGraph/SequenceGates/Compositor + 图层面板/传输控制/档案选择，见上节
-- **M4** ✅(2026-08-27)：shot/mp4 CLI + 离屏 PNG(1x/nativeK) + MF Sink Writer H264，见"已完成"节
-- **M5**：设置面板、发布脚本、e2e(python CLI shot + pillow diff)、README
+- **M4** ✅(2026-08-27)：shot/mp4 CLI + 离屏 PNG(1x/nativeK) + MF Sink Writer H264 +
+  GPU 默认（headless D3D12）/CPU 兜底，见"已完成"节
 
 参考源（移植对照表在 rewrite-plan §6）：
 - 旧播放器逻辑：`F:\deeplearning\spine-player\spine_4.1\cgplayer\cgplayer.html`（940 行，核心是 load()/drawFrame()/renderFrames()）

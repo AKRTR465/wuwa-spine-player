@@ -200,6 +200,17 @@ M0 顺序关键：spine-csharp 缺失与体积疑点最先消除。
   但仍比 CPU 快 ~20x。结论：GPU 默认对所有配方成立，Brant 级重配方的 GPU 慢路径留作
   专项排查（候选：裁剪 stencil、PSO 变体重编译、DrawVertices 慢路径）。
 
+## 优化 backlog（2026-08-27 盘点，不阻塞 M5，按收益排序）
+
+1. **重配方 GPU 慢路径**：Brant（16 层 5 spine）0.6-0.8s/帧，Iris Xe 与 RTX 4060 同病
+   → 与硬件/带宽无关，Ganesh D3D12 对该配方绘制模式的慢路径。候选：裁剪 stencil /
+   PSO 变体重编译 / DrawVertices 慢路径。入手：导出加隐藏诊断开关逐项关闭对比计时。
+2. **重配方 CPU 光栅旧疾**：Brant ~15s/帧，GUI 舞台 CPU HUD fps:1（旧疾非回归）。
+   CPU 兜底在重配方上不可用；舞台有自适应降分辨率，导出没有。
+3. **硬编零回读**：D3D12 texture 直喂 MF（需 D3D11On12 共享），省每帧 ReadPixels+翻转拷贝。
+   轻配方已编码瓶颈（anjier 30ms/帧渲染只占几 ms），这是轻配方继续提速的唯一方向。
+4. ~~GPU 纹理预上传缓存~~：已证伪（N 卡带宽翻倍耗时不变），别重做。
+
 ## 6. 移植对照表（cgplayer.html → 原生模块）
 
 | JS（cgplayer.html） | C# 模块 | 备注 |
