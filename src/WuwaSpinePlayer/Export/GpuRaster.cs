@@ -19,12 +19,12 @@ public sealed unsafe class GpuRaster : IDisposable
 {
     private readonly nint _devicePtr, _queuePtr, _adapterPtr;
     public GRContext Context { get; }
+    public string AdapterName { get; }
 
     public GpuRaster()
     {
-        var iidFactory = typeof(IDXGIFactory1).GUID;
-        PInvoke.CreateDXGIFactory1(iidFactory, out var factoryObj).ThrowOnFailure();
-        ((IDXGIFactory1)factoryObj).EnumAdapters1(0, out var adapter).ThrowOnFailure();
+        var adapter = PickAdapter();
+        AdapterName = adapter.GetDesc1().Description.ToString() ?? "";
 
         var iidDev = typeof(ID3D12Device).GUID;
         PInvoke.D3D12CreateDevice(adapter, D3D_FEATURE_LEVEL.D3D_FEATURE_LEVEL_11_0,
@@ -57,5 +57,31 @@ public sealed unsafe class GpuRaster : IDisposable
     {
         try { return new GpuRaster(); }
         catch (Exception e) { Console.Error.WriteLine($"GPU 不可用，回退 CPU：{e.Message}"); return null; }
+    }
+
+    /// <summary>
+    /// Prefer the high-performance (discrete) adapter via DXGI 1.6
+    /// EnumAdapterByGpuPreference — plain EnumAdapters1(0) returns the iGPU
+    /// driving the desktop on hybrid laptops. Falls back to adapter 0.
+    /// </summary>
+    private static IDXGIAdapter1 PickAdapter()
+    {
+        var iidAdapter = typeof(IDXGIAdapter1).GUID;
+        try
+        {
+            var iidF6 = typeof(IDXGIFactory6).GUID;
+            if (PInvoke.CreateDXGIFactory1(iidF6, out var f6Obj).Succeeded)
+            {
+                ((IDXGIFactory6)f6Obj).EnumAdapterByGpuPreference(0,
+                    DXGI_GPU_PREFERENCE.DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE,
+                    iidAdapter, out var adapterObj); // void — throws on failure
+                return (IDXGIAdapter1)adapterObj;
+            }
+        }
+        catch { /* factory6 unavailable (< Win10 1803) or enum failed — fall through */ }
+        var iidF1 = typeof(IDXGIFactory1).GUID;
+        PInvoke.CreateDXGIFactory1(iidF1, out var f1Obj).ThrowOnFailure();
+        ((IDXGIFactory1)f1Obj).EnumAdapters1(0, out var fallback).ThrowOnFailure();
+        return fallback;
     }
 }

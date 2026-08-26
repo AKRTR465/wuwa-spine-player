@@ -192,6 +192,13 @@ M0 顺序关键：spine-csharp 缺失与体积疑点最先消除。
   实证（Iris Xe）：GPU 同机两次 **L1=0**（原"确定性只能 CPU"论据在同机场景不成立）；
   GPU vs CPU 同帧 L1=0.043（纯光栅差异，肉眼一致）；3200x1800×60f **GPU 2.1s vs CPU 13.8s
   （6.6x）**，原里程碑"GPU 导出显著更快"验收达成。e2e 基线仍固定 `--cpu` 生成。
+- **独显优先（2026-08-27）**：`EnumAdapterByGpuPreference(HIGH_PERFORMANCE)` 选卡
+  （裸 `EnumAdapters1(0)` 在双显卡本上拿到的是核显——Iris Xe 而非 RTX 4060），
+  adapter 名打进 backend 日志。基准修正：Brant CPU ~15s/帧是**旧疾**（GUI CPU HUD fps:1 实证，
+  此前性能测量全在轻配方上做的，从未暴露）；Brant GPU 在 Intel/NVIDIA 上均 ~0.6-0.8s/帧
+  （与硬件无关 → Skia Ganesh D3D12 对该配方裁剪/混合绘制模式的慢路径，非带宽非光栅），
+  但仍比 CPU 快 ~20x。结论：GPU 默认对所有配方成立，Brant 级重配方的 GPU 慢路径留作
+  专项排查（候选：裁剪 stencil、PSO 变体重编译、DrawVertices 慢路径）。
 
 ## 6. 移植对照表（cgplayer.html → 原生模块）
 

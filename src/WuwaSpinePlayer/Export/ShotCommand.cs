@@ -54,7 +54,7 @@ public static class ShotCommand
         using var png = img.Encode(SKEncodedImageFormat.Png, 100);
         using var fs = File.Create(outPng);
         png.SaveTo(fs);
-        Console.WriteLine($"shot {recipe} t={t:0.###} k={k:0.##} backend={(raster != null ? "gpu(d3d12)" : "cpu")} -> {outPng} ({img.Width}x{img.Height})");
+        Console.WriteLine($"shot {recipe} t={t:0.###} k={k:0.##} backend={(raster != null ? $"gpu(d3d12, {raster.AdapterName})" : "cpu")} -> {outPng} ({img.Width}x{img.Height})");
         return 0;
     }
 }

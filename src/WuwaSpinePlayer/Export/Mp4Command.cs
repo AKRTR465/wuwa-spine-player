@@ -65,7 +65,7 @@ public static class Mp4Command
             if ((i + 1) % fps == 0 || i + 1 == total)
                 Console.WriteLine($"  {i + 1}/{total} frames");
         }
-        Console.WriteLine($"mp4 {recipe} t={t:0.###} dur={dur:0.###} k={k:0.##} fps={fps} backend={(raster != null ? "gpu(d3d12)" : "cpu")} -> {outPath} ({w}x{h}, {total} frames, {sw.Elapsed.TotalSeconds:0.#}s)");
+        Console.WriteLine($"mp4 {recipe} t={t:0.###} dur={dur:0.###} k={k:0.##} fps={fps} backend={(raster != null ? $"gpu(d3d12, {raster.AdapterName})" : "cpu")} -> {outPath} ({w}x{h}, {total} frames, {sw.Elapsed.TotalSeconds:0.#}s)");
         return 0;
     }
 }
