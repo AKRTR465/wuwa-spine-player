@@ -185,13 +185,13 @@ M0 顺序关键：spine-csharp 缺失与体积疑点最先消除。
 - **与原里程碑的偏差**：帧源定为 CPU 光栅（确定性优先），"GPU 导出显著更快"验收未执行
   ——GPU 离屏渲染/硬编零回读降级为后续优化项。
   **当日即被用户推翻并落地**（见下）。
-- **GPU 帧源补落地（2026-08-27，用户要求）**：`--gpu` 开关（shot/mp4 均有），
+- **GPU 帧源补落地（2026-08-27，用户要求）**：**默认 GPU、CPU 兜底、`--cpu` 强制**（shot/mp4 统一），
   `Export/GpuRaster.cs` = headless D3D12（CreateDXGIFactory1 枚举 adapter → D3D12CreateDevice
   → DIRECT queue → `GRContext.CreateDirect3D`；无窗口无 swapchain，ReadPixels 回读喂编码）。
   坑：`GrD3DGpu::Make` 要求 adapter/device/queue 三者非空，漏 adapter 返回 null。
   实证（Iris Xe）：GPU 同机两次 **L1=0**（原"确定性只能 CPU"论据在同机场景不成立）；
   GPU vs CPU 同帧 L1=0.043（纯光栅差异，肉眼一致）；3200x1800×60f **GPU 2.1s vs CPU 13.8s
-  （6.6x）**，原里程碑"GPU 导出显著更快"验收达成。CPU 仍是默认后端（e2e 基线固定 `--cpu` 不变）。
+  （6.6x）**，原里程碑"GPU 导出显著更快"验收达成。e2e 基线仍固定 `--cpu` 生成。
 
 ## 6. 移植对照表（cgplayer.html → 原生模块）
 
@@ -235,8 +235,8 @@ M0 顺序关键：spine-csharp 缺失与体积疑点最先消除。
 - **M4 帧源 = CPU 光栅（2026-08-27）**：导出（shot/MP4）固定走已验证的 CPU 离屏管线，同机逐字节确定、
   实现已在手；原计划"GPU 离屏回读喂编码"降级为优化项（headless GRContext 未验证，且导出是离线批处理，
   确定性的权重高于帧率）。覆盖 2026-08-26"导出同策略 GPU 优先"决策的导出侧
-  **→ 同日修订**：用户质疑字节级确定性非硬需求并要求试 GPU；headless D3D12 落地为 `--gpu` 开关
-  （GpuRaster），同机两次 L1=0、比 CPU 快 6.6x。最终格局：**CPU 默认（e2e 基线）+ GPU opt-in**，
-  硬编零回读仍为后续优化项
+  **→ 同日修订**：用户质疑字节级确定性非硬需求并要求试 GPU；headless D3D12 落地
+  （GpuRaster），同机两次 L1=0、比 CPU 快 6.6x。最终格局：**GPU 默认 + CPU 自动兜底
+  （TryCreate 失败回退）+ `--cpu` 强制**（e2e 基线用），硬编零回读仍为后续优化项
 - **GPU 优先 + CPU 回退，导出同策略（2026-08-26 用户决策）**：实时播放与导出均 GPU 优先（导出 = 离屏 GPU 光栅 + 每帧回读，与预览同后端所见即所得；旧网页播放器本就从 GPU canvas 出帧，这是现任行为）；RDP/无驱动/黑名单自动降级 CPU，`--cpu` 全局强制。确定性分级：同机两次一致两后端都保；跨机器逐字节一致仅 CPU（且只有 e2e 基线需要）
 - **金标准 vendor 入仓**：GoldenTest 不再依赖 F:\ 绝对路径，仓库自包含可回归

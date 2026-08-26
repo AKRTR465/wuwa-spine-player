@@ -5,10 +5,10 @@ namespace WuwaSpinePlayer.Export;
 
 /// <summary>
 /// mp4: offscreen video export —
-/// `mp4 --r X [--t 0] [--dur N] [--fps 30] [--scale 1|native] [--out x.mp4]`.
-/// Same CPU pipeline as shot (deterministic), frames fed to MfH264Writer.
-/// Duration defaults to MaxDur (longest chosen spine animation, 5s floor);
-/// size is k× root, forced even for the H.264 4:2:0 encoder.
+/// `mp4 --r X [--t 0] [--dur N] [--fps 30] [--scale 1|native] [--cpu] [--out x.mp4]`.
+/// GPU (D3D12) by default with CPU fallback (`--cpu` forces CPU), frames fed
+/// to MfH264Writer. Duration defaults to MaxDur (longest chosen spine
+/// animation, 5s floor); size is k× root, forced even for the H.264 encoder.
 /// </summary>
 public static class Mp4Command
 {
@@ -17,7 +17,6 @@ public static class Mp4Command
         string? recipe = null, outPath = null, scale = "1";
         double t = 0, dur = -1;
         int fps = 30;
-        bool useGpu = false;
         for (int i = 0; i < args.Count; i++)
         {
             switch (args[i])
@@ -28,12 +27,11 @@ public static class Mp4Command
                 case "--fps" when i + 1 < args.Count: fps = int.Parse(args[++i]); break;
                 case "--scale" when i + 1 < args.Count: scale = args[++i]; break;
                 case "--out" when i + 1 < args.Count: outPath = args[++i]; break;
-                case "--gpu": useGpu = true; break;
             }
         }
         if (recipe == null)
         {
-            Console.Error.WriteLine("usage: mp4 --r <recipe> [--t sec] [--dur sec] [--fps 30] [--scale 1|native] [--gpu] [--out x.mp4]");
+            Console.Error.WriteLine("usage: mp4 --r <recipe> [--t sec] [--dur sec] [--fps 30] [--scale 1|native] [--cpu] [--out x.mp4]");
             return 2;
         }
 
@@ -54,7 +52,8 @@ public static class Mp4Command
 
         var live = Offscreen.CreateLive(store, graph);
         using var compositor = new Compositor();
-        using var raster = useGpu ? GpuRaster.TryCreate() : null;
+        // GPU default, CPU fallback (TryCreate warns + returns null); --cpu forces CPU
+        using var raster = AppStage.ForceCpu ? null : GpuRaster.TryCreate();
         using var writer = new MfH264Writer(outPath, w, h, fps, bitrate);
         var sw = System.Diagnostics.Stopwatch.StartNew();
         for (int i = 0; i < total; i++)

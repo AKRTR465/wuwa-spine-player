@@ -77,10 +77,10 @@ publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
     RGB32；采样时间 i*1e7/fps；bitrate=min(60,ceil(12k²))Mbps；时长默认 MaxDur=最长动画 0.1s 上取整）。
     ffprobe 实证元数据正确；抽帧对 shot L1≈2.1（仅量化噪声）。
   - 偏差记录：帧源定 CPU 光栅（确定性优先），GPU 离屏/硬编零回读降级为后续优化项——
-    **当日被用户推翻并落地**：`--gpu` 开关走 `Export/GpuRaster.cs`（headless D3D12：DXGI 枚举
-    adapter → D3D12CreateDevice → DIRECT queue → `GRContext.CreateDirect3D`；坑：adapter 漏传
-    会让 GrD3DGpu::Make 返回 null）。实证 GPU 同机两次 L1=0、GPU vs CPU L1=0.043、
-    3200x1800×60f GPU 2.1s vs CPU 13.8s（6.6x）。最终格局：CPU 默认 + GPU opt-in。
+    **当日被用户推翻并落地**：**默认 GPU、CPU 兜底、`--cpu` 强制**，走 `Export/GpuRaster.cs`
+    （headless D3D12：DXGI 枚举 adapter → D3D12CreateDevice → DIRECT queue →
+    `GRContext.CreateDirect3D`；坑：adapter 漏传会让 GrD3DGpu::Make 返回 null）。实证 GPU
+    同机两次 L1=0、GPU vs CPU L1=0.043、3200x1800×60f GPU 2.1s vs CPU 13.8s（6.6x）。
 
 ## M2 三个真实根因（修复均已验证，别再重查）
 
