@@ -50,6 +50,7 @@ public static class ShotCommand
         using var compositor = new Compositor();
         // GPU default, CPU fallback (TryCreate warns + returns null); --cpu forces CPU
         using var raster = AppStage.ForceCpu ? null : GpuRaster.TryCreate();
+        if (raster != null) raster.SetCacheBudgetFrom(store.TextureBytes); // avoid texture-cache thrash
         using var img = Offscreen.Frame(store, graph, gates, live, t, w, h, viewBg, compositor, raster?.Context);
         using var png = img.Encode(SKEncodedImageFormat.Png, 100);
         using var fs = File.Create(outPng);

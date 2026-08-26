@@ -165,14 +165,22 @@ dump（逐控件 Bounds/IsVisible）证明底栏布局渲染一直正常，窗�
 
 ### 优化 backlog（不阻塞 M5，按收益排序）
 
-1. **重配方 GPU 慢路径**（Brant 16 层 5 spine：0.6-0.8s/帧，Iris Xe 与 RTX 4060 同病
-   → 与硬件/带宽无关，Skia Ganesh D3D12 对该配方绘制模式的慢路径）。
-   候选：裁剪 stencil、PSO 变体每帧重编译、DrawVertices 慢路径。
-   入手：给 shot/mp4 加隐藏诊断开关（关裁剪/关混合对比计时；spine-smoke 的 `--noclip` 可参照）。
-   复现：`mp4 --r UiItem_CG2_1Brant_qte --dur 2`（45.9s/60f）。
+1. ~~**重配方 GPU 慢路径**~~ **已修复（2026-08-27）**。
+   **根因：Ganesh 纹理资源缓存抖动**——Skia 默认预算 256MB < 重配方图集总量
+   （Brant 5 spine 图集 >300MB），每帧驱逐+重传纹理，CPU 提交 504ms/帧。
+   诊断矩阵实证：--noblend/--noclip/--noaa 无改善；--skip spine 1.2ms（全在 spine）；
+   --flat（无纹理）8.5ms（60x）；--cache-mb 2048 → 28ms（18x）→ 锁定缓存。
+   **修复**：`GpuRaster.SetCacheBudgetFrom(store.TextureBytes)`（纹理字节×2+256MB，
+   钳 512MB-4GB；预算是上限不是分配），mp4/shot 均已接入。
+   **验证**：Brant 2s 导出 34.4s→2.2s（15.6x）；修复前后 GPU mp4 30 帧逐帧 L1=0.000；
+   GPU vs CPU L1=0.004；轻配方 anjier 无回退；compose-smoke vs shot--cpu L1=0.000。
+   （Iris Xe 当时与 4060"同病"即同因，理论上同修，未在集显实测。）
+   **诊断开关保留**（mp4/shot 通用）：`--diag`（分阶段计时 pose/draw/read/flip/encode）、
+   `--noclip --noblend --noaa --flat --only <kind> --skip <kind> --cache-mb N`。
 2. **重配方 CPU 光栅旧疾**（Brant ~15s/帧；GUI 舞台 CPU 后端 HUD fps:1，2026-08-27 实证——
    非导出回归，此前性能测量全在轻配方上做的从未暴露）。含义：**CPU 兜底在重配方上不可用**
-   （舞台与导出口径一致）。入手：profile 定位（5 spine×裁剪×16 层 @2560x1440）；
+   （舞台与导出口径一致）。GPU 修复后此项紧迫性下降（仅无 GPU 机器受影响）。
+   入手：profile 定位（5 spine×裁剪×16 层 @2560x1440）；
    舞台有自适应降分辨率，导出没有。
 3. **硬编零回读**（D3D12 texture 直喂 MF，省每帧 ReadPixels ~15MB + 行翻转拷贝）。
    触发条件：轻配方已是编码瓶颈（anjier 30ms/帧里渲染只占几 ms），这是轻配方继续提速的

@@ -90,6 +90,12 @@ public sealed class SkiaSpineRenderer : IDisposable
     /// <summary>Debug: disable SkeletonClipping entirely.</summary>
     public bool DisableClipping;
 
+    /// <summary>Debug: force SrcOver for every slot (isolate exotic-blend cost).</summary>
+    public bool DisableBlend;
+
+    /// <summary>Debug: disable the antialias flag (isolate the Ganesh AA slow path).</summary>
+    public bool DisableAA;
+
     private static SKBlendMode BlendOf(BlendMode mode) => mode switch
     {
         BlendMode.Additive => SKBlendMode.Plus,
@@ -103,7 +109,7 @@ public sealed class SkiaSpineRenderer : IDisposable
         var drawOrder = skeleton.DrawOrder.Items;
         float sR = skeleton.R, sG = skeleton.G, sB = skeleton.B, sA = skeleton.A;
 
-        using var paint = new SKPaint { IsAntialias = true };
+        using var paint = new SKPaint { IsAntialias = !DisableAA };
 
         for (int i = 0, n = skeleton.DrawOrder.Count; i < n; i++)
         {
@@ -229,7 +235,7 @@ public sealed class SkiaSpineRenderer : IDisposable
             else
             {
                 paint.Shader = ShaderFor(texture);
-                paint.BlendMode = BlendOf(slot.Data.BlendMode);
+                paint.BlendMode = DisableBlend ? SKBlendMode.SrcOver : BlendOf(slot.Data.BlendMode);
                 canvas.DrawVertices(SKVertexMode.Triangles, pos, tuv, col, idx, paint);
             }
 

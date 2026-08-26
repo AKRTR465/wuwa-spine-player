@@ -22,6 +22,10 @@ public sealed unsafe class MfH264Writer : IDisposable
     private long _frameIndex;
     private bool _finalized;
 
+    // last-frame stage timings (ms), for mp4 --diag — ReadPixels doubles as the
+    // GPU sync point, so it absorbs the async render time of the frame
+    public double LastReadMs, LastFlipMs, LastWriteMs;
+
     public MfH264Writer(string path, int w, int h, int fps, int bitrate)
     {
         _w = w; _h = h; _stride = w * 4; _fps = fps;
@@ -63,7 +67,10 @@ public sealed unsafe class MfH264Writer : IDisposable
         {
             fixed (byte* src = rented)
             {
+                var swr = System.Diagnostics.Stopwatch.StartNew();
                 img.ReadPixels(_info, (IntPtr)src, _stride);
+                LastReadMs = swr.Elapsed.TotalMilliseconds;
+                var swf = System.Diagnostics.Stopwatch.StartNew();
                 byte* dst;
                 buffer.Lock(&dst, null, null);
                 try
@@ -74,6 +81,7 @@ public sealed unsafe class MfH264Writer : IDisposable
                                           dst + (long)(_h - 1 - y) * _stride, _stride, _stride);
                 }
                 finally { buffer.Unlock(); }
+                LastFlipMs = swf.Elapsed.TotalMilliseconds;
             }
         }
         finally { ArrayPool<byte>.Shared.Return(rented); }
@@ -82,7 +90,9 @@ public sealed unsafe class MfH264Writer : IDisposable
         sample.AddBuffer(buffer);
         sample.SetSampleTime(_frameIndex * 10_000_000L / _fps);
         sample.SetSampleDuration(10_000_000L / _fps);
+        var sww = System.Diagnostics.Stopwatch.StartNew();
         _writer.WriteSample(_stream, sample);
+        LastWriteMs = sww.Elapsed.TotalMilliseconds;
         _frameIndex++;
     }
 

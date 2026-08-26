@@ -24,6 +24,12 @@ public sealed class Compositor : IDisposable
     /// <summary>Direct access for diagnostic flags (filters, clipping toggles).</summary>
     public SkiaSpineRenderer Renderer => _renderer;
 
+    /// <summary>Diagnostic: draw only layers of this kind (e.g. isolate spine).</summary>
+    public LayerKind? DiagOnlyKind;
+
+    /// <summary>Diagnostic: skip layers of this kind.</summary>
+    public LayerKind? DiagSkipKind;
+
     /// <summary>Releases the cached renderer (shaders, mesh buffers).</summary>
     public void Dispose() => _renderer.Dispose();
 
@@ -44,6 +50,8 @@ public sealed class Compositor : IDisposable
         foreach (var L in graph.RenderOrder)
         {
             if (L.Hidden || !gates.IsActive(graph, L.Index, seqT)) continue;
+            if (DiagOnlyKind != null && L.Kind != DiagOnlyKind.Value) continue;
+            if (DiagSkipKind != null && L.Kind == DiagSkipKind.Value) continue;
 
             switch (L.Kind)
             {

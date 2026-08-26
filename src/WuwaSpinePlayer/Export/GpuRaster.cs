@@ -60,6 +60,20 @@ public sealed unsafe class GpuRaster : IDisposable
     }
 
     /// <summary>
+    /// Ganesh's default resource budget (256MB) is smaller than heavy recipes'
+    /// atlas set (5 spines can exceed 300MB) — once exceeded, every frame
+    /// evicts and re-uploads textures: measured 0.5s/frame submit cost on
+    /// Brant_qte vs 28ms with a fitting budget (2026-08-27). The budget is a
+    /// cap, not an allocation, so size it off the actual texture set with a
+    /// generous margin (lazy layer images, render targets), clamped sane.
+    /// </summary>
+    public void SetCacheBudgetFrom(long textureBytes)
+    {
+        long want = textureBytes * 2 + (256L << 20);
+        Context.SetResourceCacheLimit(Math.Clamp(want, 512L << 20, 4L << 30));
+    }
+
+    /// <summary>
     /// Prefer the high-performance (discrete) adapter via DXGI 1.6
     /// EnumAdapterByGpuPreference — plain EnumAdapters1(0) returns the iGPU
     /// driving the desktop on hybrid laptops. Falls back to adapter 0.

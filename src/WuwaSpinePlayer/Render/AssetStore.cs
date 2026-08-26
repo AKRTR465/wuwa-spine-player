@@ -23,6 +23,18 @@ public sealed class AssetStore : IDisposable
 
     public string Root => _root;
 
+    /// <summary>Total decoded texture bytes loaded so far (BGRA, 4 B/px) —
+    /// basis for the Ganesh resource-cache budget (see GpuRaster).</summary>
+    public long TextureBytes
+    {
+        get
+        {
+            long b = 0;
+            foreach (var i in _images) b += (long)i.Width * i.Height * 4;
+            return b;
+        }
+    }
+
     private string DiskPath(string pkgPath, string ext)
         => Path.Combine(_root, pkgPath.Replace('/', Path.DirectorySeparatorChar) + ext);
 
