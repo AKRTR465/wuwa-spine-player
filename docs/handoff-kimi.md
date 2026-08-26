@@ -192,6 +192,13 @@ dump（逐控件 Bounds/IsVisible）证明底栏布局渲染一直正常，窗�
 3. **硬编零回读**（D3D12 texture 直喂 MF，省每帧 ReadPixels ~15MB + 行翻转拷贝）。
    触发条件：轻配方已是编码瓶颈（anjier 30ms/帧里渲染只占几 ms），这是轻配方继续提速的
    唯一方向。注意 MF 吃 D3D11 surface，D3D12→11 需 D3D11On12 共享，工作量中等。
+   **前置已做一半（6e87a00，2026-08-27）：mp4 流水线化**——flip+encode 尾巴搬到 MTA
+   工作线程与渲染重叠（anjier 1.0→0.7s、Brant 2.3→1.8s）。**坑：[STAThread] 主线程上
+   创建的 MF COM RCW 被工作线程调用会列送回 STA 死锁**——所有 MF 对象必须创建+调用都在
+   MTA 工作线程，跨线程只传 byte[]。验证：解码域 framemd5 管道 vs 旧 writer 逐帧
+   IDENTICAL、run-vs-run IDENTICAL；字节级 md5 run-to-run 本就不同（旧代码亦然，H264
+   编码器非确定，**别拿字节 md5 当验收标准**）。剩余：D3D11On12 共享 surface + MF
+   IMFVideoSampleAllocatorEx 才能真正消 ReadPixels+flip。
 4. ~~GPU 纹理预上传缓存~~：**已证伪，别重做**（Brant 换 N 卡带宽翻倍耗时不变，瓶颈不在上传）。
 
 ### 已完成里程碑
