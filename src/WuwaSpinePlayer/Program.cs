@@ -40,8 +40,8 @@ internal static class Program
         }
         if (cmd == "shot")
         {
-            Console.Error.WriteLine("shot: not implemented yet (M4)");
-            return 2;
+            var rest = args.SkipWhile(a => a != "shot").Skip(1).ToList();
+            return Export.ShotCommand.Run(rest);
         }
 
         // app mode (default)

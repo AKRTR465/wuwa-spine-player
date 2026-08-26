@@ -1,6 +1,5 @@
 using System.Text.Json;
 using SkiaSharp;
-using Spine;
 
 namespace WuwaSpinePlayer.Render;
 
@@ -69,39 +68,16 @@ internal static class ComposeSmoke
         var graph = LayerGraph.Build(doc);
         var gates = SequenceGates.Load(store.Root, graph.SeqPaths);
 
-        // pose each spine layer shot-style: fresh state, one Update(t) (L710-722)
-        var skeletons = new Dictionary<int, Skeleton>();
-        foreach (var L in graph.Drawable)
-        {
-            if (L.Kind != LayerKind.Spine) continue;
-            var data = store.LoadSkeleton(L.Skel!, L.Atlas);
-            var skeleton = new Skeleton(data);
-            var state = new AnimationState(new AnimationStateData(data));
-            string? animName = L.Animation != null && data.FindAnimation(L.Animation) != null ? L.Animation
-                : L.CloseOverlay ? null
-                : data.Animations.Count > 0 ? data.Animations.Items[0].Name : null;
-            if (animName != null)
-            {
-                state.SetAnimation(0, animName, L.Loop);
-                state.Update((float)t);
-                state.Apply(skeleton);
-            }
-            skeleton.UpdateWorldTransform();
-            skeletons[L.Index] = skeleton;
-        }
-
-        var info = new SKImageInfo((int)graph.RW, (int)graph.RH, SKColorType.Bgra8888, SKAlphaType.Premul);
-        using var surface = SKSurface.Create(info);
-        var canvas = surface.Canvas;
-        if (viewBg) canvas.Clear(new SKColor(0x04, 0x07, 0x0c)); // BG_VIEW
-        else canvas.Clear(SKColors.Transparent); // shot mode
-        new Compositor().Draw(canvas, graph, gates, t, skeletons, store);
+        // pose + render via the shared offscreen pipeline (same as `shot`)
+        var live = Export.Offscreen.CreateLive(store, graph);
+        Export.Offscreen.Advance(live, (float)t);
+        using var compositor = new Compositor();
+        using var img = Export.Offscreen.Frame(store, graph, gates, live, t, 1.0, viewBg, compositor);
 
         if (outPng == null) return; // --all: draw alone is the smoke
-        using var img = surface.Snapshot();
         using var png = img.Encode(SKEncodedImageFormat.Png, 100);
         using var fs = File.Create(outPng);
         png.SaveTo(fs);
-        Console.WriteLine($"drew {graph.Drawable.Count} layers ({graph.Drawable.Count(l => l.Kind == LayerKind.Spine)} spine) -> {outPng} ({info.Width}x{info.Height})");
+        Console.WriteLine($"drew {graph.Drawable.Count} layers ({graph.Drawable.Count(l => l.Kind == LayerKind.Spine)} spine) -> {outPng} ({img.Width}x{img.Height})");
     }
 }

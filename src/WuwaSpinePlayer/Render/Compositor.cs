@@ -17,12 +17,15 @@ namespace WuwaSpinePlayer.Render;
 /// (SkeletonRenderer.ts:93,112,151,161), so spine layers ignore both —
 /// replicated by not applying them here (matches the M2 golden diff).
 /// </summary>
-public sealed class Compositor
+public sealed class Compositor : IDisposable
 {
     private readonly SkiaSpineRenderer _renderer = new();
 
     /// <summary>Direct access for diagnostic flags (filters, clipping toggles).</summary>
     public SkiaSpineRenderer Renderer => _renderer;
+
+    /// <summary>Releases the cached renderer (shaders, mesh buffers).</summary>
+    public void Dispose() => _renderer.Dispose();
 
     private static readonly SKSamplingOptions Sampling = new(SKFilterMode.Linear);
 
