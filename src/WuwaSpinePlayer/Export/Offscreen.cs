@@ -66,14 +66,16 @@ public static class Offscreen
     /// <summary>
     /// Render one frame into a w×h surface. Compositor draws in root
     /// coordinates, so the canvas is pre-scaled by (w/RW, h/RH) — the same
-    /// pattern the stage uses (fitS scale, then Draw). Caller disposes the
-    /// returned image.
+    /// pattern the stage uses (fitS scale, then Draw). `gpu` selects a GPU
+    /// render-target surface instead of the default CPU raster. Caller
+    /// disposes the returned image.
     /// </summary>
     public static SKImage Frame(AssetStore store, LayerGraph graph, SequenceGates gates, Live live,
-                                double seqT, int w, int h, bool viewBg, Compositor compositor)
+                                double seqT, int w, int h, bool viewBg, Compositor compositor,
+                                GRContext? gpu = null)
     {
         var info = new SKImageInfo(w, h, SKColorType.Bgra8888, SKAlphaType.Premul);
-        using var surface = SKSurface.Create(info);
+        using var surface = gpu != null ? SKSurface.Create(gpu, false, info) : SKSurface.Create(info);
         var canvas = surface.Canvas;
         if (viewBg) canvas.Clear(new SKColor(0x04, 0x07, 0x0c)); // BG_VIEW
         else canvas.Clear(SKColors.Transparent);
@@ -81,6 +83,7 @@ public static class Offscreen
         var skeletons = new Dictionary<int, Skeleton>(live.Spine.Count);
         foreach (var (idx, pair) in live.Spine) skeletons[idx] = pair.Skel;
         compositor.Draw(canvas, graph, gates, seqT, skeletons, store);
+        if (gpu != null) surface.Canvas.Flush();
         return surface.Snapshot();
     }
 }

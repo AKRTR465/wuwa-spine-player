@@ -20,3 +20,13 @@ MFMediaType_Video
 MFVideoFormat_H264
 MFVideoFormat_RGB32
 MFVideoInterlaceMode
+D3D12CreateDevice
+ID3D12Device
+ID3D12CommandQueue
+IDXGIAdapter
+D3D12_COMMAND_QUEUE_DESC
+D3D12_COMMAND_LIST_TYPE
+D3D_FEATURE_LEVEL
+CreateDXGIFactory1
+IDXGIFactory1
+IDXGIAdapter1

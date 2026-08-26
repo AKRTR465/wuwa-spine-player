@@ -16,7 +16,7 @@ public static class ShotCommand
     {
         string? recipe = null, outPng = null, scale = "1";
         double t = 0;
-        bool viewBg = true;
+        bool viewBg = true, useGpu = false;
         for (int i = 0; i < args.Count; i++)
         {
             switch (args[i])
@@ -26,11 +26,12 @@ public static class ShotCommand
                 case "--out" when i + 1 < args.Count: outPng = args[++i]; break;
                 case "--scale" when i + 1 < args.Count: scale = args[++i]; break;
                 case "--bg" when i + 1 < args.Count: viewBg = args[++i] != "shot"; break;
+                case "--gpu": useGpu = true; break;
             }
         }
         if (recipe == null || outPng == null)
         {
-            Console.Error.WriteLine("usage: shot --r <recipe> [--t sec] [--scale 1|native] [--bg view|shot] --out x.png");
+            Console.Error.WriteLine("usage: shot --r <recipe> [--t sec] [--scale 1|native] [--bg view|shot] [--gpu] --out x.png");
             return 2;
         }
 
@@ -47,11 +48,12 @@ public static class ShotCommand
         var live = Offscreen.CreateLive(store, graph);
         Offscreen.Advance(live, (float)t);
         using var compositor = new Compositor();
-        using var img = Offscreen.Frame(store, graph, gates, live, t, w, h, viewBg, compositor);
+        using var raster = useGpu ? GpuRaster.TryCreate() : null;
+        using var img = Offscreen.Frame(store, graph, gates, live, t, w, h, viewBg, compositor, raster?.Context);
         using var png = img.Encode(SKEncodedImageFormat.Png, 100);
         using var fs = File.Create(outPng);
         png.SaveTo(fs);
-        Console.WriteLine($"shot {recipe} t={t:0.###} k={k:0.##} -> {outPng} ({img.Width}x{img.Height})");
+        Console.WriteLine($"shot {recipe} t={t:0.###} k={k:0.##} backend={(raster != null ? "gpu(d3d12)" : "cpu")} -> {outPng} ({img.Width}x{img.Height})");
         return 0;
     }
 }

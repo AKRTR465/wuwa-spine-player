@@ -17,6 +17,7 @@ public static class Mp4Command
         string? recipe = null, outPath = null, scale = "1";
         double t = 0, dur = -1;
         int fps = 30;
+        bool useGpu = false;
         for (int i = 0; i < args.Count; i++)
         {
             switch (args[i])
@@ -27,11 +28,12 @@ public static class Mp4Command
                 case "--fps" when i + 1 < args.Count: fps = int.Parse(args[++i]); break;
                 case "--scale" when i + 1 < args.Count: scale = args[++i]; break;
                 case "--out" when i + 1 < args.Count: outPath = args[++i]; break;
+                case "--gpu": useGpu = true; break;
             }
         }
         if (recipe == null)
         {
-            Console.Error.WriteLine("usage: mp4 --r <recipe> [--t sec] [--dur sec] [--fps 30] [--scale 1|native] [--out x.mp4]");
+            Console.Error.WriteLine("usage: mp4 --r <recipe> [--t sec] [--dur sec] [--fps 30] [--scale 1|native] [--gpu] [--out x.mp4]");
             return 2;
         }
 
@@ -52,17 +54,19 @@ public static class Mp4Command
 
         var live = Offscreen.CreateLive(store, graph);
         using var compositor = new Compositor();
+        using var raster = useGpu ? GpuRaster.TryCreate() : null;
         using var writer = new MfH264Writer(outPath, w, h, fps, bitrate);
+        var sw = System.Diagnostics.Stopwatch.StartNew();
         for (int i = 0; i < total; i++)
         {
             Offscreen.Advance(live, i == 0 ? (float)t : 1f / fps);
             double seqT = t + (double)i / fps;
-            using var img = Offscreen.Frame(store, graph, gates, live, seqT, w, h, true, compositor);
+            using var img = Offscreen.Frame(store, graph, gates, live, seqT, w, h, true, compositor, raster?.Context);
             writer.WriteFrame(img);
             if ((i + 1) % fps == 0 || i + 1 == total)
                 Console.WriteLine($"  {i + 1}/{total} frames");
         }
-        Console.WriteLine($"mp4 {recipe} t={t:0.###} dur={dur:0.###} k={k:0.##} fps={fps} -> {outPath} ({w}x{h}, {total} frames)");
+        Console.WriteLine($"mp4 {recipe} t={t:0.###} dur={dur:0.###} k={k:0.##} fps={fps} backend={(raster != null ? "gpu(d3d12)" : "cpu")} -> {outPath} ({w}x{h}, {total} frames, {sw.Elapsed.TotalSeconds:0.#}s)");
         return 0;
     }
 }
