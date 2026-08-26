@@ -155,6 +155,7 @@ public class AppStage : Grid
 
         if (_gpu)
         {
+            _gpuDraw.SetCacheBudget(_store?.TextureBytes ?? 0);
             _gpuDraw.SetFrame((int)Bounds.Width, (int)Bounds.Height, t,
                 () => Dispatcher.UIThread.Post(DemoteToCpu));
             _gpuDraw.SetContent(_content);
@@ -229,11 +230,19 @@ public class AppStage : Grid
     {
         private volatile SkiaOp? _op;
         private global::WuwaSpinePlayer.Render.StageContent? _content;
+        // Ganesh cache budget for the leased (Avalonia global) GRContext — same
+        // texture-thrash fix as the export GpuRaster (see GpuRaster.BudgetFrom)
+        private long _cacheBudget = Export.GpuRaster.BudgetFrom(0);
+        private long _budgetApplied = -1;
+        private GRContext? _budgetCtx;
 
         public void SetFrame(int w, int h, double t, Action onLeaseMissing)
             => _op = new SkiaOp(new Rect(0, 0, Math.Max(1, w), Math.Max(1, h)), t, onLeaseMissing, this);
 
         public void SetContent(global::WuwaSpinePlayer.Render.StageContent? content) => _content = content;
+
+        public void SetCacheBudget(long textureBytes)
+            => _cacheBudget = Export.GpuRaster.BudgetFrom(textureBytes);
 
         public override void Render(DrawingContext context)
         {
@@ -261,10 +270,32 @@ public class AppStage : Grid
                     return;
                 }
                 using var lease = leaseFeature.Lease();
+                var gr = lease.GrContext;
+                if (gr != null && (gr != _owner._budgetCtx || _owner._budgetApplied != _owner._cacheBudget))
+                {
+                    // apply once per context/budget change (recipe switches grow the set)
+                    gr.SetResourceCacheLimit(_owner._cacheBudget);
+                    _owner._budgetCtx = gr; _owner._budgetApplied = _owner._cacheBudget;
+                    DebugLog($"ganesh cache budget -> {_owner._cacheBudget >> 20}MB");
+                }
+                var sw = Stopwatch.StartNew();
                 var content = _owner._content;
                 if (content != null) content.Draw(lease.SkCanvas, (int)_bounds.Width, (int)_bounds.Height);
                 else TestPattern.Draw(lease.SkCanvas, (int)_bounds.Width, (int)_bounds.Height, _t);
+                // render-thread draw probe (EMA, logged 1/s to stage_debug.log) — the
+                // HUD fps counts UI-thread ticks and hides render-thread stalls.
+                // Static: SkiaOp is recreated every tick, instance state wouldn't persist.
+                double ms = sw.Elapsed.TotalMilliseconds;
+                _drawEma = _drawEma < 0 ? ms : _drawEma * 0.9 + ms * 0.1;
+                if (_t - _lastProbeT >= 1)
+                {
+                    _lastProbeT = _t;
+                    DebugLog($"gpu draw ema={_drawEma:0.0}ms");
+                }
             }
+
+            private static double _drawEma = -1;
+            private static double _lastProbeT;
 
             public bool HitTest(Point p) => false;
             public void Dispose() { }

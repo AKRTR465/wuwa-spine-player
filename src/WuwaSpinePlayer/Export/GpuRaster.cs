@@ -68,10 +68,12 @@ public sealed unsafe class GpuRaster : IDisposable
     /// generous margin (lazy layer images, render targets), clamped sane.
     /// </summary>
     public void SetCacheBudgetFrom(long textureBytes)
-    {
-        long want = textureBytes * 2 + (256L << 20);
-        Context.SetResourceCacheLimit(Math.Clamp(want, 512L << 20, 4L << 30));
-    }
+        => Context.SetResourceCacheLimit(BudgetFrom(textureBytes));
+
+    /// <summary>Budget formula shared with the GUI stage lease context —
+    /// see SetCacheBudgetFrom for why.</summary>
+    public static long BudgetFrom(long textureBytes)
+        => Math.Clamp(textureBytes * 2 + (256L << 20), 512L << 20, 4L << 30);
 
     /// <summary>
     /// Prefer the high-performance (discrete) adapter via DXGI 1.6
