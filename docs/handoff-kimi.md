@@ -177,6 +177,13 @@ dump（逐控件 Bounds/IsVisible）证明底栏布局渲染一直正常，窗�
    （Iris Xe 当时与 4060"同病"即同因，理论上同修，未在集显实测。）
    **诊断开关保留**（mp4/shot 通用）：`--diag`（分阶段计时 pose/draw/read/flip/encode）、
    `--noclip --noblend --noaa --flat --only <kind> --skip <kind> --cache-mb N`。
+   **舞台侧同修（21157b7，2026-08-27）**：GUI 舞台 GPU lease context（Avalonia 全局
+   GRContext，与导出 headless context 不是同一个）同样有此抖动。预算公式抽为
+   `GpuRaster.BudgetFrom` 共用，`AppStage.SkiaOp.Render` 按 context/budget 变化时
+   `SetResourceCacheLimit`（配方切换图集变大也覆盖）。验证：Brant_qte 舞台预算 1024MB，
+   首帧暖机 72ms 后 draw EMA 稳定 2-3ms（渲染线程 draw EMA 探针 1/s 写 stage_debug.log——
+   HUD fps 只计 UI 线程 tick，看不到渲染线程卡顿，此探针补盲区）。`SetResourceCacheLimit`
+   纯性能旋钮不改渲染输出，无需像素对拍。
 2. **重配方 CPU 光栅旧疾**（Brant ~15s/帧；GUI 舞台 CPU 后端 HUD fps:1，2026-08-27 实证——
    非导出回归，此前性能测量全在轻配方上做的从未暴露）。含义：**CPU 兜底在重配方上不可用**
    （舞台与导出口径一致）。GPU 修复后此项紧迫性下降（仅无 GPU 机器受影响）。
