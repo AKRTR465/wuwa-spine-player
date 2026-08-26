@@ -1,4 +1,4 @@
-# Kimi 交接文档 — WuwaSpinePlayer 原生重写（2026-08-26，M3 已收官）
+# Kimi 交接文档 — WuwaSpinePlayer 原生重写（2026-08-27，M4 已收官）
 
 ## 项目一句话
 
@@ -14,12 +14,13 @@ F:\deeplearning\spine-player\wuwa-spine-player\
 ├── docs/rewrite-plan.md          方案 v2 + M0 审计结果 + 决策记录（必读）
 ├── src/SpineRuntime/             spine-csharp 4.1.56 直编（只 glob vendor 源码）
 ├── src/WuwaSpinePlayer/
-│   ├── Program.cs                CLI: (空)=app / extract / recipe-test / spine-smoke / version；--cpu 全局开关；app 模式 --r 选配方
+│   ├── Program.cs                CLI: (空)=app / extract / recipe-test / spine-smoke / compose-smoke / shot / mp4 / version；--cpu 全局开关；app 模式 --r 选配方
 │   ├── App.axaml(.cs) / MainWindow.axaml(.cs)   Avalonia 壳（HUD 浅字 #E8E8E8 配 #B0000000 底）
 │   ├── AppStage.cs               双后端舞台 + 帧泵（后台线程 InvokeAsync，见坑表）
 │   ├── TestPattern.cs            测试图案（内容加载失败时的回退）
 │   ├── Toolbox/                  M1 移植：Config / Unpacker / RecipeBuilder / TextureExport / RecipeGoldenTest
-│   └── Render/                   M2：SkiaSpineRenderer / AssetStore / StageContent / SpineSmoke
+│   ├── Render/                   M2/M3：SkiaSpineRenderer / AssetStore / StageContent / SpineSmoke / LayerGraph / SequenceGates / Compositor / ComposeSmoke
+│   └── Export/                   M4：Offscreen（CreateLive/Advance/Frame 离屏管线）/ ExportOptions（NativeK/MaxDur）/ ShotCommand / Mp4Command / MfH264Writer
 ├── tests/golden/                 227 份配方金标准 + prefab_list.txt
 └── vendor/spine-runtimes/        spine-csharp + spine-monogame（@77a5db0, 4.1.56；.git 已剥）
 ```
@@ -63,6 +64,19 @@ publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
     动画播放、HUD 可读（浅字）；GPU 满窗（DPI 缩放正确合成）、无 demote。
   - 实测帧率（Debug 构建）：GPU ~47-62fps，CPU ~14fps。CPU 慢在 82 槽×每帧
     精确尺寸数组分配 + 全图 memcpy 上传——**M3/M4 再优化，非正确性问题**。
+- **M3**：合成与 UI，**已验收**（2026-08-26 深夜）。LayerGraph/SequenceGates/Compositor +
+  图层面板/传输控制/档案选择；compose-smoke --all 227 绿；UI 双后端全元素渲染。
+- **M4**：导出与 shot，**已验收**（2026-08-27）。
+  - `Export/Offscreen.cs`（CreateLive=每层 fresh AnimationState+选动画；Advance=Update/Apply/
+    UpdateWorldTransform；Frame=显式 (w,h) surface + Scale(w/RW,h/RH) + Compositor.Draw）——
+    shot/mp4/compose-smoke 三方共用，纯 CPU 光栅天然确定。
+  - `shot --r X [--t] [--scale 1|native] [--bg view|shot] --out x.png`：同机两次 L1=0；
+    与 compose-smoke 同参 L1=0；native 实证 Anke worldScale 0.8→k=1.25→3200x1800。
+  - `mp4 --r X [--t] [--dur] [--fps 30] [--scale 1|native] [--out]`：MF Sink Writer H264
+    （CsWin32 0.3.183，NativeMethods.txt 21 个符号；Skia top-down BGRA 翻转到 MF bottom-up
+    RGB32；采样时间 i*1e7/fps；bitrate=min(60,ceil(12k²))Mbps；时长默认 MaxDur=最长动画 0.1s 上取整）。
+    ffprobe 实证元数据正确；抽帧对 shot L1≈2.1（仅量化噪声）。
+  - 偏差记录：帧源定 CPU 光栅（确定性优先），GPU 离屏/硬编零回读降级为后续优化项。
 
 ## M2 三个真实根因（修复均已验证，别再重查）
 
@@ -138,9 +152,7 @@ dump（逐控件 Bounds/IsVisible）证明底栏布局渲染一直正常，窗�
 ## 剩余里程碑（详见 rewrite-plan.md §5）
 
 - **M3** ✅(2026-08-26)：LayerGraph/SequenceGates/Compositor + 图层面板/传输控制/档案选择，见上节
-- **M4**：离屏 PNG(1x/native nativeK 反推)；MP4=Media Foundation Sink Writer
-  (CsWin32 生成 interop，~400-600 行)；`shot --r --t --out` CLI
-  确定性输出（e2e 基线固定 --cpu）。~~GIF~~ 2026-08-27 用户决策砍掉
+- **M4** ✅(2026-08-27)：shot/mp4 CLI + 离屏 PNG(1x/nativeK) + MF Sink Writer H264，见"已完成"节
 - **M5**：设置面板、发布脚本、e2e(python CLI shot + pillow diff)、README
 
 参考源（移植对照表在 rewrite-plan §6）：

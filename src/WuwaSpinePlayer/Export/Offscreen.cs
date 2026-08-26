@@ -19,6 +19,13 @@ public static class Offscreen
         public readonly Dictionary<int, (Skeleton Skel, AnimationState? State)> Spine = new();
     }
 
+    /// <summary>Spine animation choice shared by CreateLive and MaxDur
+    /// (cgplayer.html L739: L.Animation if valid, else first, none for CloseOverlay).</summary>
+    public static string? PickAnim(Layer L, SkeletonData data)
+        => L.Animation != null && data.FindAnimation(L.Animation) != null ? L.Animation
+            : L.CloseOverlay ? null
+            : data.Animations.Count > 0 ? data.Animations.Items[0].Name : null;
+
     /// <summary>Fresh skeleton + AnimationState per spine layer; animation chosen
     /// once (L.Animation if valid, else first animation, none for CloseOverlay).</summary>
     public static Live CreateLive(AssetStore store, LayerGraph graph)
@@ -30,9 +37,7 @@ public static class Offscreen
             var data = store.LoadSkeleton(L.Skel!, L.Atlas);
             var skeleton = new Skeleton(data);
             AnimationState? state = null;
-            string? animName = L.Animation != null && data.FindAnimation(L.Animation) != null ? L.Animation
-                : L.CloseOverlay ? null
-                : data.Animations.Count > 0 ? data.Animations.Items[0].Name : null;
+            string? animName = PickAnim(L, data);
             if (animName != null)
             {
                 state = new AnimationState(new AnimationStateData(data));
@@ -59,15 +64,14 @@ public static class Offscreen
     }
 
     /// <summary>
-    /// Render one frame at k× root size. Compositor draws in root coordinates,
-    /// so the canvas is pre-scaled by (outW/RW, outH/RH) — the same pattern the
-    /// stage uses (fitS scale, then Draw). Caller disposes the returned image.
+    /// Render one frame into a w×h surface. Compositor draws in root
+    /// coordinates, so the canvas is pre-scaled by (w/RW, h/RH) — the same
+    /// pattern the stage uses (fitS scale, then Draw). Caller disposes the
+    /// returned image.
     /// </summary>
     public static SKImage Frame(AssetStore store, LayerGraph graph, SequenceGates gates, Live live,
-                                double seqT, double k, bool viewBg, Compositor compositor)
+                                double seqT, int w, int h, bool viewBg, Compositor compositor)
     {
-        int w = Math.Max(1, (int)Math.Round(graph.RW * k));
-        int h = Math.Max(1, (int)Math.Round(graph.RH * k));
         var info = new SKImageInfo(w, h, SKColorType.Bgra8888, SKAlphaType.Premul);
         using var surface = SKSurface.Create(info);
         var canvas = surface.Canvas;

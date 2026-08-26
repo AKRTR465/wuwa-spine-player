@@ -28,4 +28,24 @@ public static class ExportOptions
                                      CultureInfo.InvariantCulture);
         return Math.Round(100.0 / bucket, MidpointRounding.AwayFromZero) / 100;
     }
+
+    /// <summary>
+    /// Default export length in seconds (cgplayer.html L898-903): max duration
+    /// of the chosen animation across spine layers, ceiled to 0.1s; 5s fallback
+    /// when no spine layer has an animation.
+    /// </summary>
+    public static double MaxDur(AssetStore store, LayerGraph graph)
+    {
+        double max = 0;
+        foreach (var L in graph.Drawable)
+        {
+            if (L.Kind != LayerKind.Spine) continue;
+            var data = store.LoadSkeleton(L.Skel!, L.Atlas);
+            var name = Offscreen.PickAnim(L, data);
+            if (name == null) continue;
+            var anim = data.FindAnimation(name);
+            if (anim != null) max = Math.Max(max, anim.Duration);
+        }
+        return max > 0 ? Math.Ceiling(max * 10) / 10 : 5;
+    }
 }

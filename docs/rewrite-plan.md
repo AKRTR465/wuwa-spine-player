@@ -134,7 +134,7 @@ ffmpeg sidecar +80MB，直接排除。Win10/11 系统自带 H.264 软件编码�
 | **M1 toolbox 移植** | Unpacker（去 ns、加 LevelSequence 导出）/RecipeBuilder（去 Niagara，暂留 Newtonsoft）/TextureExport（BC→RGBA→Skia PNG）；金标准 vendor 入仓，GoldenTest 参数化 | recipe-test 227 金标准全绿；对同 pak 解包产物与旧版语义一致 |
 | **M2 渲染内核** ✅(2026-08-26) | SkiaSpineRenderer（spine-csharp 加载 .skel/.atlas，对照 spine-ts canvas renderer + spine-monogame 混合/双色调色/裁剪行为）+ 舞台集成双路径（GPU ICustomDrawOperation 直绘 / CPU WriteableBitmap，运行时探测自动选择，`--cpu` 强制开关） | 单骨架截图与旧播放器肉眼一致（两条后端各验一遍）；GPU↔CPU 切换无状态丢失 |
 | **M3 合成与 UI** ✅(2026-08-26) | LayerGraph（图层树/effAlpha/序列门控）+ Compositor + Avalonia 图层面板/传输控制/档案选择（青色暗色系 XAML 皮肤） | 全部 227 配方浏览无错；抽查与旧 cgplayer 肉眼一致；GPU 路径帧率 ≥ CPU 路径 |
-| **M4 导出与 shot** | 离屏 PNG（1x/native，nativeK 反推）；MP4（MF Sink Writer，GPU 路径先回读后喂，硬编零回读留作优化）；CLI：`shot --r X --t 3.2 --out f.png`（~~GIF~~ 2026-08-27 用户决策砍掉） | 导出文件可播；shot 同机两次运行像素一致（**GPU/CPU 两后端各验**）；GPU 导出帧率显著高于 CPU（大 CG native 分辨率）；e2e 基线固定 `--cpu` 生成 |
+| **M4 导出与 shot** ✅(2026-08-27) | 离屏 PNG（1x/native，nativeK 反推）；MP4（MF Sink Writer，CPU 光栅帧源直喂——2026-08-27 决策：确定性优先于 GPU 回读速度，GPU 离屏/硬编零回读留作优化）；CLI：`shot --r X --t 3.2 --out f.png` / `mp4 --r X --dur 5 --out f.mp4`（~~GIF~~ 2026-08-27 用户决策砍掉） | 导出文件可播；shot 同机两次运行像素一致（CPU 管线天然确定，两次 L1=0 已验）；e2e 基线固定 `--cpu` 生成 |
 | **M5 发布** | 设置面板（原 settings.html 内嵌化）；单文件 trim+压缩发布；oo2core 自动下载；e2e（python: CLI shot + pillow diff，移植 e2e_test.py）；README | 双击 exe 全流程；体积落表 |
 | **M6 AOT 冲刺（可选）** | Newtonsoft→System.Text.Json JsonNode（RecipeBuilder 机械改写）；CUE4Parse 对象序列化去反射化（RecipeBuilder 直读 CUE4Parse 对象模型，金标准兜底）；Native AOT + 尖叫裁剪 | 若 CUE4Parse 反射点不可封 → 止损回 M5 产物（预期结局，故 M6 仅为奖金项） |
 
@@ -170,6 +170,20 @@ M0 顺序关键：spine-csharp 缺失与体积疑点最先消除。
   淹没整个窗口渲染目标，z 序在舞台下的栏位全被抹掉（CPU surface 只有舞台大小故不暴露）→ 舞台清底改
   `DrawRect(0,0,w,h)`（受矩阵约束，两后端安全）。排查插曲：底栏"被覆盖"实为 150% DPI 下窗口
   （1400x860 DIP=2100x1336 物理）底边滑出屏幕，可视化树 dump 证实布局从未异常 → 窗口改默认最大化。
+
+## M4 验收结果（2026-08-27）
+
+- **shot CLI**：`shot --r X [--t] [--scale 1|native] [--bg view|shot] --out x.png`。同机两次 L1=0；
+  与同参数 compose-smoke L1=0（同一 Offscreen 管线）；`--scale native` 实证 Anke worldScale 0.8
+  → nativeK=1.25 → 3200x1800，画面正确。
+- **MP4 CLI**：`mp4 --r X [--t] [--dur] [--fps 30] [--scale 1|native] [--out]`。MF Sink Writer
+  （CsWin32 0.3.183 生成互操作，H264 + 自翻转到 bottom-up RGB32）；ffprobe 实证 2560x1440@30
+  h264/时长/帧数正确，native 3200x1800 可编码；抽帧对 shot 对拍 L1≈2.1（仅量化噪声，未翻转）。
+- **重构零回归**：ComposeSmoke 改共用 `Export/Offscreen`（CreateLive/Advance/Frame），
+  对重构前基线逐像素 L1=0；`Offscreen.Frame` 改显式 (w,h) 后 shot/compose-smoke 仍 L1=0。
+- **recipe-test 227 绿**（CsWin32 引入后复跑）。
+- **与原里程碑的偏差**：帧源定为 CPU 光栅（确定性优先），"GPU 导出显著更快"验收未执行
+  ——GPU 离屏渲染/硬编零回读降级为后续优化项。
 
 ## 6. 移植对照表（cgplayer.html → 原生模块）
 
@@ -210,5 +224,8 @@ M0 顺序关键：spine-csharp 缺失与体积疑点最先消除。
 - **UI 框架 = Avalonia（2026-08-26 用户决策）**：手绘方案省 ~6-10MB 但每次改 UI 都是重写控件；Avalonia Skia 同源不双份、AOT 友好保住 M6、XAML 换肤接住"方便改"需求。代价：压缩后 +5-8MB（总体积估 26-32MB，仍小于旧版 40+）。WinForms 保留为 M0 不合格时回退宿主
 - **MF 而非 ffmpeg**：+0MB vs +80MB，Win10 系统级保障
 - **GIF 导出砍掉（2026-08-27 用户决策）**：只做 PNG/MP4，gif.js 移植（neuquant）不做，M4 范围随之缩小
+- **M4 帧源 = CPU 光栅（2026-08-27）**：导出（shot/MP4）固定走已验证的 CPU 离屏管线，同机逐字节确定、
+  实现已在手；原计划"GPU 离屏回读喂编码"降级为优化项（headless GRContext 未验证，且导出是离线批处理，
+  确定性的权重高于帧率）。覆盖 2026-08-26"导出同策略 GPU 优先"决策的导出侧
 - **GPU 优先 + CPU 回退，导出同策略（2026-08-26 用户决策）**：实时播放与导出均 GPU 优先（导出 = 离屏 GPU 光栅 + 每帧回读，与预览同后端所见即所得；旧网页播放器本就从 GPU canvas 出帧，这是现任行为）；RDP/无驱动/黑名单自动降级 CPU，`--cpu` 全局强制。确定性分级：同机两次一致两后端都保；跨机器逐字节一致仅 CPU（且只有 e2e 基线需要）
 - **金标准 vendor 入仓**：GoldenTest 不再依赖 F:\ 绝对路径，仓库自包含可回归

@@ -25,6 +25,7 @@
     <PackageReference Include="CUE4Parse" Version="*" />
     <PackageReference Include="AssetRipper.TextureDecoder" Version="2.6.2" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.183" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>

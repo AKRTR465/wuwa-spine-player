@@ -72,7 +72,8 @@ internal static class ComposeSmoke
         var live = Export.Offscreen.CreateLive(store, graph);
         Export.Offscreen.Advance(live, (float)t);
         using var compositor = new Compositor();
-        using var img = Export.Offscreen.Frame(store, graph, gates, live, t, 1.0, viewBg, compositor);
+        using var img = Export.Offscreen.Frame(store, graph, gates, live, t,
+            Math.Max(1, (int)Math.Round(graph.RW)), Math.Max(1, (int)Math.Round(graph.RH)), viewBg, compositor);
 
         if (outPng == null) return; // --all: draw alone is the smoke
         using var png = img.Encode(SKEncodedImageFormat.Png, 100);

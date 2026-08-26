@@ -14,7 +14,7 @@ internal static class Program
 
         if (cmd is "version" or "--version")
         {
-            Console.WriteLine("WuwaSpinePlayer 0.3 M3");
+            Console.WriteLine("WuwaSpinePlayer 0.4 M4");
             return 0;
         }
         if (cmd == "extract")
@@ -42,6 +42,11 @@ internal static class Program
         {
             var rest = args.SkipWhile(a => a != "shot").Skip(1).ToList();
             return Export.ShotCommand.Run(rest);
+        }
+        if (cmd == "mp4")
+        {
+            var rest = args.SkipWhile(a => a != "mp4").Skip(1).ToList();
+            return Export.Mp4Command.Run(rest);
         }
 
         // app mode (default)

@@ -42,10 +42,12 @@ public static class ShotCommand
         var gates = SequenceGates.Load(store.Root, graph.SeqPaths);
 
         double k = scale == "native" ? ExportOptions.NativeK(graph) : 1.0;
+        int w = Math.Max(1, (int)Math.Round(graph.RW * k));
+        int h = Math.Max(1, (int)Math.Round(graph.RH * k));
         var live = Offscreen.CreateLive(store, graph);
         Offscreen.Advance(live, (float)t);
         using var compositor = new Compositor();
-        using var img = Offscreen.Frame(store, graph, gates, live, t, k, viewBg, compositor);
+        using var img = Offscreen.Frame(store, graph, gates, live, t, w, h, viewBg, compositor);
         using var png = img.Encode(SKEncodedImageFormat.Png, 100);
         using var fs = File.Create(outPng);
         png.SaveTo(fs);
