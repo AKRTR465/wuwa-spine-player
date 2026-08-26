@@ -134,7 +134,7 @@ ffmpeg sidecar +80MB，直接排除。Win10/11 系统自带 H.264 软件编码�
 | **M1 toolbox 移植** | Unpacker（去 ns、加 LevelSequence 导出）/RecipeBuilder（去 Niagara，暂留 Newtonsoft）/TextureExport（BC→RGBA→Skia PNG）；金标准 vendor 入仓，GoldenTest 参数化 | recipe-test 227 金标准全绿；对同 pak 解包产物与旧版语义一致 |
 | **M2 渲染内核** ✅(2026-08-26) | SkiaSpineRenderer（spine-csharp 加载 .skel/.atlas，对照 spine-ts canvas renderer + spine-monogame 混合/双色调色/裁剪行为）+ 舞台集成双路径（GPU ICustomDrawOperation 直绘 / CPU WriteableBitmap，运行时探测自动选择，`--cpu` 强制开关） | 单骨架截图与旧播放器肉眼一致（两条后端各验一遍）；GPU↔CPU 切换无状态丢失 |
 | **M3 合成与 UI** ✅(2026-08-26) | LayerGraph（图层树/effAlpha/序列门控）+ Compositor + Avalonia 图层面板/传输控制/档案选择（青色暗色系 XAML 皮肤） | 全部 227 配方浏览无错；抽查与旧 cgplayer 肉眼一致；GPU 路径帧率 ≥ CPU 路径 |
-| **M4 导出与 shot** | 离屏 PNG（1x/native，nativeK 反推）；MP4（MF Sink Writer，GPU 路径先回读后喂，硬编零回读留作优化）；GIF（gif.js 移植）；CLI：`shot --r X --t 3.2 --out f.png` | 导出文件可播；shot 同机两次运行像素一致（**GPU/CPU 两后端各验**）；GPU 导出帧率显著高于 CPU（大 CG native 分辨率）；e2e 基线固定 `--cpu` 生成 |
+| **M4 导出与 shot** | 离屏 PNG（1x/native，nativeK 反推）；MP4（MF Sink Writer，GPU 路径先回读后喂，硬编零回读留作优化）；CLI：`shot --r X --t 3.2 --out f.png`（~~GIF~~ 2026-08-27 用户决策砍掉） | 导出文件可播；shot 同机两次运行像素一致（**GPU/CPU 两后端各验**）；GPU 导出帧率显著高于 CPU（大 CG native 分辨率）；e2e 基线固定 `--cpu` 生成 |
 | **M5 发布** | 设置面板（原 settings.html 内嵌化）；单文件 trim+压缩发布；oo2core 自动下载；e2e（python: CLI shot + pillow diff，移植 e2e_test.py）；README | 双击 exe 全流程；体积落表 |
 | **M6 AOT 冲刺（可选）** | Newtonsoft→System.Text.Json JsonNode（RecipeBuilder 机械改写）；CUE4Parse 对象序列化去反射化（RecipeBuilder 直读 CUE4Parse 对象模型，金标准兜底）；Native AOT + 尖叫裁剪 | 若 CUE4Parse 反射点不可封 → 止损回 M5 产物（预期结局，故 M6 仅为奖金项） |
 
@@ -182,7 +182,7 @@ M0 顺序关键：spine-csharp 缺失与体积疑点最先消除。
 | drawFrame/layerRect/blend | `Compositor.Draw(SKCanvas)` | globalAlpha→paint alpha；lighter/multiply/screen→SKBlendMode.Plus/Multiply/Screen；setTransform→Concat |
 | spine 绘制 | `SkiaSpineRenderer` | DrawVertices(逐顶点色+UV) 反而强于 canvas 版 |
 | shot 模式（?mode=shot） | `ShotCommand` CLI | title='READY' 约定作废，进程退出码即结果 |
-| renderFrames/encodeMp4/encodeGif | `Export/OffscreenRenderer`+`MfMp4Writer`+`GifWriter` | 定步长循环直译；webm 回退删除 |
+| renderFrames/encodeMp4 | `Export/OffscreenRenderer`+`MfMp4Writer` | 定步长循环直译；webm 回退删除；~~encodeGif/GifWriter~~（GIF 已砍，§8） |
 | nativeK/maxDur 预填/fps 联动 | `Export/ExportOptions` | 直译 |
 | T_CommonDefault_UI 跳过、sprite 黑白猜测、close-overlay 定势 | `LayerGraph` 内同名规则 | 直译，含注释 |
 | 图层面板/底栏/设置页 | `Ui/`（Avalonia XAML + 青色暗色系 Styles） | 设计语言移植（切角/青色/暗底）为资源字典，改版只动 XAML |
@@ -200,7 +200,7 @@ M0 顺序关键：spine-csharp 缺失与体积疑点最先消除。
 | MF interop 工作量超预期 | 低中 | CsWin2 生成；最坏 ffmpeg sidecar 作可选包（不进默认发布） |
 | CPU 回退路径大 CG 帧率不足（RDP/无 GPU 机器） | 低中 | 按窗口分辨率渲染+脏区重绘；实测若不足可加"半分辨率回退"档（仅回退路径生效） |
 | GPU 与 CPU 路径渲染结果细微差异（跨驱动） | 低 | 同一 Compositor 内核，差异仅亚像素 AA 级；e2e/金标准基线固定 `--cpu`（跨机器可复现）；用户导出跟随后端、同机确定即可 |
-| gif.js 移植枯燥 | 低 | 可降级：GIF 功能砍掉只留 PNG/MP4（用户确认即可） |
+| ~~gif.js 移植枯燥~~ | — | 2026-08-27 用户决策：GIF 砍掉，只做 PNG/MP4 |
 | spine-csharp 4.1 与资产细微不匹配 | 低 | 同一 commit 树的 spine-ts 已跑通全部 227 配方，格式一致；M2 单骨架先验收 |
 | Avalonia 体积/集成超预期 | 中 | M0 先验：WriteableBitmap 帧率 + trim 实测；不合格换 WinForms 宿主（+4MB，M6 作废，渲染内核不变） |
 
@@ -209,5 +209,6 @@ M0 顺序关键：spine-csharp 缺失与体积疑点最先消除。
 - **SkiaSharp 而非 D3D11 裸写**：混合模式/文本/PNG/三角形一次到位，与 canvas 2D 语义 1:1 把 940 行移植变成"改 API 名"；裸 D3D11 省 ~4MB 但多写 1500+ 行且文本/编码全自担——违背"依赖少+包体小的边际收益"权衡
 - **UI 框架 = Avalonia（2026-08-26 用户决策）**：手绘方案省 ~6-10MB 但每次改 UI 都是重写控件；Avalonia Skia 同源不双份、AOT 友好保住 M6、XAML 换肤接住"方便改"需求。代价：压缩后 +5-8MB（总体积估 26-32MB，仍小于旧版 40+）。WinForms 保留为 M0 不合格时回退宿主
 - **MF 而非 ffmpeg**：+0MB vs +80MB，Win10 系统级保障
+- **GIF 导出砍掉（2026-08-27 用户决策）**：只做 PNG/MP4，gif.js 移植（neuquant）不做，M4 范围随之缩小
 - **GPU 优先 + CPU 回退，导出同策略（2026-08-26 用户决策）**：实时播放与导出均 GPU 优先（导出 = 离屏 GPU 光栅 + 每帧回读，与预览同后端所见即所得；旧网页播放器本就从 GPU canvas 出帧，这是现任行为）；RDP/无驱动/黑名单自动降级 CPU，`--cpu` 全局强制。确定性分级：同机两次一致两后端都保；跨机器逐字节一致仅 CPU（且只有 e2e 基线需要）
 - **金标准 vendor 入仓**：GoldenTest 不再依赖 F:\ 绝对路径，仓库自包含可回归

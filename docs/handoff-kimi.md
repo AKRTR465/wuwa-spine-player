@@ -139,8 +139,8 @@ dump（逐控件 Bounds/IsVisible）证明底栏布局渲染一直正常，窗�
 
 - **M3** ✅(2026-08-26)：LayerGraph/SequenceGates/Compositor + 图层面板/传输控制/档案选择，见上节
 - **M4**：离屏 PNG(1x/native nativeK 反推)；MP4=Media Foundation Sink Writer
-  (CsWin32 生成 interop，~400-600 行)；GIF=移植 gif.js；`shot --r --t --out` CLI
-  确定性输出（e2e 基线固定 --cpu）
+  (CsWin32 生成 interop，~400-600 行)；`shot --r --t --out` CLI
+  确定性输出（e2e 基线固定 --cpu）。~~GIF~~ 2026-08-27 用户决策砍掉
 - **M5**：设置面板、发布脚本、e2e(python CLI shot + pillow diff)、README
 
 参考源（移植对照表在 rewrite-plan §6）：
