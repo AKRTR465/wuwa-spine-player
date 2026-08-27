@@ -328,8 +328,27 @@ public class AppStage : Grid
                 }
                 var sw = Stopwatch.StartNew();
                 var content = _owner._content;
-                if (content != null) content.Draw(lease.SkCanvas, (int)_bounds.Width, (int)_bounds.Height);
-                else TestPattern.Draw(lease.SkCanvas, (int)_bounds.Width, (int)_bounds.Height, _t);
+                var canvas = lease.SkCanvas;
+                // DIAG (UI-vanish hunt, 2026-08-27): 1/s log of the lease canvas
+                // matrix/clip vs the op bounds. M3 proved the clip can be the
+                // whole window in some frames; if the translate is ever not the
+                // op's position, our pixels land on other controls.
+                canvas.GetDeviceClipBounds(out var diagClip);
+                var dm = canvas.TotalMatrix;
+                if (_t - _lastDiagT >= 1)
+                {
+                    _lastDiagT = _t;
+                    DebugLog($"diag bounds={(int)_bounds.Width}x{(int)_bounds.Height} " +
+                        $"matrix=sx{dm.ScaleX:0.###} sy{dm.ScaleY:0.###} tx{dm.TransX:0.#} ty{dm.TransY:0.#} " +
+                        $"clip={diagClip.Left},{diagClip.Top}-{diagClip.Right},{diagClip.Bottom}");
+                }
+                // hard clip to the op's local rect: even when the outer clip is
+                // whole-window, our drawing must stay inside the stage.
+                canvas.Save();
+                canvas.ClipRect(new SKRect(0, 0, (float)_bounds.Width, (float)_bounds.Height));
+                if (content != null) content.Draw(canvas, (int)_bounds.Width, (int)_bounds.Height);
+                else TestPattern.Draw(canvas, (int)_bounds.Width, (int)_bounds.Height, _t);
+                canvas.Restore();
                 // render-thread draw probe (EMA, logged 1/s to stage_debug.log) — the
                 // HUD fps counts UI-thread ticks and hides render-thread stalls.
                 // Static: SkiaOp is recreated every tick, instance state wouldn't persist.
@@ -344,6 +363,7 @@ public class AppStage : Grid
 
             private static double _drawEma = -1;
             private static double _lastProbeT;
+            private static double _lastDiagT;
 
             public bool HitTest(Point p) => false;
             public void Dispose() { }

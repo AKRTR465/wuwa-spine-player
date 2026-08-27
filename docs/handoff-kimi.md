@@ -178,6 +178,33 @@ dump（逐控件 Bounds/IsVisible）证明底栏布局渲染一直正常，窗�
 - **GUI 冒烟"配方随机变化"虚惊**：截图时用户正在操作窗口，ComboBox 被真实切换，
   非代码 bug（attach 日志 recipe 正确、`LoadRecipe` 调用方仅三处均正常）。
 
+### M5 后用户实测修复（2026-08-27 傍晚）
+
+- **纹理层 color 染色缺失（新旧播放器共同的历史 bug，用户报"底图非黑"）**：
+  `UITextureActor` 的 color 未作用于纹理层——配方的 `heidi/heise` 衬底层
+  color=[0,0,0] 本应渲染纯黑（纹理只提供覆盖形状），未染色时纹理原图
+  （怪兽/平台场景）从主图上下边缘漏出。修法：Compositor 纹理层对非白色
+  color 加 `SKColorFilter.CreateBlendMode(color, Modulate)`（白色层零影响）。
+  全库 36 个配方有染色纹理层、全部黑色衬底类。验证：JBGC_Background_Female /
+  C_06_p1 / M3_3_09 黑边干净主图无损；e2e 全绿；compose-smoke 227/227。
+  注意：此修复后与旧播放器在这 36 个配方上**有意分歧**（旧播放器保持漏渲染）。
+- **GPU 舞台越界绘制（"UI 消失/花屏"）**：症状是顶/底/右栏被舞台内容覆盖且
+  不恢复。机制同 M3 Clear 淹没：某些帧（首帧/拉伸/恢复）lease canvas 的 clip
+  是整个窗口，越界画到的区域 Avalonia 脏区跟踪不知道、不重绘。修复：
+  SkiaOp.Render 绘制整段包 `Save + ClipRect(op 本地范围) + Restore`。
+  诊断版带每秒 canvas 矩阵/clip 日志（`publish/run-probe.cmd` 启动，
+  WUWA_STAGEPROBE=1），稳态基线 bounds=1406x798 / sx1.5 / tx0 ty68 /
+  clip=舞台范围。用户实测期未再复现。
+- **两棵解包树互补残缺（"纯黑图"根因）**：`F:\deeplearning\cg_toolbox\test_output`
+  （309 png，有全部 116 个 LevelSequence JSON）与验证树
+  `F:\deeplearning\spine-player\cg_toolbox\test_output`（587 png，缺 seq）互缺。
+  publish/config.json 的 OutputDir 曾误指前者导致大批纹理缺失=纯黑；已改回验证树，
+  并把 116 个 seq JSON 拷入验证树（缺 seq 时门控为空、SeqLen=Infinity、时间轴不循环，
+  与旧播放器漂移；同名不同大的 318 张贴图未动，验证树是 M1-M4 验收基准）。
+  **教训：config.json 的 OutputDir 必须指验证树。**
+- 误诊排障记录：配方自带电影黑条（BlackA/BlackB sprite，新旧一致 L1=0.65）；
+  "播放到 53.5s 全黑"是用户手动点了图层眼睛（◇=Hidden），非 bug。
+
 ### 优化 backlog（不阻塞 M5，按收益排序）
 
 1. ~~**重配方 GPU 慢路径**~~ **已修复（2026-08-27）**。
