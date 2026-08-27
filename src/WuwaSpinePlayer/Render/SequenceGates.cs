@@ -30,6 +30,44 @@ public sealed class SequenceGates
 
     public int FileCount { get; private set; }
 
+    /// <summary>Diagnostics (WUWA_GATEDUMP): registered gate actor names.</summary>
+    public IEnumerable<string> GateKeys => _gates.Keys;
+
+    /// <summary>Any non-hidden drawable layer gate-visible at seqT?</summary>
+    public bool AnyVisible(LayerGraph graph, double seqT)
+    {
+        foreach (var L in graph.Drawable)
+            if (!L.Hidden && IsActive(graph, L.Index, seqT)) return true;
+        return false;
+    }
+
+    /// <summary>First time any non-hidden drawable layer is gate-visible
+    /// (candidate = 0.5s after each curve's False→True edge). Storybook recipes
+    /// park every shot black until its sequence window, so a blind t=2
+    /// thumbnail is black; used by shot --t-auto. Returns fallback when
+    /// nothing is ever visible.</summary>
+    public double FirstVisibleTime(LayerGraph graph, double fallback)
+    {
+        if (_gates.Count == 0) return fallback;
+        var cands = new SortedSet<double>();
+        foreach (var curves in _gates.Values)
+            foreach (var c in curves)
+                for (int k = 0; k < c.T.Length && k < c.V.Length; k++)
+                    if (c.V[k]) cands.Add(c.T[k] + 0.5);
+        foreach (var t in cands)
+            if (AnyVisible(graph, t)) return t;
+        return fallback;
+    }
+
+    /// <summary>Diagnostics (WUWA_GATEDUMP): "name: def=x t0=v0 t1=v1 …" per curve.</summary>
+    public IEnumerable<string> DumpCurves()
+    {
+        foreach (var (name, curves) in _gates)
+            foreach (var c in curves)
+                yield return $"{name}: def={(c.Def?.ToString() ?? "null")} " +
+                             string.Join(' ', c.T.Select((t, i) => $"{t:0.##}={(i < c.V.Length ? c.V[i] : false)}"));
+    }
+
     public static SequenceGates Load(string rootDir, IEnumerable<string> seqPkgPaths, Action<string>? log = null)
     {
         var g = new SequenceGates();
@@ -111,9 +149,13 @@ public sealed class SequenceGates
                 foreach (var o in objs)
                 {
                     if (Str(o, "Type") != "MovieSceneBoolSection") continue;
-                    // section names repeat across tracks; disambiguate via Outer (= track)
-                    if (Prop(o, "Outer") is not JsonElement outer ||
-                        !(Str(outer, "ObjectName") ?? "").Contains(tname)) continue;
+                    // section names repeat across tracks; disambiguate via Outer (= track).
+                    // Outer is "...MovieScene_0.MovieSceneBoolTrack_14'" — a plain Contains
+                    // mis-assigns sections of Track_10..14 to Track_1 (substring!), so the
+                    // match must be exact or dot-boundaried, quote-stripped
+                    if (Prop(o, "Outer") is not JsonElement outer) continue;
+                    var outerName = (Str(outer, "ObjectName") ?? "").Replace("'", "");
+                    if (outerName != tname && !outerName.EndsWith("." + tname, StringComparison.Ordinal)) continue;
                     if (Prop(o, "Properties") is not JsonElement sp ||
                         Prop(sp, "BoolCurve") is not JsonElement bc ||
                         Prop(bc, "Times") is not JsonElement times || times.ValueKind != JsonValueKind.Array) continue;
@@ -136,22 +178,28 @@ public sealed class SequenceGates
         }
     }
 
-    /// <summary>layer (+ all ancestors via parentOf) active at seqT? (L488-499)</summary>
+    /// <summary>layer (+ all ancestors via parentOf) active at seqT? (L488-499).
+    /// Hop-guarded: parentName trees can in principle cycle on junk data.</summary>
     public bool IsActive(LayerGraph graph, int allIndex, double seqT)
     {
-        for (int j = allIndex; j >= 0; j = graph.ParentOf[j])
+        for (int j = allIndex, hops = 0; j >= 0 && hops++ < 64; j = graph.ParentOf[j])
+            if (!NameActive(graph.All[j].Name, seqT)) return false;
+        return true;
+    }
+
+    /// <summary>All curves registered for one actor name, AND-ed at seqT.</summary>
+    public bool NameActive(string name, double seqT)
+    {
+        if (!_gates.TryGetValue(name, out var curves)) return true;
+        foreach (var c in curves)
         {
-            if (!_gates.TryGetValue(graph.All[j].Name, out var curves)) continue;
-            foreach (var c in curves)
+            bool val = c.Def ?? (c.V.Length > 0 && c.V[0] || c.V.Length == 0);
+            for (int k = 0; k < c.T.Length; k++)
             {
-                bool val = c.Def ?? (c.V.Length > 0 && c.V[0] || c.V.Length == 0);
-                for (int k = 0; k < c.T.Length; k++)
-                {
-                    if (seqT + 1e-9 >= c.T[k]) { if (k < c.V.Length) val = c.V[k]; }
-                    else break;
-                }
-                if (!val) return false;
+                if (seqT + 1e-9 >= c.T[k]) { if (k < c.V.Length) val = c.V[k]; }
+                else break;
             }
+            if (!val) return false;
         }
         return true;
     }

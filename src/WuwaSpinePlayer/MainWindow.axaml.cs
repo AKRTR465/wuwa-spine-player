@@ -36,8 +36,6 @@ public partial class MainWindow : Window
         _stage.FpsChanged += f =>
         {
             var s = Find<TextBlock>("StatusLabel"); if (s != null) s.Text = $"{_status} · fps {f:F0}";
-            var t = Find<TextBlock>("TimeLabel");
-            if (t != null && _stage.Content != null) t.Text = $"t={_stage.Content.Time:0.0}";
         };
         _stage.ContentChanged += RebuildPanel;
 

@@ -1,5 +1,23 @@
 # Kimi 交接文档 — WuwaSpinePlayer 原生重写（2026-08-27，M5 已收官，全里程碑完成）
 
+## 当前状态（2026-08-27 深夜，回退后部分恢复中）
+
+- **工作区 = HEAD(1493916) + 门控双 bug 修复（2 文件）**：
+  `Render/SequenceGates.cs`（section→track 去引号精确/点边界匹配，修 Track_1 误吸
+  Track_10/11/12/14；附 AnyVisible/FirstVisibleTime/GateKeys/DumpCurves）+
+  `Render/LayerGraph.cs`（parentOf 从 depth-stack 改 parentName 真实层级）。
+  已验证：4chun t=1 开场黑（正确）、t=8 出 Shot01 场景；构建 EXIT=0，已发布重启。
+- **其余近期工作全部在 `stash@{0}`**（"wip: 搜索框+缩略图+门控双bug修复+弹层滚动系列"），
+  用户决定回退时封存，可随时 `git stash pop` 或按文件 `git checkout stash@{0} -- <path>` 取回：
+  AutoCompleteBox 搜索框系列、ThumbCache 缩略图（含 ShotCommand 的
+  --longside/--hide-sprites/--t-auto）、▼ 全量列表各版实现、handoff 当时的补记。
+- **悬案：▼ 弹层"幻影横条"**。用户截图：弹层底部一条带 < > 的水平滚动条、右侧纵条不显示。
+  但 b08 日志铁证：自有 ScrollViewer H=Disabled/V=Visible、extent 宽=vp 宽=520（无横向溢出），
+  且剥光全部自定义代码后横条仍在——**该横条不是弹层代码渲染的**，疑似外部叠加（如
+  AutoCompleteBox 自身下拉/其他窗口）。▲ 注意：当时还曾发现发布管道吞掉编译失败
+  （`dotnet ... | tail` 管线退出码被掩）导致"改了没反应"，发布必须显式查 EXIT 码。
+- 恢复顺序按用户指令进行，下一步等用户点名 stash 里的功能。
+
 ## 项目一句话
 
 把 `F:\deeplearning\spine-player\cg_toolbox`（.NET10 exe + WebView2 内嵌网页播放器，40MB）

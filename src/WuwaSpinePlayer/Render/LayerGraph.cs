@@ -11,8 +11,9 @@ namespace WuwaSpinePlayer.Render;
 ///   image / UITextActor+text -> text; niagara & unknown classes skipped
 /// - effAlpha: own alpha multiplied up the parentName chain (guard 32,
 ///   first occurrence wins for duplicate names)
-/// - parentOf: depth-stack tree over the raw layer array, used ONLY by
-///   sequence gating (ancestors must all be active); no transform inheritance
+/// - parentOf: explicit parentName tree (first occurrence wins; cycles
+///   hop-guarded at evaluation), used ONLY by sequence gating (ancestors
+///   must all be active); no transform inheritance
 /// - close-overlay: spine layer without `animation` whose name/parentName is
 ///   a recipe-level levelSequences slot mapped to a *Close* sequence ->
 ///   hold setup pose (don't auto-play a white/black fade loop)
@@ -109,16 +110,21 @@ public sealed class LayerGraph
                 Depth = (int)F(l, "depth", 0),
             });
 
-        // depth-stack tree (L286-294): parentOf[i] = most recent layer at depth-1
+        // parent links from the parentName field = the actual prefab hierarchy
+        // (first occurrence wins for duplicate names, same rule as effAlpha).
+        // cgplayer's depth-stack heuristic is NOT trustworthy: some recipes
+        // (UiItem_CG1_4chun) carry monotonically increasing depth junk that
+        // nests every shot inside the previous one — ancestor-AND gating then
+        // hides every layer forever (all-black storybook recipes).
         g.ParentOf = new int[g.All.Count];
         {
-            var byDepth = new List<int>();
+            var firstIdx = new Dictionary<string, int>(StringComparer.Ordinal);
+            for (int i = 0; i < g.All.Count; i++)
+                if (!firstIdx.ContainsKey(g.All[i].Name)) firstIdx[g.All[i].Name] = i;
             for (int i = 0; i < g.All.Count; i++)
             {
-                int d = g.All[i].Depth;
-                if (byDepth.Count < d + 1) byDepth.AddRange(Enumerable.Repeat(-1, d + 1 - byDepth.Count));
-                byDepth[d] = i;
-                g.ParentOf[i] = d > 0 && byDepth.Count > d - 1 ? byDepth[d - 1] : -1;
+                var p = g.All[i].ParentName;
+                g.ParentOf[i] = p != null && firstIdx.TryGetValue(p, out var pi) && pi != i ? pi : -1;
             }
         }
 
