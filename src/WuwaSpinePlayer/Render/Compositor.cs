@@ -95,6 +95,15 @@ public sealed class Compositor : IDisposable
                     var img = store.LoadImage(L.TexturePath);
                     if (img == null) break;
                     using var paint = LayerPaint(L);
+                    // UITextureActor color tint (in-game semantic, both old players
+                    // miss this): the recipe's heidi/heise backing layers carry
+                    // color [0,0,0] — they exist to render BLACK, the texture is
+                    // just the coverage shape. Modulate multiplies texel RGB by
+                    // the tint; white layers stay untouched. (36 recipes affected,
+                    // all black backings.)
+                    if (L.HasColor && (L.Color.Red != 255 || L.Color.Green != 255 || L.Color.Blue != 255))
+                        paint.ColorFilter = SKColorFilter.CreateBlendMode(
+                            new SKColor(L.Color.Red, L.Color.Green, L.Color.Blue, 255), SKBlendMode.Modulate);
                     canvas.DrawImage(img, LayerRect(graph, L, zoom), Sampling, paint);
                     break;
                 }
