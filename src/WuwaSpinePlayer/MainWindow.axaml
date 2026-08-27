@@ -9,11 +9,15 @@
         <!-- top bar: recipe picker + status -->
         <Border DockPanel.Dock="Top" Background="#121A24" Padding="10,6"
                 BorderBrush="#1E2A38" BorderThickness="0,0,0,1">
-            <StackPanel Orientation="Horizontal" Spacing="10">
-                <TextBlock Text="档案" VerticalAlignment="Center" Foreground="#7FB3C8" />
-                <ComboBox x:Name="RecipeBox" Width="340" VerticalAlignment="Center" />
-                <TextBlock x:Name="StatusLabel" Text="-" VerticalAlignment="Center" Foreground="#9FB6C3" />
-            </StackPanel>
+            <DockPanel>
+                <Button x:Name="SettingsButton" Content="设置" DockPanel.Dock="Right" Padding="14,4"
+                        VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <TextBlock Text="档案" VerticalAlignment="Center" Foreground="#7FB3C8" />
+                    <ComboBox x:Name="RecipeBox" Width="340" VerticalAlignment="Center" />
+                    <TextBlock x:Name="StatusLabel" Text="-" VerticalAlignment="Center" Foreground="#9FB6C3" />
+                </StackPanel>
+            </DockPanel>
         </Border>
 
         <!-- bottom bar: transport -->

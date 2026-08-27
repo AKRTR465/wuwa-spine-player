@@ -1,0 +1,38 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="WuwaSpinePlayer.SettingsWindow"
+        Title="设置 · WuwaSpinePlayer" Width="640" SizeToContent="Height"
+        CanResize="False" WindowStartupLocation="CenterOwner"
+        Background="#04070C" Foreground="#CFE6EF">
+
+    <Border Background="#0A1018" BorderBrush="#1E3A48" BorderThickness="1"
+            Margin="16" CornerRadius="4" Padding="28,24">
+        <StackPanel Spacing="12">
+            <TextBlock Text="鸣潮 · CG 播放器" FontSize="16" Foreground="#FFFFFF" />
+            <TextBlock Text="SETUP" FontSize="11" Foreground="#5F7D8C" Margin="0,-8,0,4" />
+
+            <TextBlock Text="Pak 目录（…\Client\Content\Paks）" FontSize="11" Foreground="#5F7D8C" />
+            <TextBox x:Name="PaksBox" Watermark="D:\Wuthering Waves\Wuthering Waves Game\Client\Content\Paks"
+                     FontFamily="Consolas" FontSize="12" />
+
+            <TextBlock Text="AES Key（0x 开头的 64 位十六进制，或不带 0x）" FontSize="11" Foreground="#5F7D8C" />
+            <TextBox x:Name="KeyBox" Watermark="0x…" FontFamily="Consolas" FontSize="12" />
+            <TextBlock Text="密钥仅保存在本机 exe 旁的 config.json 中。" FontSize="10" Foreground="#5F7D8C" Margin="0,-6,0,0" />
+
+            <TextBlock Text="输出目录（留空 = exe 旁的 Output\）" FontSize="11" Foreground="#5F7D8C" />
+            <TextBox x:Name="OutBox" FontFamily="Consolas" FontSize="12" />
+
+            <TextBlock Text="动态密钥文件（可选，JSON 数组 [&quot;Guid&quot;:&quot;…&quot;,&quot;Key&quot;:&quot;…&quot;]；部分共享贴图需要）" FontSize="11" Foreground="#5F7D8C" TextWrapping="Wrap" />
+            <TextBox x:Name="DkeysBox" Watermark="例：D:\keys\wuwa_dynamic_keys.json" FontFamily="Consolas" FontSize="12" />
+
+            <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,8,0,0">
+                <Button x:Name="GoButton" Content="保存并开始解包" Click="OnSaveAndExtract" Padding="16,8" />
+                <Button Content="仅保存" Click="OnSaveOnly" Padding="16,8" />
+            </StackPanel>
+
+            <ProgressBar x:Name="Progress" IsVisible="False" Height="3" Minimum="0" Maximum="100"
+                         Foreground="#6EE7FF" Background="#12333D" Margin="0,8,0,0" />
+            <TextBlock x:Name="MsgLabel" Text="" FontSize="12" Foreground="#3A9DB8" TextWrapping="Wrap" MinHeight="18" />
+        </StackPanel>
+    </Border>
+</Window>

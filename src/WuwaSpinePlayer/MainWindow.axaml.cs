@@ -82,6 +82,33 @@ public partial class MainWindow : Window
             if (panel != null) panel.Width = _panelCollapsed ? 36 : 300;
             collapse.Content = _panelCollapsed ? "+" : "—";
         };
+
+        // settings dialog (M5: old settings.html embedded; extract runs in
+        // background, recipes refresh here when it finishes)
+        var settings = Find<Button>("SettingsButton");
+        if (settings != null) settings.Click += (_, _) =>
+        {
+            var dlg = new SettingsWindow();
+            dlg.Closed += (_, _) => RefreshRecipePicker();
+            dlg.ShowDialog(this);
+        };
+    }
+
+    /// <summary>Re-read recipe names from OutputDir (also after settings/extract).</summary>
+    private void RefreshRecipePicker()
+    {
+        var box = Find<ComboBox>("RecipeBox");
+        if (box == null) return;
+        try
+        {
+            var names = RecipeIndex.Names(Config.Load().OutputDir);
+            box.ItemsSource = names;
+            box.SelectedItem = names.Contains(AppStage.RecipeName) ? AppStage.RecipeName : names.FirstOrDefault();
+            // a newly available recipe (first extract) also loads onto the stage
+            if (box.SelectedItem is string n && n != AppStage.RecipeName)
+                _stage?.LoadRecipe(n);
+        }
+        catch { /* output dir gone/unreadable: keep current list */ }
     }
 
     /// <summary>Rebuild the layer panel rows from the current content.</summary>
