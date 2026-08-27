@@ -30,6 +30,20 @@ public sealed class Compositor : IDisposable
     /// <summary>Diagnostic: skip layers of this kind.</summary>
     public LayerKind? DiagSkipKind;
 
+    /// <summary>Copy the diagnostic switches onto another instance (the
+    /// striped CPU raster draws with per-worker compositors that must honor
+    /// the flags set on the caller's template).</summary>
+    public void CopyDiagFrom(Compositor t)
+    {
+        DiagOnlyKind = t.DiagOnlyKind;
+        DiagSkipKind = t.DiagSkipKind;
+        Renderer.DisableClipping = t.Renderer.DisableClipping;
+        Renderer.DisableBlend = t.Renderer.DisableBlend;
+        Renderer.DisableAA = t.Renderer.DisableAA;
+        Renderer.FlatColorForSlot = t.Renderer.FlatColorForSlot;
+        Renderer.SlotFilter = t.Renderer.SlotFilter;
+    }
+
     /// <summary>Releases the cached renderer (shaders, mesh buffers).</summary>
     public void Dispose() => _renderer.Dispose();
 
@@ -44,7 +58,8 @@ public sealed class Compositor : IDisposable
     };
 
     public void Draw(SKCanvas canvas, LayerGraph graph, SequenceGates gates, double seqT,
-                     IReadOnlyDictionary<int, Skeleton> spineSkeletons, AssetStore store, float zoom = 1f)
+                     IReadOnlyDictionary<int, Skeleton> spineSkeletons, AssetStore store, float zoom = 1f,
+                     SKRect? cullDeviceRect = null)
     {
         float rw = graph.RW, rh = graph.RH;
         foreach (var L in graph.RenderOrder)
@@ -61,7 +76,7 @@ public sealed class Compositor : IDisposable
                     canvas.Save();
                     canvas.Translate(rw / 2f + L.Wx * zoom, rh / 2f - L.Wy * zoom);
                     canvas.Scale(L.Wsx * zoom, -L.Wsy * zoom);
-                    _renderer.Draw(canvas, skel);
+                    _renderer.Draw(canvas, skel, cullDeviceRect);
                     canvas.Restore();
                     break;
                 }

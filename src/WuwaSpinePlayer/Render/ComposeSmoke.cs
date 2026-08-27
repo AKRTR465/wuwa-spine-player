@@ -69,7 +69,7 @@ internal static class ComposeSmoke
         var gates = SequenceGates.Load(store.Root, graph.SeqPaths);
 
         // pose + render via the shared offscreen pipeline (same as `shot`)
-        var live = Export.Offscreen.CreateLive(store, graph);
+        using var live = Export.Offscreen.CreateLive(store, graph);
         Export.Offscreen.Advance(live, (float)t);
         using var compositor = new Compositor();
         using var img = Export.Offscreen.Frame(store, graph, gates, live, t,

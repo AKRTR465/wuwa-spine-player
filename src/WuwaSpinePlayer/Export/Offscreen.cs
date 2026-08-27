@@ -13,10 +13,15 @@ namespace WuwaSpinePlayer.Export;
 /// </summary>
 public static class Offscreen
 {
-    /// <summary>Per-layer live skeleton+state for a (multi-)frame render.</summary>
-    public sealed class Live
+    /// <summary>Per-layer live skeleton+state for a (multi-)frame render.
+    /// Disposable since the striped CPU raster parks per-worker compositors
+    /// (mesh buffers, surfaces) here, reused across frames.</summary>
+    public sealed class Live : IDisposable
     {
         public readonly Dictionary<int, (Skeleton Skel, AnimationState? State)> Spine = new();
+        internal StripedCpu? Striped;
+
+        public void Dispose() { Striped?.Dispose(); }
     }
 
     /// <summary>Spine animation choice shared by CreateLive and MaxDur
@@ -67,21 +72,28 @@ public static class Offscreen
     /// Render one frame into a w×h surface. Compositor draws in root
     /// coordinates, so the canvas is pre-scaled by (w/RW, h/RH) — the same
     /// pattern the stage uses (fitS scale, then Draw). `gpu` selects a GPU
-    /// render-target surface instead of the default CPU raster. Caller
-    /// disposes the returned image.
+    /// render-target surface instead of the default CPU raster; the CPU path
+    /// uses the striped parallel raster on big frames (deterministic; a tiny
+    /// fraction of AA edge pixels differs from serial, see StripedCpu).
+    /// Caller disposes the returned image.
     /// </summary>
     public static SKImage Frame(AssetStore store, LayerGraph graph, SequenceGates gates, Live live,
                                 double seqT, int w, int h, bool viewBg, Compositor compositor,
                                 GRContext? gpu = null)
     {
+        var skeletons = new Dictionary<int, Skeleton>(live.Spine.Count);
+        foreach (var (idx, pair) in live.Spine) skeletons[idx] = pair.Skel;
+        if (gpu == null && StripedCpu.Enabled && h >= 384)
+        {
+            live.Striped ??= new StripedCpu();
+            return live.Striped.Render(store, graph, gates, skeletons, seqT, w, h, viewBg, compositor);
+        }
         var info = new SKImageInfo(w, h, SKColorType.Bgra8888, SKAlphaType.Premul);
         using var surface = gpu != null ? SKSurface.Create(gpu, false, info) : SKSurface.Create(info);
         var canvas = surface.Canvas;
         if (viewBg) canvas.Clear(new SKColor(0x04, 0x07, 0x0c)); // BG_VIEW
         else canvas.Clear(SKColors.Transparent);
         canvas.Scale(w / graph.RW, h / graph.RH);
-        var skeletons = new Dictionary<int, Skeleton>(live.Spine.Count);
-        foreach (var (idx, pair) in live.Spine) skeletons[idx] = pair.Skel;
         compositor.Draw(canvas, graph, gates, seqT, skeletons, store);
         if (gpu != null) surface.Canvas.Flush();
         return surface.Snapshot();

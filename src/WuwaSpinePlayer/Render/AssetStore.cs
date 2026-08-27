@@ -58,13 +58,19 @@ public sealed class AssetStore : IDisposable
                 if (!File.Exists(cand)) continue;
                 // Canvas 2D (old player) draws straight-alpha PNGs premultiplied on the
                 // fly; Skia's blend pipeline likewise expects premultiplied texels.
-                // FromEncodedData decodes to premul when sampled — matches the old
-                // intensity exactly. (Do NOT "manually premultiply" here: SKBitmap.Decode
-                // already yields premul bytes and CopyTo(alphaType) does not convert,
-                // so an extra rgb*=a/255 pass double-premultiplies and dims
-                // semi-transparent texels ~a/255 — killed the additive light shafts.)
-                var img = SKImage.FromEncodedData(cand);
-                if (img == null) continue;
+                // SKBitmap.Decode yields premul BGRA directly — matches the old
+                // intensity exactly. (Do NOT "manually premultiply" on top: that
+                // double-premultiplies and dims semi-transparent texels ~a/255
+                // — killed the additive light shafts.)
+                //
+                // EAGER decode (was SKImage.FromEncodedData): the lazy encoded image
+                // cannot serve direct pixels to the CPU raster pipeline's texture
+                // gather, and with several atlas pages interleaved (Brant_qte: 6×
+                // 4096²) every DrawVertices re-pays codec work — 2026-08-27 replay
+                // A/B: 200.3s lazy vs 0.70s eager, same calls, same pages (287x).
+                using var bm = SKBitmap.Decode(cand);
+                if (bm == null) continue;
+                var img = SKImage.FromBitmap(bm);
                 _store._images.Add(img);
                 page.rendererObject = img;
                 return;
@@ -96,15 +102,28 @@ public sealed class AssetStore : IDisposable
     }
 
     /// <summary>Standalone layer image (UITextureActor): <pkg>.png, cached;
-    /// null (also cached) when the file is missing.</summary>
+    /// null (also cached) when the file is missing. Locked: the striped CPU
+    /// raster draws one frame from several threads (LoadImage is the only
+    /// store mutation reachable during Draw; atlases/skeletons load before).</summary>
+    private readonly object _imageLock = new();
+
     public SKImage? LoadImage(string pkgPath)
     {
-        if (_layerImages.TryGetValue(pkgPath, out var cached)) return cached;
-        var path = DiskPath(pkgPath, ".png");
-        var img = File.Exists(path) ? SKImage.FromEncodedData(path) : null;
-        if (img != null) _images.Add(img);
-        _layerImages[pkgPath] = img;
-        return img;
+        lock (_imageLock)
+        {
+            if (_layerImages.TryGetValue(pkgPath, out var cached)) return cached;
+            var path = DiskPath(pkgPath, ".png");
+            // eager decode, same reason as atlas pages (see SkiaTextureLoader)
+            SKImage? img = null;
+            if (File.Exists(path))
+            {
+                using var bm = SKBitmap.Decode(path);
+                img = bm == null ? null : SKImage.FromBitmap(bm);
+            }
+            if (img != null) _images.Add(img);
+            _layerImages[pkgPath] = img;
+            return img;
+        }
     }
 
     public void Dispose()

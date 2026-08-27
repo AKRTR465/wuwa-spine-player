@@ -64,7 +64,7 @@ public static class Mp4Command
         int total = Math.Max(1, (int)Math.Round(fps * dur));
         int bitrate = Math.Min(60, (int)Math.Ceiling(12 * k * k)) * 1_000_000; // cgplayer L808
 
-        var live = Offscreen.CreateLive(store, graph);
+        using var live = Offscreen.CreateLive(store, graph);
         using var compositor = new Compositor();
         if (noclip) compositor.Renderer.DisableClipping = true;
         if (noblend) compositor.Renderer.DisableBlend = true;

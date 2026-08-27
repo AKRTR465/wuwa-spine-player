@@ -45,7 +45,7 @@ public static class ShotCommand
         double k = scale == "native" ? ExportOptions.NativeK(graph) : 1.0;
         int w = Math.Max(1, (int)Math.Round(graph.RW * k));
         int h = Math.Max(1, (int)Math.Round(graph.RH * k));
-        var live = Offscreen.CreateLive(store, graph);
+        using var live = Offscreen.CreateLive(store, graph);
         Offscreen.Advance(live, (float)t);
         using var compositor = new Compositor();
         // GPU default, CPU fallback (TryCreate warns + returns null); --cpu forces CPU
