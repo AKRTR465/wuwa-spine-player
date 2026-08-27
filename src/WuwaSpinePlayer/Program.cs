@@ -48,6 +48,21 @@ internal static class Program
             var rest = args.SkipWhile(a => a != "mp4").Skip(1).ToList();
             return Export.Mp4Command.Run(rest);
         }
+        if (cmd == "tri-bench")
+        {
+            var rest = args.SkipWhile(a => a != "tri-bench").Skip(1).ToList();
+            return Export.TriBench.Run(rest);
+        }
+        if (cmd == "tri-dump")
+        {
+            var rest = args.SkipWhile(a => a != "tri-dump").Skip(1).ToList();
+            return Export.TriDump.Run(rest);
+        }
+        if (cmd == "stage-bench")
+        {
+            var rest = args.SkipWhile(a => a != "stage-bench").Skip(1).ToList();
+            return Export.StageBench.Run(rest);
+        }
 
         // app mode (default)
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);

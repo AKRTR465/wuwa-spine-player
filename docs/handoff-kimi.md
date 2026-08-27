@@ -157,10 +157,15 @@ dump（逐控件 Bounds/IsVisible）证明底栏布局渲染一直正常，窗�
 
 ### 下一个里程碑：M5 发布（详见 rewrite-plan.md §5）
 
+- **先提交当前工作区**（CPU 光栅两根因修复 + 条带 + GUI 三坑修复 + 诊断 CLI 全家桶，
+  均未入库；建议拆两个 commit：①AssetStore 急切解码 + StripedCpu + 诊断遗产，
+  ②GUI 侧 DrawStriped/异步加载/死锁修复/自适应重调）
 - 设置面板（原 settings.html 内嵌化）
 - 单文件 trim+压缩发布（28.7MB 实测参数见上文"发布"节，别丢 `-p:DebugSymbols=false`）
 - e2e：python CLI shot + pillow diff，移植旧 e2e_test.py；**基线固定 `--cpu` 生成**
-  （跨机器可复现底线；GPU 同机 L1=0 已实证，跨机器不保证）
+  （跨机器可复现底线；GPU 同机 L1=0 已实证，跨机器不保证）；注意条带 vs serial 有
+  ~0.006% AA 舍入差（217px/3.7M，Brant_qte），diff 阈值别设成严格 0——或基线/被测
+  都用默认条带路径（同路径 run-to-run L1=0）
 - README
 
 ### 优化 backlog（不阻塞 M5，按收益排序）
@@ -182,13 +187,40 @@ dump（逐控件 Bounds/IsVisible）证明底栏布局渲染一直正常，窗�
    `GpuRaster.BudgetFrom` 共用，`AppStage.SkiaOp.Render` 按 context/budget 变化时
    `SetResourceCacheLimit`（配方切换图集变大也覆盖）。验证：Brant_qte 舞台预算 1024MB，
    首帧暖机 72ms 后 draw EMA 稳定 2-3ms（渲染线程 draw EMA 探针 1/s 写 stage_debug.log——
-   HUD fps 只计 UI 线程 tick，看不到渲染线程卡顿，此探针补盲区）。`SetResourceCacheLimit`
+   HUD fps 只计 UI 线程 tick，看不到渲染线程卡顿，此探针补盲区；
+   **2026-08-27 起改 opt-in**：`WUWA_STAGEPROBE=1` 才写，默认不再常写文件）。`SetResourceCacheLimit`
    纯性能旋钮不改渲染输出，无需像素对拍。
-2. **重配方 CPU 光栅旧疾**（Brant ~15s/帧；GUI 舞台 CPU 后端 HUD fps:1，2026-08-27 实证——
-   非导出回归，此前性能测量全在轻配方上做的从未暴露）。含义：**CPU 兜底在重配方上不可用**
-   （舞台与导出口径一致）。GPU 修复后此项紧迫性下降（仅无 GPU 机器受影响）。
-   入手：profile 定位（5 spine×裁剪×16 层 @2560x1440）；
-   舞台有自适应降分辨率，导出没有。
+2. ~~**重配方 CPU 光栅旧疾**~~ **已修复（2026-08-27，两个独立根因叠加）**。
+   **根因 A（主凶，~500x）：`SKImage.FromEncodedData` 惰性解码**——lazy 图像给不了 CPU
+   光栅管线 texture gather 直接像素，多页图集轮换采样时（Brant_qte 6×4096²）每个
+   DrawVertices 反复重付编解码工作。**铁证 A/B**（tri-dump 转储真实调用逐条重放，同几何
+   同纹理同 blend）：lazy 200.3s vs 先 `SKBitmap.Decode` 再 `FromBitmap` 0.70s，**287×**。
+   修复：`AssetStore` 两处（atlas 页 + layer 图）全部改急切解码；像素中性（改前改后
+   serial L1=0）。
+   **根因 B（次凶）：单线程扛不动 2560×1440×650× overdraw**——加 `StripedCpu` 条带并行
+   光栅（W worker×W×4 交错条带，每条带全场景+设备空间三角形级剔除+Nearest 拼接）。
+   **修复后实测（Brant_qte t=35）**：serial 120s→0.13s 条带 16w（930×）；mp4 --cpu
+   30 帧导出 8.1s，draw 222ms/帧；**CPU 后端首次反超 GPU（2.2s/帧）10×**。
+   条带输出 run-to-run L1=0（确定性的）；vs serial 有 ~0.006% 像素 AA 舍入差
+   （边缘被条带裁剪后 fixed-point 亚像素相位差，非边界对齐问题，视觉无感）。
+   诊断遗产：`tri-bench`/`tri-dump` CLI（几何转储+重放微基准，本次定位根因的利器）、
+   `WUWA_STRIPWORKERS/STRIPBANDS/STRIPDIAG(1|2|3)`、`WUWA_NOSTRIP=1` 回退串行。
+   **GUI 舞台侧同修（同日续）**：`StripedCpu.RenderBands` 抽为通用核心（导出拉伸 fit 与
+   舞台 letterbox fit 共用）；`StageContent.DrawStriped` 共享 `DrawImpl` 单一变换源
+   （serial/条带永不漂移）；AppStage CPU 分支接入。**三个连环坑（全部 dotnet-stack 抓
+   冻结堆栈定位，工具值得记住）**：
+   ①急切解码把 6×4096² 解压压在 UI 线程 → 配方加载即冻结 → `LoadRecipe` 改异步
+   （后台解图、`loading…` 状态、序号守卫防旧加载覆盖新选择、信号量串行化 AssetStore）；
+   ②**Avalonia 死锁**：条带让 `_wb.Lock()` 持锁窗口从 ~15ms 暴涨到几百 ms，点下拉框
+   弹 Popup → UI 线程 `SyncCommit` Task.Wait 等渲染线程 → 渲染线程 `DrawBitmap` 等
+   `_wb.Unlock` → 互锁永久"未响应"。修法：舞台先画离屏 surface（无共享锁），再短
+   Lock 只做全帧 blit（2-4ms），代价每帧多一次拷贝、锁窗口缩到不可撞；
+   ③自适应降档参数是 serial 时代调的：18ms 降档阈值把档位一路打进 0.35 地板，而地板
+   档 h=279<384 触发条带禁用 → 回 serial → 钉死。修法：条带门降到 h≥128，阈值改
+   降>30/升<14ms。**stage-bench CLI**（headless 复刻 GUI 帧泵，`--scale` 钉档 `--serial`
+   A/B）为调参工具。实测 Brant_qte 1406×798：轻段 0.46 档 47fps、QTE 爆发段自动落
+   0.35 保 25-30fps、全程平均 30+（修复前 HUD fps:1）；GPU 舞台不受影响（无降档）。
+   **预览/导出分辨率完全分离**：`_cpuScale` 只作用于预览位图，导出永远 `--scale` 全分辨率。
 3. **硬编零回读**（D3D12 texture 直喂 MF，省每帧 ReadPixels ~15MB + 行翻转拷贝）。
    触发条件：轻配方已是编码瓶颈（anjier 30ms/帧里渲染只占几 ms），这是轻配方继续提速的
    唯一方向。注意 MF 吃 D3D11 surface，D3D12→11 需 D3D11On12 共享，工作量中等。
@@ -220,6 +252,20 @@ dump（逐控件 Bounds/IsVisible）证明底栏布局渲染一直正常，窗�
 `--slotviz`、`--onlyslot X`/`--skipslot X`（**精确匹配**，Contains 坑过两次：a1 带上 a10/a12）、
 `--upto N`（drawOrder 前 N 槽）、`--noclip`、`--texdump`（读回页面 SKImage 原始字节）、
 `--stage`（1280x800 + 深灰清底 + fit 变换，复刻舞台）、`--frames N`（N 次增量摆姿+整帧重画，复刻帧泵）。
+
+## 性能诊断 CLI 速查（2026-08-27 CPU 光栅战役遗产）
+
+- `tri-dump --r X --t N --max M --out calls.bin`：转储真实 DrawVertices 调用
+  （几何+UV+CTM+blend+页尺寸），serial 转储（内部自动 WUWA_NOSTRIP）。
+- `tri-bench --replay calls.bin [--h 23] [--real <atlas目录|目录!>]`：重放微基准；
+  `--real` 用真实图集页轮换（`!` 后缀=急切解码 A/B——lazy vs eager 差 287× 就是它测出的）。
+- `stage-bench --r X [--sec 8] [--w 1406 --h 798] [--scale 0.5] [--serial]`：headless
+  复刻 GUI 帧泵（含自适应 EMA），调降档阈值用。
+- `WUWA_STRIPWORKERS=N`（工人数）、`WUWA_STRIPBANDS=N`（条带数）、
+  `WUWA_STRIPDIAG=1|2|3`（1=worker 汇总 2=+逐条带 ms 3=+calls/tris/devarea 计数器）、
+  `WUWA_NOSTRIP=1`（回退串行）、`WUWA_STAGEPROBE=1`（舞台 stage_debug.log）。
+- **冻结/死锁排查**：`dotnet tool install -g dotnet-stack` → `dotnet-stack report -p <PID>`
+  抓全线程托管堆栈（本轮两个 GUI 冻结都是它定案的）。
 
 ## 旧验证环境速查
 

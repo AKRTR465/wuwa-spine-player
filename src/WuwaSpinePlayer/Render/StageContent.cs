@@ -38,6 +38,7 @@ public sealed class StageContent : IDisposable
     private readonly List<SpineEntry> _spine = new();
     private readonly Dictionary<int, Skeleton> _skeletons = new();
     private double _seqT;
+    private Export.StripedCpu? _striped; // per-worker compositors/surfaces for DrawStriped
 
     private StageContent(AssetStore store) { _store = store; }
 
@@ -116,27 +117,56 @@ public sealed class StageContent : IDisposable
     /// <summary>Draw current frame into the canvas (any backend, under Sync).</summary>
     public void Draw(SKCanvas canvas, int w, int h)
     {
+        lock (_sync) DrawImpl(canvas, w, h, 0, null, _compositor);
+    }
+
+    /// <summary>Draw via the striped parallel raster (CPU stage path). Same
+    /// output as Draw (shared DrawImpl transform, integer band translate;
+    /// ~0.006% AA-edge rounding differences, see StripedCpu) at a fraction of
+    /// the wall time on heavy recipes. Falls back to serial Draw when
+    /// striping is disabled or the stage is tiny. The h>=128 gate matters:
+    /// the adaptive-resolution floor (0.35 × 798 ≈ 279 rows) must stay
+    /// stripeable, or the EMA controller walks scale down into the regime
+    /// where striping turns off and pins itself at the floor (measured:
+    /// steady 0.35/34ms serial instead of settling higher).
+    /// Caller owns the canvas — typically the WriteableBitmap back buffer.</summary>
+    public void DrawStriped(SKCanvas dst, int w, int h)
+    {
+        if (!Export.StripedCpu.Enabled || h < 128) { Draw(dst, w, h); return; }
+        _striped ??= new Export.StripedCpu();
         lock (_sync)
         {
-            // CRITICAL: wrap the whole frame in Save/Restore. The canvas persists
-            // across ticks (CPU raster surface / GPU lease), so Translate+Scale
-            // left on it would accumulate — after N frames the content collapses
-            // to a sub-pixel dot (the "black stage" bug). Do NOT ResetMatrix
-            // instead: the GPU lease canvas carries Avalonia's DIP->physical
-            // render scaling, which must compose with our fit transform.
-            canvas.Save();
-            // BG_VIEW, cgplayer L531. DrawRect, NOT Clear: on the GPU lease
-            // canvas Clear floods the entire window render target (it ignores
-            // the op's bounds) and erases the surrounding UI bars; DrawRect
-            // respects the canvas matrix and stays inside the op region.
-            using var bgPaint = new SKPaint { Color = new SKColor(0x04, 0x07, 0x0c) };
-            canvas.DrawRect(new SKRect(0, 0, w, h), bgPaint);
-            float fitS = Math.Min(w / _graph.RW, h / _graph.RH);
-            canvas.Translate((w - _graph.RW * fitS) / 2f, (h - _graph.RH * fitS) / 2f);
-            canvas.Scale(fitS);
-            _compositor.Draw(canvas, _graph, _gates, _seqT, _skeletons, _store, Zoom);
-            canvas.Restore();
+            _striped.RenderBands(dst, w, h, new SKColor(0x04, 0x07, 0x0c), _compositor,
+                (canvas, y0, bh, comp) => DrawImpl(canvas, w, h, y0, new SKRect(0, 0, w, bh), comp));
         }
+    }
+
+    /// <summary>One frame, bandable. bandY0>0 renders only the band's rows
+    /// (integer device translate + cull rect) with identical per-pixel math
+    /// to the full draw — the single source of truth for the stage transform,
+    /// shared by Draw (serial) and DrawStriped (banded) so the two can never
+    /// drift. Must be called under Sync.</summary>
+    private void DrawImpl(SKCanvas canvas, int w, int h, int bandY0, SKRect? cull, Compositor comp)
+    {
+        // CRITICAL: wrap the whole frame in Save/Restore. The canvas persists
+        // across ticks (CPU raster surface / GPU lease), so Translate+Scale
+        // left on it would accumulate — after N frames the content collapses
+        // to a sub-pixel dot (the "black stage" bug). Do NOT ResetMatrix
+        // instead: the GPU lease canvas carries Avalonia's DIP->physical
+        // render scaling, which must compose with our fit transform.
+        canvas.Save();
+        if (bandY0 > 0) canvas.Translate(0, -bandY0); // integer rows: same pixel math as serial
+        // BG_VIEW, cgplayer L531. DrawRect, NOT Clear: on the GPU lease
+        // canvas Clear floods the entire window render target (it ignores
+        // the op's bounds) and erases the surrounding UI bars; DrawRect
+        // respects the canvas matrix and stays inside the op region.
+        using var bgPaint = new SKPaint { Color = new SKColor(0x04, 0x07, 0x0c) };
+        canvas.DrawRect(new SKRect(0, 0, w, h), bgPaint);
+        float fitS = Math.Min(w / _graph.RW, h / _graph.RH);
+        canvas.Translate((w - _graph.RW * fitS) / 2f, (h - _graph.RH * fitS) / 2f);
+        canvas.Scale(fitS);
+        comp.Draw(canvas, _graph, _gates, _seqT, _skeletons, _store, Zoom, cull);
+        canvas.Restore();
     }
 
     /// <summary>Visibility toggle from the layer panel (bool write; Draw reads under Sync).</summary>
@@ -153,5 +183,9 @@ public sealed class StageContent : IDisposable
         }
     }
 
-    public void Dispose() => _compositor.Renderer.Dispose(); // cached SKShader native objects; store is caller-owned
+    public void Dispose()
+    {
+        _striped?.Dispose(); // worker compositors + band surfaces
+        _compositor.Renderer.Dispose(); // cached SKShader native objects; store is caller-owned
+    }
 }

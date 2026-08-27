@@ -60,23 +60,46 @@ public class AppStage : Grid
     public global::WuwaSpinePlayer.Render.StageContent? Content => _content;
 
     /// <summary>Switch the recipe (layer panel dropdown). Safe before attach
-    /// (only sets the name) and after (rebuilds the content).</summary>
-    public void LoadRecipe(string name)
+    /// (only sets the name) and after (rebuilds the content). The load runs on
+    /// a background thread — atlas pages decode eagerly (see AssetStore) and
+    /// 6×4096² PNGs are seconds of zlib the UI thread must not pay (the
+    /// "not responding" freeze). The old recipe keeps playing until the new
+    /// one is ready; rapid switching keeps only the latest (seq guard), and
+    /// the gate serializes AssetStore dictionary access across loads.</summary>
+    public async void LoadRecipe(string name)
     {
         RecipeName = name;
         if (_store == null) return;
-        lock (_content?.Sync ?? _syncSwap)
+        await _loadGate.WaitAsync();
+        try
         {
-            _content?.Dispose();
-            _content = global::WuwaSpinePlayer.Render.StageContent.Load(_store, name);
+            int seq = ++_loadSeq;
+            BackendChanged?.Invoke($"loading {name}…");
+            var content = await Task.Run(() =>
+                global::WuwaSpinePlayer.Render.StageContent.Load(_store!, name));
+            if (seq != _loadSeq)
+            {
+                content?.Dispose(); // superseded by a newer pick
+                return;
+            }
+            var old = _content;
+            _content = content;
             _lastContentT = -1;
+            old?.Dispose(); // safe: striped draws run synchronously on this thread
+            BackendChanged?.Invoke((_gpu ? "gpu(canvas lease)" : "cpu(writeablebitmap)") +
+                (_content != null ? $" · recipe {name} ({_content.DrawableLayerCount} layers)" : " · test pattern"));
+            ContentChanged?.Invoke();
         }
-        BackendChanged?.Invoke((_gpu ? "gpu(canvas lease)" : "cpu(writeablebitmap)") +
-            (_content != null ? $" · recipe {name} ({_content.DrawableLayerCount} layers)" : " · test pattern"));
-        ContentChanged?.Invoke();
+        catch (Exception ex)
+        {
+            DebugLog($"load {name} threw: {ex.Message}");
+            BackendChanged?.Invoke($"load failed: {name}");
+        }
+        finally { _loadGate.Release(); }
     }
 
-    private readonly object _syncSwap = new();
+    private readonly SemaphoreSlim _loadGate = new(1, 1);
+    private int _loadSeq;
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
@@ -92,8 +115,7 @@ public class AppStage : Grid
             if (Directory.Exists(Path.Combine(cfg.OutputDir, "recipes")))
             {
                 _store = new global::WuwaSpinePlayer.Render.AssetStore(cfg.OutputDir);
-                _content = global::WuwaSpinePlayer.Render.StageContent.Load(_store, RecipeName);
-                DebugLog($"content loaded: {(_content == null ? "null" : _content.SpineLayerCount + " layers, status=" + _content.Status)}");
+                LoadRecipe(RecipeName ?? ""); // async: UI stays responsive during atlas decode
             }
         }
         catch (Exception ex)
@@ -136,8 +158,15 @@ public class AppStage : Grid
                         double.IsInfinity(s.Height) ? 600 : s.Height);
     }
 
+    // stage_debug.log probe is opt-in (WUWA_STAGEPROBE=1): render-thread draw
+    // EMA / pump errors only get written when explicitly requested — was
+    // always-on since 21157b7, growing 1 line/s in every GUI run.
+    private static readonly bool ProbeOn =
+        Environment.GetEnvironmentVariable("WUWA_STAGEPROBE") == "1";
+
     private static void DebugLog(string msg)
     {
+        if (!ProbeOn) return;
         try { File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "stage_debug.log"),
             $"[{DateTime.Now:HH:mm:ss.fff}] {msg}\n"); } catch { }
     }
@@ -166,31 +195,50 @@ public class AppStage : Grid
             // adaptive resolution: raster cost scales with pixel count (measured:
             // 58ms @1406x798 -> 11ms @485x372), so render into a smaller bitmap
             // and let Image.Stretch upscale. Scale walks down while draw >18ms,
-            // back up below 9ms — small windows stay full-res.
+            // back up below 9ms — small windows stay full-res. The striped
+            // raster (DrawStriped) parallelizes across cores first; the EMA
+            // then settles at the parallel cost, so downscale triggers far
+            // less often — small windows still stay full-res.
             EnsureCpuResources();
             int w = Math.Max(1, (int)(Bounds.Width * _cpuScale)), h = Math.Max(1, (int)(Bounds.Height * _cpuScale));
             var sw = Stopwatch.StartNew();
-            // zero-copy: draw straight into the WriteableBitmap's back buffer
-            // (was: raster SKSurface + full-frame memcpy upload every tick)
+            // Stage render into an OFF-SCREEN surface first, then a short Lock
+            // to blit into the WriteableBitmap. Was: draw directly under
+            // _wb.Lock() — the striped raster can hold the lock for hundreds
+            // of ms, and Avalonia's render thread blocks on that lock inside
+            // DrawBitmap while the UI thread blocks in SyncCommit waiting for
+            // the render batch (e.g. opening a ComboBox popup forces a sync
+            // commit) — deadlock, "not responding". The extra full-frame copy
+            // (~2-4ms) is the price of a bounded, tiny lock window.
+            var info = new SKImageInfo(w, h, SKColorType.Bgra8888, SKAlphaType.Premul);
+            using var stage = SKSurface.Create(info);
+            try
+            {
+                if (_content != null) _content.DrawStriped(stage.Canvas, w, h);
+                else TestPattern.Draw(stage.Canvas, w, h, t);
+            }
+            catch (Exception ex)
+            {
+                DebugLog("Draw threw: " + ex);
+                _content = null; // fall back to the test pattern
+            }
+            using var snap = stage.Snapshot();
             using (var fb = _wb!.Lock())
             {
-                var info = new SKImageInfo(fb.Size.Width, fb.Size.Height, SKColorType.Bgra8888, SKAlphaType.Premul);
-                using var surface = SKSurface.Create(info, fb.Address, fb.RowBytes);
-                try
-                {
-                    if (_content != null) _content.Draw(surface.Canvas, w, h);
-                    else TestPattern.Draw(surface.Canvas, w, h, t);
-                }
-                catch (Exception ex)
-                {
-                    DebugLog("Draw threw: " + ex);
-                    _content = null; // fall back to the test pattern
-                }
+                // blit into the locked back buffer via a wrapped target surface
+                var dst = new SKImageInfo(fb.Size.Width, fb.Size.Height, SKColorType.Bgra8888, SKAlphaType.Premul);
+                using var dstSurf = SKSurface.Create(dst, fb.Address, fb.RowBytes);
+                dstSurf.Canvas.DrawImage(snap, 0, 0);
             }
             double ms = sw.Elapsed.TotalMilliseconds;
             _drawMsEma = _drawMsEma < 0 ? ms : _drawMsEma * 0.9 + ms * 0.1;
-            if (_drawMsEma > 18 && _cpuScale > 0.35) _cpuScale = Math.Max(0.35, _cpuScale * 0.85);
-            else if (_drawMsEma < 9 && _cpuScale < 1.0) _cpuScale = Math.Min(1.0, _cpuScale * 1.15);
+            // Thresholds tuned for the striped raster (2026-08-27): serial-era
+            // values (down>18 / up<9) never let scale climb back — the striped
+            // steady state on heavy recipes is 12-40ms (content-driven peaks,
+            // Brant QTE burst), and <9ms was unreachable. Up<14 lets a settled
+            // 12ms floor climb; down>30 keeps QTE peaks from flooring instantly.
+            if (_drawMsEma > 30 && _cpuScale > 0.35) _cpuScale = Math.Max(0.35, _cpuScale * 0.85);
+            else if (_drawMsEma < 14 && _cpuScale < 1.0) _cpuScale = Math.Min(1.0, _cpuScale * 1.15);
             _cpuImage.InvalidateVisual();
         }
 
