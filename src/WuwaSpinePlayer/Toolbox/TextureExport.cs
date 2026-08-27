@@ -33,6 +33,7 @@ internal static class TextureExport
             EPixelFormat.PF_DXT5 => Dxt5(data, w, h),
             EPixelFormat.PF_BC4 => Bc4d(data, w, h),
             EPixelFormat.PF_BC5 => Bc5d(data, w, h),
+            EPixelFormat.PF_BC7 => Bc7d(data, w, h),
             _ => throw new NotSupportedException($"pixel format {fmt} not supported"),
         };
         EncodePng(w, h, bgra, outPath);
@@ -49,6 +50,8 @@ internal static class TextureExport
     { Bc4.Decompress<ColorBGRA<byte>, byte>(d, w, h, out var o); return o; }
     private static byte[] Bc5d(byte[] d, int w, int h)
     { Bc5.Decompress<ColorBGRA<byte>, byte>(d, w, h, out var o); return o; }
+    private static byte[] Bc7d(byte[] d, int w, int h)
+    { Bc7.Decompress<ColorBGRA<byte>, byte>(d, w, h, out var o); return o; }
 
     private static unsafe void EncodePng(int w, int h, byte[] bgra, string outPath)
     {

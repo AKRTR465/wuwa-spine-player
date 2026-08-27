@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 
 namespace WuwaSpinePlayer;
 
@@ -24,13 +24,14 @@ internal static class RecipeGoldenTest
     public static int Run(IReadOnlyList<string> args)
     {
         // optional --unpack/--golden/--list overrides
+        var consumed = new HashSet<int>(); // value slots, so they are not mistaken for onlyName
         for (int i = 0; i < args.Count; i++)
         {
-            if (args[i] == "--unpack" && i + 1 < args.Count) UnpackRoot = Path.GetFullPath(args[++i]);
-            else if (args[i] == "--golden" && i + 1 < args.Count) GoldenDir = Path.GetFullPath(args[++i]);
-            else if (args[i] == "--list" && i + 1 < args.Count) PrefabList = Path.GetFullPath(args[++i]);
+            if (args[i] == "--unpack" && i + 1 < args.Count) { UnpackRoot = Path.GetFullPath(args[++i]); consumed.Add(i); }
+            else if (args[i] == "--golden" && i + 1 < args.Count) { GoldenDir = Path.GetFullPath(args[++i]); consumed.Add(i); }
+            else if (args[i] == "--list" && i + 1 < args.Count) { PrefabList = Path.GetFullPath(args[++i]); consumed.Add(i); }
         }
-        var onlyName = args.FirstOrDefault(a => !a.StartsWith("--"));
+        var onlyName = args.Where((a, i) => !a.StartsWith("--") && !consumed.Contains(i)).FirstOrDefault();
         return RunInner(onlyName);
     }
 

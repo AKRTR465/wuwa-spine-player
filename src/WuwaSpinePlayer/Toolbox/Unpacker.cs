@@ -52,12 +52,28 @@ internal static class Unpacker
             foreach (var dk in cfg.DynamicKeys) yield return dk;
         if (!string.IsNullOrWhiteSpace(cfg.DynamicKeysFile) && File.Exists(cfg.DynamicKeysFile))
         {
+            // hand-rolled parsing (see Config.Load: reflection JsonSerializer
+            // loses setters under PublishTrimmed and silently yields no keys)
             List<DynamicKeyEntry>? list = null;
             try
             {
-                list = System.Text.Json.JsonSerializer.Deserialize<List<DynamicKeyEntry>>(
-                    File.ReadAllText(cfg.DynamicKeysFile),
-                    new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(cfg.DynamicKeysFile));
+                if (doc.RootElement.ValueKind == System.Text.Json.JsonValueKind.Array)
+                {
+                    list = new List<DynamicKeyEntry>();
+                    foreach (var e in doc.RootElement.EnumerateArray())
+                    {
+                        if (e.ValueKind != System.Text.Json.JsonValueKind.Object) continue;
+                        string guid = "", key = "";
+                        foreach (var p in e.EnumerateObject())
+                        {
+                            if (p.Value.ValueKind != System.Text.Json.JsonValueKind.String) continue;
+                            if (p.Name.Equals("Guid", StringComparison.OrdinalIgnoreCase)) guid = p.Value.GetString() ?? "";
+                            else if (p.Name.Equals("Key", StringComparison.OrdinalIgnoreCase)) key = p.Value.GetString() ?? "";
+                        }
+                        list.Add(new DynamicKeyEntry { Guid = guid, Key = key });
+                    }
+                }
             }
             catch { /* malformed file -> ignore */ }
             if (list != null)
@@ -65,19 +81,47 @@ internal static class Unpacker
         }
     }
 
+    // Oodle decompressor dll. CUE4Parse 1.2.2's built-in DownloadOodleDll() is
+    // broken twice over: it fetches a bare <name>.dll from the OodleUE release
+    // while upstream now ships zips only (404), and the hardcoded tag may age
+    // out. We download the release zip ourselves and pull the dll out. The
+    // legacy oo2core_9_win64.dll (old toolbox installs) exports the same
+    // OodleLZ_* symbols — verified interchangeable — so an existing one is
+    // used as-is.
+    private const string OodleZipUrl =
+        "https://github.com/WorkingRobot/OodleUE/releases/download/2026-06-04-1357/msvc-x64-release.zip";
+    private const string OodleDllName = "oodle-data-shared.dll";
+
     private static void EnsureOodle()
     {
-        var dllName = "oo2core_9_win64.dll";
-        var oodlePath = Path.Combine(AppContext.BaseDirectory, dllName);
-        if (!File.Exists(oodlePath))
+        // candidate locations: exe dir first, then CWD (old publish layouts)
+        var dirs = new[] { AppContext.BaseDirectory, Directory.GetCurrentDirectory() };
+        foreach (var name in new[] { OodleDllName, "oo2core_9_win64.dll" })
+            foreach (var d in dirs)
+            {
+                var p = Path.Combine(d, name);
+                if (File.Exists(p)) { OodleHelper.Initialize(p); return; }
+            }
+
+        var dllPath = Path.Combine(AppContext.BaseDirectory, OodleDllName);
+        try
         {
-            if (!OodleHelper.DownloadOodleDll())
-                throw new Exception("failed to download Oodle DLL");
-            var fallback = Path.Combine(Directory.GetCurrentDirectory(), dllName);
-            if (!File.Exists(oodlePath) && File.Exists(fallback))
-                File.Move(fallback, oodlePath);
+            using var http = new HttpClient();
+            using var zip = new System.IO.Compression.ZipArchive(
+                new MemoryStream(http.GetByteArrayAsync(OodleZipUrl).GetAwaiter().GetResult()));
+            var entry = zip.GetEntry("bin/" + OodleDllName)
+                ?? throw new Exception($"entry bin/{OodleDllName} not in zip");
+            using (var src = entry.Open())
+            using (var dst = File.Create(dllPath)) // dispose before Initialize: NativeLibrary.Load fails on a file we still hold open
+                src.CopyTo(dst);
         }
-        OodleHelper.Initialize(oodlePath);
+        catch (Exception e)
+        {
+            throw new Exception(
+                $"Oodle DLL missing and download failed ({e.Message}). " +
+                $"Manually place {OodleDllName} or oo2core_9_win64.dll next to the exe.");
+        }
+        OodleHelper.Initialize(dllPath);
     }
 
     // --- extraction ------------------------------------------------------------
@@ -346,7 +390,22 @@ internal static class Unpacker
         var report = ExtractAll(provider, cfg.OutputDir, only,
             (f, t) => Console.Error.WriteLine($"[{f * 100,5:F1}%] {t}"));
         foreach (var f in report.Failures.Take(20)) Console.Error.WriteLine("FAIL " + f);
-        Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(report));
+        // hand-rolled writer: reflection JsonSerializer is not trim-safe (see Config.Load)
+        using (var ms = new MemoryStream())
+        {
+            using var w = new System.Text.Json.Utf8JsonWriter(ms);
+            w.WriteStartObject();
+            w.WriteNumber("Skels", report.Skels);
+            w.WriteNumber("Atlases", report.Atlases);
+            w.WriteNumber("Textures", report.Textures);
+            w.WriteNumber("Recipes", report.Recipes);
+            w.WriteStartArray("Failures");
+            foreach (var f in report.Failures) w.WriteStringValue(f);
+            w.WriteEndArray();
+            w.WriteEndObject();
+            w.Flush();
+            Console.WriteLine(System.Text.Encoding.UTF8.GetString(ms.ToArray()));
+        }
         return report.Failures.Count == 0 ? 0 : 1;
     }
 }

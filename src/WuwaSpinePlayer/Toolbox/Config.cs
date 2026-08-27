@@ -1,4 +1,6 @@
-﻿namespace WuwaSpinePlayer;
+using System.Text.Json;
+
+namespace WuwaSpinePlayer;
 
 /// <summary>
 /// App config, persisted as config.json next to the exe.
@@ -29,30 +31,88 @@ internal sealed class Config
         !string.IsNullOrWhiteSpace(AesKey) &&
         !string.IsNullOrWhiteSpace(OutputDir);
 
+    // Load/Save are hand-rolled JsonDocument/Utf8JsonWriter code, NOT
+    // JsonSerializer reflection: under PublishTrimmed the reflection serializer
+    // silently loses properties (setters stripped) and Config falls back to
+    // defaults — the trimmed publish exe "forgot" config.json entirely
+    // (caught by running e2e against the publish artifact). Hand-written
+    // parsing behaves identically at every trim level.
     public static Config Load()
     {
+        var cfg = new Config();
         try
         {
-            if (File.Exists(ConfigPath))
+            if (!File.Exists(ConfigPath)) return WithDefaultOutput(cfg);
+            using var doc = JsonDocument.Parse(File.ReadAllText(ConfigPath));
+            var r = doc.RootElement;
+            if (r.ValueKind != JsonValueKind.Object) return WithDefaultOutput(cfg);
+            foreach (var p in r.EnumerateObject())
             {
-                var cfg = System.Text.Json.JsonSerializer.Deserialize<Config>(File.ReadAllText(ConfigPath),
-                    new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-                if (cfg != null)
+                switch (p.Name.ToLowerInvariant())
                 {
-                    if (string.IsNullOrWhiteSpace(cfg.OutputDir))
-                        cfg.OutputDir = Path.Combine(AppContext.BaseDirectory, "Output");
-                    return cfg;
+                    case "paksdir" when p.Value.ValueKind == JsonValueKind.String:
+                        cfg.PaksDir = p.Value.GetString() ?? ""; break;
+                    case "outputdir" when p.Value.ValueKind == JsonValueKind.String:
+                        cfg.OutputDir = p.Value.GetString() ?? ""; break;
+                    case "ueversion" when p.Value.ValueKind == JsonValueKind.String:
+                        cfg.UeVersion = p.Value.GetString() ?? cfg.UeVersion; break;
+                    case "aeskey" when p.Value.ValueKind == JsonValueKind.String:
+                        cfg.AesKey = p.Value.GetString(); break;
+                    case "mappingsfile" when p.Value.ValueKind == JsonValueKind.String:
+                        cfg.MappingsFile = p.Value.GetString(); break;
+                    case "dynamickeysfile" when p.Value.ValueKind == JsonValueKind.String:
+                        cfg.DynamicKeysFile = p.Value.GetString(); break;
+                    case "dynamickeys" when p.Value.ValueKind == JsonValueKind.Array:
+                        cfg.DynamicKeys = p.Value.EnumerateArray()
+                            .Where(e => e.ValueKind == JsonValueKind.Object)
+                            .Select(e => new DynamicKeyEntry
+                            {
+                                Guid = e.TryGetProperty("Guid", out var g) ? g.GetString() ?? "" : "",
+                                Key = e.TryGetProperty("Key", out var k) ? k.GetString() ?? "" : "",
+                            })
+                            .ToList();
+                        break;
                 }
             }
+            return WithDefaultOutput(cfg);
         }
-        catch { /* fall through to defaults */ }
-        return new Config { OutputDir = Path.Combine(AppContext.BaseDirectory, "Output") };
+        catch { /* malformed file -> defaults */ }
+        return WithDefaultOutput(cfg);
+    }
+
+    private static Config WithDefaultOutput(Config cfg)
+    {
+        if (string.IsNullOrWhiteSpace(cfg.OutputDir))
+            cfg.OutputDir = Path.Combine(AppContext.BaseDirectory, "Output");
+        return cfg;
     }
 
     public void Save()
     {
-        var json = System.Text.Json.JsonSerializer.Serialize(this,
-            new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
-        File.WriteAllText(ConfigPath, json);
+        using var ms = new MemoryStream();
+        using (var w = new Utf8JsonWriter(ms, new JsonWriterOptions { Indented = true }))
+        {
+            w.WriteStartObject();
+            w.WriteString("PaksDir", PaksDir);
+            w.WriteString("OutputDir", OutputDir);
+            w.WriteString("UeVersion", UeVersion);
+            if (AesKey != null) w.WriteString("AesKey", AesKey);
+            if (MappingsFile != null) w.WriteString("MappingsFile", MappingsFile);
+            if (DynamicKeysFile != null) w.WriteString("DynamicKeysFile", DynamicKeysFile);
+            if (DynamicKeys != null)
+            {
+                w.WriteStartArray("DynamicKeys");
+                foreach (var dk in DynamicKeys)
+                {
+                    w.WriteStartObject();
+                    w.WriteString("Guid", dk.Guid);
+                    w.WriteString("Key", dk.Key);
+                    w.WriteEndObject();
+                }
+                w.WriteEndArray();
+            }
+            w.WriteEndObject();
+        }
+        File.WriteAllText(ConfigPath, System.Text.Encoding.UTF8.GetString(ms.ToArray()));
     }
 }
