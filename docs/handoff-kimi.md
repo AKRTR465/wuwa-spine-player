@@ -1,4 +1,4 @@
-# Kimi 交接文档 — WuwaSpinePlayer 原生重写（2026-08-27，M4 已收官）
+# Kimi 交接文档 — WuwaSpinePlayer 原生重写（2026-08-27，M5 已收官，全里程碑完成）
 
 ## 项目一句话
 
@@ -155,18 +155,28 @@ dump（逐控件 Bounds/IsVisible）证明底栏布局渲染一直正常，窗�
 
 ## 剩余工作（未做事项 + 优化 backlog，按优先级）
 
-### 下一个里程碑：M5 发布（详见 rewrite-plan.md §5）
+### M5 发布 ✅（2026-08-27 收官）
 
-- **先提交当前工作区**（CPU 光栅两根因修复 + 条带 + GUI 三坑修复 + 诊断 CLI 全家桶，
-  均未入库；建议拆两个 commit：①AssetStore 急切解码 + StripedCpu + 诊断遗产，
-  ②GUI 侧 DrawStriped/异步加载/死锁修复/自适应重调）
-- 设置面板（原 settings.html 内嵌化）
-- 单文件 trim+压缩发布（28.7MB 实测参数见上文"发布"节，别丢 `-p:DebugSymbols=false`）
-- e2e：python CLI shot + pillow diff，移植旧 e2e_test.py；**基线固定 `--cpu` 生成**
-  （跨机器可复现底线；GPU 同机 L1=0 已实证，跨机器不保证）；注意条带 vs serial 有
-  ~0.006% AA 舍入差（217px/3.7M，Brant_qte），diff 阈值别设成严格 0——或基线/被测
-  都用默认条带路径（同路径 run-to-run L1=0）
-- README
+- 设置面板：`SettingsWindow.axaml(.cs)`（原 settings.html 内嵌化，解包在后台跑、
+  关闭后 `RefreshRecipePicker` 刷新配方列表），MainWindow 顶栏加"设置"按钮。
+- 单文件 trim+压缩发布：30.3MB（`publish/WuwaSpinePlayer.exe`，参数见上文"发布"节）。
+  **trim 三连坑（全是反射 JsonSerializer 在 PublishTrimmed 下静默丢属性）**：
+  Config.Load/Save、Unpacker 动态密钥反序列化、extract 报告序列化——全部改手写
+  JsonDocument/Utf8JsonWriter。教训：**本仓库禁止反射 JsonSerializer**，新增 JSON
+  读写一律手写（IL2026 警告当 error 对待）。剩余 IL2026 只有 Unpacker.ReadExportRaw
+  的 dynamic binder（CUE4Parse 导出对象，partial trim 不裁该程序集，无害）。
+  另附 Oodle 修复：CUE4Parse 1.2.2 自带 DownloadOodleDll 已 404，改为自己下载
+  OodleUE release zip 解出 `oodle-data-shared.dll`（旧 `oo2core_9_win64.dll` 兼容复用）；
+  TextureExport 补 BC7 解码。
+- e2e：`scripts/e2e_test.py`（替代旧 CDP 版：shot×2 run-to-run L1=0、GPU vs CPU
+  L1<3、像素统计、mp4 落盘+moov 校验；用法 `python scripts/e2e_test.py [exePath]`，
+  自动探测 Release publish→Release→Debug）。发布产物实测 ALL PASS。
+  发布版 recipe-test 227/227 绿（注意：publish 目录布局需带
+  `--unpack/--golden/--list` 覆盖参数；其值曾被误当位置参数导致 total=0，
+  已修 RecipeGoldenTest.Run 的 consumed 槽位）。
+- README 重写（84+/21-）。
+- **GUI 冒烟"配方随机变化"虚惊**：截图时用户正在操作窗口，ComboBox 被真实切换，
+  非代码 bug（attach 日志 recipe 正确、`LoadRecipe` 调用方仅三处均正常）。
 
 ### 优化 backlog（不阻塞 M5，按收益排序）
 
@@ -238,6 +248,8 @@ dump（逐控件 Bounds/IsVisible）证明底栏布局渲染一直正常，窗�
 - **M3** ✅(2026-08-26)：LayerGraph/SequenceGates/Compositor + 图层面板/传输控制/档案选择，见上节
 - **M4** ✅(2026-08-27)：shot/mp4 CLI + 离屏 PNG(1x/nativeK) + MF Sink Writer H264 +
   GPU 默认（headless D3D12）/CPU 兜底，见"已完成"节
+- **M5** ✅(2026-08-27)：设置面板 + trim 安全 + Oodle/BC7 + e2e + README + 30.3MB 单文件发布，
+  见"M5 发布"节
 
 参考源（移植对照表在 rewrite-plan §6）：
 - 旧播放器逻辑：`F:\deeplearning\spine-player\spine_4.1\cgplayer\cgplayer.html`（940 行，核心是 load()/drawFrame()/renderFrames()）
