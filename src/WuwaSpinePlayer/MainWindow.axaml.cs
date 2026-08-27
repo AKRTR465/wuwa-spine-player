@@ -106,6 +106,36 @@ public partial class MainWindow : Window
             dlg.Closed += (_, _) => RefreshRecipePicker();
             dlg.ShowDialog(this);
         };
+
+        // 恢复默认（底栏）：只重置界面状态，不动 config.json 路径/密钥
+        var reset = Find<Button>("ResetButton");
+        if (reset != null) reset.Click += (_, _) => ResetUiDefaults();
+    }
+
+    /// <summary>恢复默认界面状态（底栏"恢复默认"）：播放中、速度/缩放 1x、
+    /// 导出参数回默认（帧率 30、1x 设计、时长=全时长）、右侧图层面板展开、
+    /// 图层眼睛与 spine 动画回默认。config.json 的路径/密钥不受影响。</summary>
+    private void ResetUiDefaults()
+    {
+        var content = _stage?.Content;
+        var pause = Find<ToggleButton>("PauseButton");
+        if (pause != null) pause.IsChecked = false; // handler unpauses + resets label
+        if (content != null) content.Paused = false;
+        var speed = Find<ComboBox>("SpeedBox"); if (speed != null) speed.SelectedIndex = 2;
+        var zoom = Find<ComboBox>("ZoomBox"); if (zoom != null) zoom.SelectedIndex = 2;
+        if (content != null) { content.Speed = 1f; content.Zoom = 1f; }
+        var expFps = Find<TextBox>("ExpFps"); if (expFps != null) expFps.Text = "30";
+        var expScale = Find<ComboBox>("ExpScale"); if (expScale != null) expScale.SelectedIndex = 0;
+        if (_panelCollapsed)
+        {
+            _panelCollapsed = false;
+            var panel = Find<Border>("LayerPanel"); if (panel != null) panel.Width = 300;
+            var scroll = Find<ScrollViewer>("LayerScroll"); if (scroll != null) scroll.IsVisible = true;
+            var label = Find<TextBlock>("LayerCountLabel"); if (label != null) label.IsVisible = true;
+            var collapse = Find<Button>("CollapseButton"); if (collapse != null) collapse.Content = "—";
+        }
+        content?.ResetLayersToDefaults();
+        RebuildPanel(); // also refills 时长 with the recipe's full duration
     }
 
     /// <summary>Re-read recipe names from OutputDir (also after settings/extract).</summary>
@@ -156,9 +186,10 @@ public partial class MainWindow : Window
             }
             else
             {
-                double dur = double.TryParse(Find<TextBox>("ExpDur")?.Text, out var d) ? Math.Clamp(d, 0.5, 600) : 5;
+                // 留空/输错 = 全时长（GuiExport.Video treats dur<=0 as MaxDur）
+                double dur = double.TryParse(Find<TextBox>("ExpDur")?.Text, out var d) ? Math.Clamp(d, 0, 600) : 0;
                 int fps = int.TryParse(Find<TextBox>("ExpFps")?.Text, out var f) ? Math.Clamp(f, 1, 60) : 30;
-                St($"导出视频 {name} ({dur:0.#}s @{fps}fps)…");
+                St($"导出视频 {name} ({(dur > 0 ? $"{dur:0.#}s" : "全时长")} @{fps}fps)…");
                 if (prog != null) { prog.Value = 0; prog.IsVisible = true; }
                 var progress = new Progress<(int i, int total)>(p =>
                 { if (prog != null) prog.Value = (double)p.i / p.total; });
@@ -186,6 +217,11 @@ public partial class MainWindow : Window
         if (content == null) { items.ItemsSource = null; if (count != null) count.Text = "图层"; return; }
 
         if (count != null) count.Text = $"图层 ({content.DrawableLayerCount})";
+        // export duration prefills with the recipe's full animation length
+        // (ExportOptions.MaxDur, CLI mp4's default); user can still overtype
+        var durBox = Find<TextBox>("ExpDur");
+        if (durBox != null)
+            durBox.Text = Export.ExportOptions.MaxDur(content.Store, content.Graph).ToString("0.#");
         // matte sprites (White/Black quads under MatteCtrl, in-engine faded by
         // level sequences we don't play): default hidden so they don't cover
         // the CG; the eye can still bring them back

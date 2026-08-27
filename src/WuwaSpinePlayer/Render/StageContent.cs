@@ -177,6 +177,30 @@ public sealed class StageContent : IDisposable
     /// <summary>Visibility toggle from the layer panel (bool write; Draw reads under Sync).</summary>
     public void SetLayerHidden(Layer layer, bool hidden) => layer.Hidden = hidden;
 
+    /// <summary>恢复默认图层状态（设置面板"恢复默认配置"）：可见性回默认
+    /// （sprite 黑场转场层隐藏、其余显示，同 RebuildPanel 的加载规则），spine
+    /// 层动画回配方默认（Load 的优先级：recipe animation > close-overlay 定姿 >
+    /// 第一个动画）。</summary>
+    public void ResetLayersToDefaults()
+    {
+        lock (_sync)
+        {
+            foreach (var L in _graph.Drawable) L.Hidden = L.Kind == LayerKind.Sprite;
+            foreach (var e in _spine)
+            {
+                string? anim = e.Layer.Animation != null && e.Skel.Data.FindAnimation(e.Layer.Animation) != null
+                    ? e.Layer.Animation
+                    : e.Layer.CloseOverlay ? null
+                    : e.Animations.Count > 0 ? e.Animations[0] : null;
+                if (anim != null && anim != e.CurrentAnim)
+                {
+                    e.State.SetAnimation(0, anim, true);
+                    e.CurrentAnim = anim;
+                }
+            }
+        }
+    }
+
     /// <summary>Switch a spine layer's animation (panel dropdown).</summary>
     public void SetLayerAnimation(SpineEntry entry, string animName)
     {

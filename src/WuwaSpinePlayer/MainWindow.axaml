@@ -56,6 +56,8 @@
                 <Button x:Name="ExpVideoButton" Content="导出视频" Padding="10,4" />
                 <ProgressBar x:Name="ExpProg" Width="110" Height="6" Minimum="0" Maximum="1" Value="0"
                              IsVisible="False" VerticalAlignment="Center" />
+                <Button x:Name="ResetButton" Content="恢复默认" Padding="10,4"
+                        ToolTip.Tip="播放/速度/缩放、图层眼睛与动画、导出参数回默认（不动路径配置）" />
             </StackPanel>
         </Border>
 
