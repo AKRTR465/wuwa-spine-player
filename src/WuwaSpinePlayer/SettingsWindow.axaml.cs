@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
+using Avalonia.Platform.Storage;
 
 namespace WuwaSpinePlayer;
 
@@ -13,7 +14,7 @@ namespace WuwaSpinePlayer;
 /// </summary>
 public partial class SettingsWindow : Window
 {
-    private TextBox? _paks, _key, _out, _dkeys;
+    private TextBox? _paks, _key, _out, _dkeys, _exp;
     private TextBlock? _msg;
     private ProgressBar? _bar;
     private Button? _go;
@@ -32,6 +33,7 @@ public partial class SettingsWindow : Window
         _paks = this.FindControl<TextBox>("PaksBox");
         _key = this.FindControl<TextBox>("KeyBox");
         _out = this.FindControl<TextBox>("OutBox");
+        _exp = this.FindControl<TextBox>("ExpBox");
         _dkeys = this.FindControl<TextBox>("DkeysBox");
         _msg = this.FindControl<TextBlock>("MsgLabel");
         _bar = this.FindControl<ProgressBar>("Progress");
@@ -41,6 +43,7 @@ public partial class SettingsWindow : Window
         if (_paks != null) _paks.Text = cfg.PaksDir ?? "";
         if (_key != null) _key.Text = cfg.AesKey ?? "";
         if (_out != null) _out.Text = cfg.OutputDir ?? "";
+        if (_exp != null) _exp.Text = cfg.ExportDir ?? "";
         if (_dkeys != null) _dkeys.Text = cfg.DynamicKeysFile ?? "";
 
         _job.Changed += Refresh; // progress updates while open
@@ -70,6 +73,15 @@ public partial class SettingsWindow : Window
 
     private void OnSaveOnly(object? sender, RoutedEventArgs e) => Save();
 
+    /// <summary>导出目录的"浏览…"：系统文件夹选择器，结果填回 ExpBox。</summary>
+    private async void OnBrowseExport(object? sender, RoutedEventArgs e)
+    {
+        var folders = await StorageProvider.OpenFolderPickerAsync(
+            new FolderPickerOpenOptions { Title = "选择导出目录", AllowMultiple = false });
+        if (folders.Count > 0 && _exp != null && folders[0].TryGetLocalPath() is string p)
+            _exp.Text = p;
+    }
+
     private void OnSaveAndExtract(object? sender, RoutedEventArgs e)
     {
         if (!Save()) return;
@@ -84,6 +96,7 @@ public partial class SettingsWindow : Window
         cfg.PaksDir = _paks?.Text?.Trim() ?? "";
         cfg.AesKey = string.IsNullOrWhiteSpace(_key?.Text) ? null : _key.Text.Trim();
         cfg.OutputDir = string.IsNullOrWhiteSpace(_out?.Text) ? Path.Combine(AppContext.BaseDirectory, "Output") : _out.Text.Trim();
+        cfg.ExportDir = string.IsNullOrWhiteSpace(_exp?.Text) ? Path.Combine(AppContext.BaseDirectory, "exports") : _exp.Text.Trim();
         cfg.DynamicKeysFile = string.IsNullOrWhiteSpace(_dkeys?.Text) ? null : _dkeys.Text.Trim();
         try
         {

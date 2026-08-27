@@ -148,7 +148,8 @@ internal static class Unpacker
         var failures = new List<string>();
         var textureDone = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        void Step(string text) => progress?.Invoke((double)++done / Math.Max(1, total), text);
+        void Step(string text) => progress?.Invoke((double)++done / Math.Max(1, total),
+            $"{text} · 贴图 {textures}");
 
         foreach (var key in spinePkgs)
         {
@@ -187,6 +188,10 @@ internal static class Unpacker
                                 var pngPath = Path.Combine(outputDir, texPkg + ".png");
                                 TextureExport.DecodeToPng(tex, pngPath);
                                 textures++;
+                                // live per-image count (the package Step already
+                                // fired; report without advancing done)
+                                progress?.Invoke((double)done / Math.Max(1, total),
+                                    $"已解包贴图 {textures} · {texPkg.Split('/').Last()}");
                                 // parity copy at bundle root next to the .atlas
                                 var pageName = page["ObjectName"]?.ToString(); // "Texture2D'citang01'"
                                 if (!string.IsNullOrEmpty(pageName))
@@ -241,6 +246,9 @@ internal static class Unpacker
                 var tex = provider.LoadPackageObject<UTexture2D>(texPkg);
                 TextureExport.DecodeToPng(tex, Path.Combine(outputDir, texPkg + ".png"));
                 textures++;
+                // live per-image count (the Step for this package already fired)
+                progress?.Invoke((double)done / Math.Max(1, total),
+                    $"已解包贴图 {textures} · {texPkg.Split('/').Last()}");
             }
             catch (Exception e) { failures.Add($"layer tex {texPkg}: {e.Message}"); }
         }

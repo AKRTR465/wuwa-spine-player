@@ -11,6 +11,8 @@ public partial class MainWindow : Window
 {
     private AppStage? _stage;
     private bool _panelCollapsed;
+    private string _status = "-";
+    private bool _exporting;
 
     public MainWindow()
     {
@@ -25,14 +27,15 @@ public partial class MainWindow : Window
         _stage = Find<AppStage>("Stage");
         if (_stage == null) return;
 
+        // backend/recipe + fps merged into one status line on the top-right
         _stage.BackendChanged += b =>
         {
-            var l = Find<TextBlock>("BackendLabel"); if (l != null) l.Text = "backend: " + b;
+            _status = b;
             var s = Find<TextBlock>("StatusLabel"); if (s != null) s.Text = b;
         };
         _stage.FpsChanged += f =>
         {
-            var l = Find<TextBlock>("FpsLabel"); if (l != null) l.Text = $"fps: {f:F0}";
+            var s = Find<TextBlock>("StatusLabel"); if (s != null) s.Text = $"{_status} · fps {f:F0}";
             var t = Find<TextBlock>("TimeLabel");
             if (t != null && _stage.Content != null) t.Text = $"t={_stage.Content.Time:0.0}";
         };
@@ -79,9 +82,20 @@ public partial class MainWindow : Window
         {
             _panelCollapsed = !_panelCollapsed;
             var panel = Find<Border>("LayerPanel");
-            if (panel != null) panel.Width = _panelCollapsed ? 36 : 300;
+            // collapsed: show only the expand button, fully clickable
+            if (panel != null) panel.Width = _panelCollapsed ? 48 : 300;
+            var scroll = Find<ScrollViewer>("LayerScroll");
+            if (scroll != null) scroll.IsVisible = !_panelCollapsed;
+            var label = Find<TextBlock>("LayerCountLabel");
+            if (label != null) label.IsVisible = !_panelCollapsed;
             collapse.Content = _panelCollapsed ? "+" : "—";
         };
+
+        // export (old reader's footer): frame PNG + mp4 video on a worker thread
+        var expFrame = Find<Button>("ExpFrameButton");
+        if (expFrame != null) expFrame.Click += (_, _) => StartExport(video: false);
+        var expVideo = Find<Button>("ExpVideoButton");
+        if (expVideo != null) expVideo.Click += (_, _) => StartExport(video: true);
 
         // settings dialog (M5: old settings.html embedded; extract runs in
         // background, recipes refresh here when it finishes)
@@ -111,6 +125,57 @@ public partial class MainWindow : Window
         catch { /* output dir gone/unreadable: keep current list */ }
     }
 
+    /// <summary>导出帧/导出视频 (cgplayer.html footer L163-175): offscreen render
+    /// of the current recipe on a worker thread — the stage keeps playing (own
+    /// skeletons/compositor/raster, store+graph shared read-only, see GuiExport).
+    /// Progress goes to ExpProg, the result to the merged status line. No-op
+    /// while another export runs.</summary>
+    private async void StartExport(bool video)
+    {
+        var content = _stage?.Content;
+        if (content == null || _exporting) return;
+        _exporting = true;
+        var expFrame = Find<Button>("ExpFrameButton");
+        var expVideo = Find<Button>("ExpVideoButton");
+        var prog = Find<ProgressBar>("ExpProg");
+        if (expFrame != null) expFrame.IsEnabled = false;
+        if (expVideo != null) expVideo.IsEnabled = false;
+        void St(string m) { _status = m; var s = Find<TextBlock>("StatusLabel"); if (s != null) s.Text = m; }
+        try
+        {
+            bool native = Find<ComboBox>("ExpScale")?.SelectedIndex == 1;
+            string name = AppStage.RecipeName;
+            double t = content.Time;
+            var store = content.Store; var graph = content.Graph; var gates = content.Gates;
+            string outPath;
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            if (!video)
+            {
+                St($"导出帧 {name}…");
+                outPath = await Task.Run(() => Export.GuiExport.Frame(store, graph, gates, name, t, native));
+            }
+            else
+            {
+                double dur = double.TryParse(Find<TextBox>("ExpDur")?.Text, out var d) ? Math.Clamp(d, 0.5, 600) : 5;
+                int fps = int.TryParse(Find<TextBox>("ExpFps")?.Text, out var f) ? Math.Clamp(f, 1, 60) : 30;
+                St($"导出视频 {name} ({dur:0.#}s @{fps}fps)…");
+                if (prog != null) { prog.Value = 0; prog.IsVisible = true; }
+                var progress = new Progress<(int i, int total)>(p =>
+                { if (prog != null) prog.Value = (double)p.i / p.total; });
+                outPath = await Task.Run(() => Export.GuiExport.Video(store, graph, gates, name, t, dur, fps, native, progress));
+            }
+            St($"导出完成 {Path.GetFileName(outPath)} ({sw.Elapsed.TotalSeconds:0.#}s)");
+        }
+        catch (Exception ex) { St("导出失败: " + ex.Message); }
+        finally
+        {
+            _exporting = false;
+            if (prog != null) prog.IsVisible = false;
+            if (expFrame != null) expFrame.IsEnabled = true;
+            if (expVideo != null) expVideo.IsEnabled = true;
+        }
+    }
+
     /// <summary>Rebuild the layer panel rows from the current content.</summary>
     private void RebuildPanel()
     {
@@ -121,6 +186,11 @@ public partial class MainWindow : Window
         if (content == null) { items.ItemsSource = null; if (count != null) count.Text = "图层"; return; }
 
         if (count != null) count.Text = $"图层 ({content.DrawableLayerCount})";
+        // matte sprites (White/Black quads under MatteCtrl, in-engine faded by
+        // level sequences we don't play): default hidden so they don't cover
+        // the CG; the eye can still bring them back
+        foreach (var layer in content.Layers)
+            if (layer.Kind == LayerKind.Sprite) layer.Hidden = true;
         var rows = new List<Control>();
         // panel shows draw order (top of list = drawn last = visually on top)
         foreach (var layer in content.Layers.OrderByDescending(l => l.DrawOrder))

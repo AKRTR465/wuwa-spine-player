@@ -204,6 +204,24 @@ dump（逐控件 Bounds/IsVisible）证明底栏布局渲染一直正常，窗�
   **教训：config.json 的 OutputDir 必须指验证树。**
 - 误诊排障记录：配方自带电影黑条（BlackA/BlackB sprite，新旧一致 L1=0.65）；
   "播放到 53.5s 全黑"是用户手动点了图层眼睛（◇=Hidden），非 bug。
+- **sprite 层（White/Black 黑场转场布）GUI 默认隐藏**：全库 434 个 UISpriteActor
+  层全部挂在 MatteCtrl 类容器下、全部无贴图，是引擎里由 LevelSequence
+  （Ani_CG_Default_Start/Close）淡入淡出的转场色布；两个播放器都不播序列，
+  眼睛开着就是一块纯色布盖全屏（用户报"White 开启黑图覆盖"，对拍实证旧播放器
+  同样全黑，非回归）。修法：MainWindow.RebuildPanel 对 `Kind==Sprite` 的层默认
+  `Hidden=true`（眼睛仍可手动打开）；shot/e2e 渲染路径不受影响，与旧播放器
+  对拍基线保持一致。
+- **GUI 导出（对齐老阅读器底栏，此前只有 CLI）**：底栏新增 `导出帧` /
+  `导出视频`（时长/帧率/分辨率 1x设计|原生1:1 + 进度条），输出目录可配
+  （config.json `ExportDir`，设置面板带"浏览…"按钮，默认 exe 旁 `exports\`——
+  老阅读器 WebView2 下载目录语义）。核心 `Export/GuiExport.cs`
+  复用 Offscreen+MfH264Writer，**共享舞台的 AssetStore/LayerGraph**（导出时全缓存
+  命中、只读，Hidden 层状态=所见即所得，且不再重复解码几百 MB 图集），自有
+  skeletons/compositor/GpuRaster 在工作线程跑，不挡播放。配套改动：AssetStore 三个
+  Load 统一 `_loadLock`（配方切换的缓存写与导出线程的缓存读会撞 Dictionary）；
+  StageContent 暴露 Store/Graph/Gates 只读访问。gif 未做（新代码无 gif 编码器）。
+  同批界面修正：图层面板收起后只留完整 `+` 按钮（原 36px 把按钮裁没）；
+  舞台 HUD 浮层删除，backend·recipe·fps 合并进顶栏右侧一行状态。
 
 ### 优化 backlog（不阻塞 M5，按收益排序）
 

@@ -44,6 +44,11 @@ public sealed class StageContent : IDisposable
 
     public object Sync => _sync;
     public string Status { get; private set; } = "";
+    // read-only export access (GUI 导出帧/导出视频 renders the same graph on a
+    // worker thread with its own skeletons/compositor; Hidden flags included)
+    public AssetStore Store => _store;
+    public LayerGraph Graph => _graph;
+    public SequenceGates Gates => _gates;
     public IReadOnlyList<Layer> Layers => _graph.Drawable;
     public IReadOnlyList<SpineEntry> SpineLayers => _spine;
     public int SpineLayerCount => _spine.Count;

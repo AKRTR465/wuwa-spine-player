@@ -81,35 +81,47 @@ public sealed class AssetStore : IDisposable
         public void Unload(object texture) { /* freed with the store */ }
     }
 
+    /// <summary>All cache mutations serialize on this: the GUI video export
+    /// renders on a worker thread (cache hits) while a recipe switch loads a
+    /// new recipe's atlas/skeleton (cache writes) — without the lock that's a
+    /// concurrent Dictionary read+write race. LoadSkeleton nests LoadAtlas
+    /// under the same lock (Monitor is reentrant); the texture loader's
+    /// _images.Add runs inside LoadAtlas's lock.</summary>
+    private readonly object _loadLock = new();
+
     public Atlas LoadAtlas(string pkgPath)
     {
-        if (_atlases.TryGetValue(pkgPath, out var cached)) return cached;
-        var atlasPath = DiskPath(pkgPath, ".atlas");
-        var dir = Path.GetDirectoryName(atlasPath)!;
-        var atlas = new Atlas(new StringReader(File.ReadAllText(atlasPath)), dir, new SkiaTextureLoader(this));
-        _atlases[pkgPath] = atlas;
-        return atlas;
+        lock (_loadLock)
+        {
+            if (_atlases.TryGetValue(pkgPath, out var cached)) return cached;
+            var atlasPath = DiskPath(pkgPath, ".atlas");
+            var dir = Path.GetDirectoryName(atlasPath)!;
+            var atlas = new Atlas(new StringReader(File.ReadAllText(atlasPath)), dir, new SkiaTextureLoader(this));
+            _atlases[pkgPath] = atlas;
+            return atlas;
+        }
     }
 
     public SkeletonData LoadSkeleton(string pkgPath, string? atlasPkg = null)
     {
-        if (_skels.TryGetValue(pkgPath, out var cached)) return cached;
-        var atlas = LoadAtlas(atlasPkg ?? pkgPath);
-        using var fs = File.OpenRead(DiskPath(pkgPath, ".skel"));
-        var data = new SkeletonBinary(new AtlasAttachmentLoader(atlas)).ReadSkeletonData(fs);
-        _skels[pkgPath] = data;
-        return data;
+        lock (_loadLock)
+        {
+            if (_skels.TryGetValue(pkgPath, out var cached)) return cached;
+            var atlas = LoadAtlas(atlasPkg ?? pkgPath);
+            using var fs = File.OpenRead(DiskPath(pkgPath, ".skel"));
+            var data = new SkeletonBinary(new AtlasAttachmentLoader(atlas)).ReadSkeletonData(fs);
+            _skels[pkgPath] = data;
+            return data;
+        }
     }
 
     /// <summary>Standalone layer image (UITextureActor): <pkg>.png, cached;
-    /// null (also cached) when the file is missing. Locked: the striped CPU
-    /// raster draws one frame from several threads (LoadImage is the only
-    /// store mutation reachable during Draw; atlases/skeletons load before).</summary>
-    private readonly object _imageLock = new();
-
+    /// null (also cached) when the file is missing. Locked (see _loadLock):
+    /// the striped CPU raster draws one frame from several threads and the GUI
+    /// export renders on its own thread.</summary>
     public SKImage? LoadImage(string pkgPath)
     {
-        lock (_imageLock)
+        lock (_loadLock)
         {
             if (_layerImages.TryGetValue(pkgPath, out var cached)) return cached;
             var path = DiskPath(pkgPath, ".png");

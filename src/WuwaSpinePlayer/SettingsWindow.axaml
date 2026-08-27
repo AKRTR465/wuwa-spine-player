@@ -19,8 +19,14 @@
             <TextBox x:Name="KeyBox" Watermark="0x…" FontFamily="Consolas" FontSize="12" />
             <TextBlock Text="密钥仅保存在本机 exe 旁的 config.json 中。" FontSize="10" Foreground="#5F7D8C" Margin="0,-6,0,0" />
 
-            <TextBlock Text="输出目录（留空 = exe 旁的 Output\）" FontSize="11" Foreground="#5F7D8C" />
+            <TextBlock Text="输出目录 · 解包资产树（解包结果写到这里，播放器的配方和贴图也从这里读；留空 = exe 旁的 Output\）" FontSize="11" Foreground="#5F7D8C" TextWrapping="Wrap" />
             <TextBox x:Name="OutBox" FontFamily="Consolas" FontSize="12" />
+
+            <TextBlock Text="导出目录（导出帧/导出视频的输出位置，留空 = exe 旁的 exports\）" FontSize="11" Foreground="#5F7D8C" />
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBox x:Name="ExpBox" FontFamily="Consolas" FontSize="12" />
+                <Button Content="浏览…" Grid.Column="1" Padding="10,4" Margin="8,0,0,0" Click="OnBrowseExport" />
+            </Grid>
 
             <TextBlock Text="动态密钥文件（可选，JSON 数组 [&quot;Guid&quot;:&quot;…&quot;,&quot;Key&quot;:&quot;…&quot;]；部分共享贴图需要）" FontSize="11" Foreground="#5F7D8C" TextWrapping="Wrap" />
             <TextBox x:Name="DkeysBox" Watermark="例：D:\keys\wuwa_dynamic_keys.json" FontFamily="Consolas" FontSize="12" />

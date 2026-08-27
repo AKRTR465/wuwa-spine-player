@@ -12,10 +12,11 @@
             <DockPanel>
                 <Button x:Name="SettingsButton" Content="设置" DockPanel.Dock="Right" Padding="14,4"
                         VerticalAlignment="Center" />
+                <TextBlock x:Name="StatusLabel" Text="-" DockPanel.Dock="Right" VerticalAlignment="Center"
+                           Foreground="#9FB6C3" Margin="12,0" />
                 <StackPanel Orientation="Horizontal" Spacing="10">
                     <TextBlock Text="档案" VerticalAlignment="Center" Foreground="#7FB3C8" />
                     <ComboBox x:Name="RecipeBox" Width="340" VerticalAlignment="Center" />
-                    <TextBlock x:Name="StatusLabel" Text="-" VerticalAlignment="Center" Foreground="#9FB6C3" />
                 </StackPanel>
             </DockPanel>
         </Border>
@@ -42,6 +43,19 @@
                     <ComboBoxItem>2</ComboBoxItem>
                 </ComboBox>
                 <TextBlock x:Name="TimeLabel" Text="t=0.0" VerticalAlignment="Center" Foreground="#9FB6C3" />
+                <Border Width="1" Background="#1E2A38" Margin="6,2" />
+                <Button x:Name="ExpFrameButton" Content="导出帧" Padding="10,4" />
+                <TextBlock Text="时长" VerticalAlignment="Center" Foreground="#7FB3C8" />
+                <TextBox x:Name="ExpDur" Text="5" Width="46" VerticalAlignment="Center" />
+                <TextBlock Text="帧率" VerticalAlignment="Center" Foreground="#7FB3C8" />
+                <TextBox x:Name="ExpFps" Text="30" Width="40" VerticalAlignment="Center" />
+                <ComboBox x:Name="ExpScale" Width="96" SelectedIndex="0" VerticalAlignment="Center">
+                    <ComboBoxItem>1x 设计</ComboBoxItem>
+                    <ComboBoxItem>原生 1:1</ComboBoxItem>
+                </ComboBox>
+                <Button x:Name="ExpVideoButton" Content="导出视频" Padding="10,4" />
+                <ProgressBar x:Name="ExpProg" Width="110" Height="6" Minimum="0" Maximum="1" Value="0"
+                             IsVisible="False" VerticalAlignment="Center" />
             </StackPanel>
         </Border>
 
@@ -56,24 +70,14 @@
                         <Button x:Name="CollapseButton" Content="—" DockPanel.Dock="Right" Padding="10,2" />
                     </DockPanel>
                 </Border>
-                <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                <ScrollViewer x:Name="LayerScroll" HorizontalScrollBarVisibility="Disabled">
                     <ItemsControl x:Name="LayerItems" />
                 </ScrollViewer>
             </DockPanel>
         </Border>
 
-        <!-- center: stage + HUD overlay -->
-        <Grid>
-            <local:AppStage x:Name="Stage" />
-            <Border HorizontalAlignment="Left" VerticalAlignment="Top"
-                    Margin="12" IsHitTestVisible="False"
-                    Background="#B0000000" Padding="10,6" CornerRadius="4">
-                <StackPanel>
-                    <TextBlock x:Name="BackendLabel" Text="backend: ?" FontSize="14" Foreground="#E8E8E8" />
-                    <TextBlock x:Name="FpsLabel" Text="fps: -" FontSize="14" Foreground="#E8E8E8" />
-                </StackPanel>
-            </Border>
-        </Grid>
+        <!-- center: stage -->
+        <local:AppStage x:Name="Stage" />
     </DockPanel>
 
 </Window>

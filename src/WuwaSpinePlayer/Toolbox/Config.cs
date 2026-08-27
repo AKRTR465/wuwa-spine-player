@@ -16,6 +16,8 @@ internal sealed class Config
 {
     public string PaksDir { get; set; } = "";
     public string OutputDir { get; set; } = "";
+    /// <summary>GUI 导出帧/导出视频的输出目录（默认 exe 旁的 exports\）。</summary>
+    public string ExportDir { get; set; } = "";
     public string UeVersion { get; set; } = "GAME_WutheringWaves";
     public string? AesKey { get; set; }
     public string? MappingsFile { get; set; }
@@ -54,6 +56,8 @@ internal sealed class Config
                         cfg.PaksDir = p.Value.GetString() ?? ""; break;
                     case "outputdir" when p.Value.ValueKind == JsonValueKind.String:
                         cfg.OutputDir = p.Value.GetString() ?? ""; break;
+                    case "exportdir" when p.Value.ValueKind == JsonValueKind.String:
+                        cfg.ExportDir = p.Value.GetString() ?? ""; break;
                     case "ueversion" when p.Value.ValueKind == JsonValueKind.String:
                         cfg.UeVersion = p.Value.GetString() ?? cfg.UeVersion; break;
                     case "aeskey" when p.Value.ValueKind == JsonValueKind.String:
@@ -84,6 +88,8 @@ internal sealed class Config
     {
         if (string.IsNullOrWhiteSpace(cfg.OutputDir))
             cfg.OutputDir = Path.Combine(AppContext.BaseDirectory, "Output");
+        if (string.IsNullOrWhiteSpace(cfg.ExportDir))
+            cfg.ExportDir = Path.Combine(AppContext.BaseDirectory, "exports");
         return cfg;
     }
 
@@ -95,6 +101,7 @@ internal sealed class Config
             w.WriteStartObject();
             w.WriteString("PaksDir", PaksDir);
             w.WriteString("OutputDir", OutputDir);
+            w.WriteString("ExportDir", ExportDir);
             w.WriteString("UeVersion", UeVersion);
             if (AesKey != null) w.WriteString("AesKey", AesKey);
             if (MappingsFile != null) w.WriteString("MappingsFile", MappingsFile);
